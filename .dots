@@ -104,7 +104,8 @@ bootstrap() {
         copied=$((copied + 1))
     done < <(find . \
         \( -name .git -o -name lib -o -name init -o -name tests -o -name .github \
-           -o -name scripts -o -name knowledge -o -name design -o -name .claude \) -prune -o \
+           -o -name scripts -o -name knowledge -o -name design -o -name .claude \
+           -o -name MacDevSetup \) -prune -o \
         \( -type f -o -type l \) \
         ! -name .dots ! -name '*.sh' ! -name 'Brewfile*' ! -name .DS_Store \
         ! -name README.md ! -name CREDITS.md ! -name LICENSE \

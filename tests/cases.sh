@@ -95,7 +95,7 @@ check "no password prompt needed" env PATH="${TMP}/sudo:${PATH}" bash -c 'source
 echo "bootstrap copies only dotfiles"
 mkdir -p "${TMP}/home"
 HOME="${TMP}/home" ./.dots --yes bootstrap > /dev/null 2>&1
-for f in AGENTS.md CLAUDE.md knowledge design .claude scripts; do
+for f in AGENTS.md CLAUDE.md knowledge design .claude scripts MacDevSetup; do
     check "does not copy $f" test ! -e "${TMP}/home/$f"
 done
 

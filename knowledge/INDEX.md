@@ -6,3 +6,4 @@
 - notes/mockup.md: UI mockup
 - notes/scripts.md: setup scripts and tests
 - plans/: scripts plan (2026-11-28) and macos-app.md
+- notes/app.md: Swift package, theme and token sync

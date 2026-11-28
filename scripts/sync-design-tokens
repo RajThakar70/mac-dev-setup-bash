@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Regenerate Theme.swift and the colour sets from design/tokens.json."""
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "MacDevSetup" / "DesignSystem"
+CATALOG = OUT / "Colors.xcassets"
+WEIGHTS = {400: "regular", 500: "medium", 600: "semibold", 700: "bold"}
+
+
+def swift_name(token):  # terminal-ink -> terminalInk
+    head, *rest = token.split("-")
+    return head + "".join(part.title() for part in rest)
+
+
+def number(px):
+    return int(px.removesuffix("px"))
+
+
+def component(hex_colour):
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", hex_colour):
+        raise SystemExit(f"Not a #rrggbb colour: {hex_colour}")
+    r, g, b = (f"0x{hex_colour[i:i + 2].upper()}" for i in (1, 3, 5))
+    return {"color-space": "srgb", "components": {"red": r, "green": g, "blue": b, "alpha": "1.000"}}
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({**data, "info": {"author": "xcode", "version": 1}}, indent=2) + "\n")
+
+
+def main():
+    tokens = json.loads((ROOT / "design" / "tokens.json").read_text())
+    colours = tokens["color"]["tokens"]
+    for c in colours:  # token names become folder names and Swift identifiers
+        if not re.fullmatch(r"[a-z]+(-[a-z0-9]+)*", c["name"]):
+            raise SystemExit(f"Bad token name: {c['name']}")
+
+    entries = {
+        c["name"]: [
+            {"idiom": "universal", "color": component(c["value"]["light"])},
+            {"idiom": "universal", "color": component(c["value"]["dark"]),
+             "appearances": [{"appearance": "luminosity", "value": "dark"}]},
+        ]
+        for c in colours
+    }
+    shutil.rmtree(CATALOG, ignore_errors=True)  # fully generated, so removed tokens disappear
+    write_json(CATALOG / "Contents.json", {})
+    for name, values in entries.items():
+        write_json(CATALOG / f"{name}.colorset" / "Contents.json", {"colors": values})
+
+    lines = ["// Generated from design/tokens.json by scripts/sync-design-tokens. Do not edit.",
+             "import SwiftUI", "",
+             "public struct DSColors: Sendable {"]
+    for c in colours:
+        lines += [f"    /// {c['usage']}",
+                  f'    public let {swift_name(c["name"])} = Color("{c["name"]}", bundle: .module)']
+    lines += ["", "    public var all: [(name: String, color: Color)] {", "        ["]
+    lines += [f'            ("{c["name"]}", {swift_name(c["name"])}),' for c in colours]
+    lines += ["        ]", "    }", "}", "",
+              "public struct DSFonts: Sendable {"]
+    for group in tokens["type"]["groups"]:
+        design = ", design: .monospaced" if group["family"] == "mono" else ""
+        for s in group["styles"]:
+            lines += [f"    /// {number(s['fontSize'])}/{number(s['lineHeight'])}. {s['usage']}",
+                      f"    public let {swift_name(s['name'])} = Font.system(size: {number(s['fontSize'])}, "
+                      f"weight: .{WEIGHTS[s['fontWeight']]}{design})"]
+    lines += ["}", "",
+              "public extension Color { static let ds = DSColors() }",
+              "public extension Font { static let ds = DSFonts() }"]
+    for title, key, prefix in (("Spacing", "spacing", ""), ("Radius", "radius", "radius-")):
+        lines += ["", f"public enum {title} {{"]
+        lines += [f"    public static let {swift_name(t['name'].removeprefix(prefix))}: CGFloat = {number(t['value'])}"
+                  for t in tokens[key]["tokens"]]
+        lines += ["}"]
+    (OUT / "Theme.swift").write_text("\n".join(lines) + "\n")
+    print(f"Wrote Theme.swift and {len(colours)} colour sets to {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
