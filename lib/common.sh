@@ -60,7 +60,7 @@ is_macos() { [[ "$(uname -s)" == "Darwin" ]]; }
 # calling script exits.
 sudo_keepalive() {
     [[ "${DRY_RUN}" == "1" ]] && return 0
-    sudo -v || die "sudo is required."
+    sudo -n true 2>/dev/null || sudo -v || die "sudo is required."
     while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 }
 

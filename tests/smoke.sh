@@ -22,7 +22,7 @@ pass() { printf '  \033[32mok\033[0m   %s\n' "$*"; }
 fail() { printf '  \033[31mFAIL\033[0m %s\n' "$*"; failures=$((failures + 1)); }
 section() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 
-SCRIPTS=(.dots scripts/install.sh scripts/shell.sh scripts/macos.sh lib/common.sh tests/smoke.sh tests/cases.sh)
+SCRIPTS=(tests/vm.sh tests/vm-cases.sh .dots scripts/install.sh scripts/shell.sh scripts/macos.sh lib/common.sh tests/smoke.sh tests/cases.sh)
 SHARED=(.bash_profile .bashrc .exports .aliases .functions .bash_prompt)
 ZSH_FILES=(.zshrc .zprofile .zsh_prompt)
 

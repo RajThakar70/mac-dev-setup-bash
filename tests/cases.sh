@@ -86,6 +86,12 @@ echo "a real selection runs only that section (fake sections, stubbed sudo)"
 check "chosen section ran" test -e "${TMP}/ran-Alpha"
 check "other section did not" test ! -e "${TMP}/ran-Beta"
 
+echo "passwordless sudo works without a terminal"
+mkdir -p "${TMP}/sudo"
+# Like sudo with NOPASSWD and no terminal: -n works, -v wants a password.
+printf '#!/bin/sh\n[ "$1" = -n ]\n' > "${TMP}/sudo/sudo"; chmod +x "${TMP}/sudo/sudo"
+check "no password prompt needed" env PATH="${TMP}/sudo:${PATH}" bash -c 'source lib/common.sh; DRY_RUN=0; sudo_keepalive' 
+
 echo "bootstrap copies only dotfiles"
 mkdir -p "${TMP}/home"
 HOME="${TMP}/home" ./.dots --yes bootstrap > /dev/null 2>&1

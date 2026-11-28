@@ -5,6 +5,6 @@
 - [x] Create HTML UI mockup of the setup app from the design system and scripts, with product icons (done 2026-11-28)
 - [x] Details popover on multi-package tiles, descriptions stored locally (done 2026-11-28)
 - [ ] Future scope: retry mechanism for failed installs
-- [ ] VM to test the application, plus test cases
+- [x] VM to test the application, plus test cases (done 2026-11-28)
 - [x] Refactor files so similar things live in the same file (done 2026-11-28)
 - [x] Plan how to build the macOS app (done 2026-11-28)

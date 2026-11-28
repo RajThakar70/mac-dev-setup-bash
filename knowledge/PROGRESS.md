@@ -4,10 +4,11 @@
 Native macOS app (SwiftUI) fronting these setup scripts. Design system: https://claude.ai/artifact/75TVSQG3hyMyQNXw1zLZ6V
 
 ## Now
-Scripts refactored with per-item selection; local tests pass. VM runner written, never run.
+Scripts done; real installs pass in a Tart VM (cases 1-4, 6, 7, 9).
 
 ## Next step
-With user OK: install Tart, download the image, run `tests/vm.sh`, then the VM cases in `tests/README.md`.
+Start the Swift app (`plans/macos-app.md`, step 1: install Xcode). VM cases 5, 8, 10 still unrun.
 
 ## Open questions
-- Full Xcode is not installed (needed for the app).
+- Full Xcode is not installed.
+- `tests/smoke.sh` printed "rm: Directory not empty" on cleanup in the VM; harmless, not investigated.

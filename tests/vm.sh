@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the setup for real inside a disposable macOS VM (Tart, Apple Silicon only).
 #
-#   brew install cirruslabs/cli/tart                  # once
+#   brew install openai/tools/tart                     # once
 #   tests/vm.sh                                       # smoke test + bootstrap + zsh
 #   tests/vm.sh './.dots --yes --only=git brew'       # any other command
 #   KEEP=1 tests/vm.sh                                # leave the VM running to look around
@@ -14,7 +14,7 @@ IMAGE="${IMAGE:-ghcr.io/cirruslabs/macos-tahoe-base:latest}"
 VM="dots-test-$$"
 CMD="${1:-tests/smoke.sh && ./.dots --yes bootstrap zsh}"
 
-command -v tart > /dev/null || { echo "Install Tart first: brew install cirruslabs/cli/tart" >&2; exit 1; }
+command -v tart > /dev/null || { echo "Install Tart first: brew install openai/tools/tart" >&2; exit 1; }
 
 cleanup() {
     [[ "${KEEP:-0}" == "1" ]] && { echo "VM kept: ${VM} (tart stop ${VM}; tart delete ${VM})"; return; }
@@ -33,4 +33,4 @@ for _ in $(seq 90); do
 done
 
 # Work on a copy so the VM can't change your checkout.
-tart exec "${VM}" bash -lc "cp -R '/Volumes/My Shared Files/repo' ~/dots && cd ~/dots && ${CMD}"
+tart exec "${VM}" bash -lc "cp -RX '/Volumes/My Shared Files/repo' ~/dots && cd ~/dots && ${CMD}"

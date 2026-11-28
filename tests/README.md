@@ -4,9 +4,12 @@
 | --- | --- | --- |
 | Behaviour cases | `tests/cases.sh` | No |
 | Lint, shells, throwaway HOME (includes the cases) | `tests/smoke.sh` | No |
-| Real run in a disposable VM | `tests/vm.sh` | Only the VM |
+| Smoke test + zsh setup in a disposable VM | `tests/vm.sh` | Only the VM |
+| Real installs, checked (VM cases 1-4, 6, 7, 9) | `tests/vm.sh tests/vm-cases.sh` | Only the VM |
 
-## VM test cases (manual, `KEEP=1 tests/vm.sh '<command>'`)
+## VM test cases
+
+Cases 5, 8 and 10 are manual: `KEEP=1 tests/vm.sh '<command>'`. The base image already has Homebrew, so installing Homebrew itself is not covered.
 
 | # | Command | Expected |
 | --- | --- | --- |
