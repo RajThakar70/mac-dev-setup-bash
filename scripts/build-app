@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Build MacDevSetup.app (needs Xcode). Usage: scripts/build-app [--open]
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/../MacDevSetup"
+
+derived="$PWD/.build/xcode"
+app="$PWD/.build/MacDevSetup.app"
+xcodebuild -quiet -scheme MacDevSetupApp -destination 'platform=macOS' -derivedDataPath "${derived}" build
+products="${derived}/Build/Products/Debug"
+
+rm -rf "${app}"
+mkdir -p "${app}/Contents/MacOS" "${app}/Contents/Resources"
+cp "${products}/MacDevSetupApp" "${app}/Contents/MacOS/"
+cp -R "${products}"/*.bundle "${app}/Contents/Resources/"
+cat > "${app}/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>MacDevSetupApp</string>
+<key>CFBundleIdentifier</key><string>local.macdevsetup</string>
+<key>CFBundleName</key><string>Mac Dev Setup</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>
+PLIST
+codesign --force --sign - "${app}" 2> /dev/null
+echo "Built ${app}"
+if [[ "${1:-}" == "--open" ]]; then open "${app}"; fi

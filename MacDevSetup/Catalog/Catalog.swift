@@ -6,6 +6,7 @@ public struct Catalog: Decodable, Sendable {
         public let id: String
         public let title: String
         public let question: String
+        public let hint: String
         public let items: [Item]
     }
 

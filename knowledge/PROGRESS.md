@@ -4,10 +4,10 @@
 Native macOS app (SwiftUI) fronting these setup scripts. Design system: https://claude.ai/artifact/75TVSQG3hyMyQNXw1zLZ6V
 
 ## Now
-Theme approved. Product icons bundled and item catalog done; tests pass.
+Wizard screens built (`scripts/build-app --open`); user to click through.
 
 ## Next step
-Wizard screens matching `design/mockup/` (`plans/macos-app.md`, step 4): add an app target. VM cases 5, 8, 10 still unrun.
+Apply feedback, then the installer engine (`plans/macos-app.md`, step 5): decide how the app runs steps and asks for the admin password. VM cases 5, 8, 10 still unrun.
 
 ## Open questions
 - `tests/smoke.sh` printed "rm: Directory not empty" on cleanup in the VM; harmless, not investigated.
