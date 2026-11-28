@@ -1,13 +1,34 @@
 #!/usr/bin/env bash
 
-# ~/osx.sh — Originally from https://mths.be/osx
+# scripts/macos.sh — macOS defaults. Originally from https://mths.be/osx
 #
 # Read this before running it: these defaults are opinionated. Settings that
 # no longer work on current macOS (or are risky on Apple Silicon laptops) are
 # commented out with a note saying why.
 
-# Folder with the theme/settings files (init/) next to this script.
-INIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/init"
+source "${DOTS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}/lib/common.sh"
+
+# Folder with the theme/settings files.
+INIT_DIR="${DOTS_DIR}/init"
+
+# Dry run or a selection (ONLY = section names, one per line) is handled here,
+# before anything is changed. Keep this above the first section.
+if [[ "${DRY_RUN}" == "1" || -n "${ONLY}" ]]; then
+    self="${DOTS_DIR}/scripts/macos.sh"
+    names="$(section_names "${self}")"
+    check_only "${names}"
+    chosen=()
+    while IFS= read -r name; do
+        if [[ -n "${name}" ]] && selected "${name}"; then chosen+=("${name}"); fi
+    done <<< "${names}"
+    if [[ "${DRY_RUN}" == "1" ]]; then
+        if [[ ${#chosen[@]} -gt 0 ]]; then printf '[dry-run] would apply: %s\n' "${chosen[@]}"; fi
+        exit 0
+    fi
+    code="$(filter_sections "${self}" "${chosen[@]}")"
+    ONLY="" bash <(printf '%s\n' "${code}")
+    exit
+fi
 
 # Close System Settings (System Preferences before macOS 13) so it doesn't
 # override the settings we're about to change.

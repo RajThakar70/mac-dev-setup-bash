@@ -42,7 +42,7 @@ fi
 if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
     source "$ZSH/oh-my-zsh.sh"
 else
-    print -P "%F{yellow}Oh My Zsh not found at $ZSH; run ./zsh.sh from the setup repo.%f"
+    print -P "%F{yellow}Oh My Zsh not found at $ZSH; run ./.dots zsh from the setup repo.%f"
     autoload -Uz compinit && compinit
 fi
 

@@ -103,7 +103,7 @@ const STEPS = [
    ['zsh','zsh','zsh + Oh My Zsh','Apple’s /bin/zsh with plugins',1],
    ['bash','gnubash','Bash 5','Homebrew’s Bash, not Apple’s 3.2',0]]]]},
  {name:'Shell features', sym:'puzzle', q:'Which shell features do you want?'},
- {name:'Tools', sym:'package', q:'Which tools should be installed?', hint:'From the Brewfile, plus Node.js (not in the Brewfile yet).', groups:[
+ {name:'Tools', sym:'package', q:'Which tools should be installed?', hint:'From the Brewfile. Unticked ones are optional.', groups:[
    ['Apps', [
      ['iterm2','app:iterm2|terminal','iTerm2','Terminal',1],
      ['visual-studio-code','app:vscode|code','Visual Studio Code','Editor',1,installed],
@@ -131,13 +131,13 @@ const STEPS = [
      ['binutils binwalk cifer dex2jar dns2tcp fcrackzip foremost hydra john knock netpbm nmap pngcheck socat sqlmap tcpflow tcpreplay ucspi-tcp xpdf xz','~radar','Security set','nmap, sqlmap, john, hydra and 16 more',1]]]]},
  {name:'macOS defaults', sym:'settings', q:'Which macOS defaults should change?', hint:'Sections of osx.sh. These are opinionated, so read the commands first.', groups:[['', [
    ['General UI/UX','~app-window','General UI','Panels, dialogs, smart quotes',1],
-   ['Trackpad & keyboard','~keyboard','Input','Tap to click, fast key repeat',1],
+   ['Trackpad, mouse, keyboard, Bluetooth accessories, and input','~keyboard','Input','Tap to click, fast key repeat',1],
    ['Screen','~monitor','Screen','Screenshots, password on wake',1],
    ['Finder','~folder','Finder','Hidden files, path bar',1],
-   ['Dock','~dock','Dock','Icon size, hot corners',1],
+   ['Dock, Dashboard, and hot corners','~dock','Dock','Icon size, hot corners',1],
    ['Safari & WebKit','safari','Safari','Developer settings',0],
    ['Terminal & iTerm 2','iterm2','Terminal & iTerm2','Themes and encoding',1],
-   ['Google Chrome','googlechrome','Chrome','Gestures and print dialog',0]]]]},
+   ['Google Chrome & Google Chrome Canary','googlechrome','Chrome','Gestures and print dialog',0]]]]},
  {name:'Data stores', sym:'database', q:'Do you need any databases?', hint:'Optional. Start one later with brew services.', groups:[['', [
    ['postgresql@17','postgresql','PostgreSQL 17','Relational',0],
    ['mysql','mysql','MySQL','With MySQL Workbench',0],
@@ -159,20 +159,18 @@ const items = i => groups(i).flatMap(g => g[1]);
 const isOn = (i,t) => STEPS[i].radio ? t[0]===shell : (checked[t[0]] ?? !!t[4]);
 const picked = i => items(i).filter(t => isOn(i,t)).map(t => t[0]);
 
+// The real commands the app would run. Nothing picked means no command: a bare step installs everything.
+const only = (list, step, env='') => list.length && `${env}./.dots ${list.map(x=>/^[\w@.\/-]+$/.test(x)?`--only=${x}`:`--only='${x}'`).join(' ')} ${step}`;
 function commands(i){
-  const p = picked(i);
+  const p = picked(i), names = p.flatMap(x => x.split(' '));
   switch(i){
-    case 0: return [p.includes('bootstrap') && './.dots bootstrap', p.some(x=>x!=='bootstrap') && './.dots osxprep'];
-    case 1: return [`DEFAULT_SHELL=${shell} ./.dots ${shell}`];
-    case 2: { const f = p.filter(x=>x!=='oh-my-zsh'); return [f.length && 'brew install '+f.join(' '),
-      p.includes('oh-my-zsh') && 'sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc']; }
-    case 3: { const casks = groups(3)[0][1].map(t=>t[0]);
-      const c = p.filter(x=>casks.includes(x)), f = p.filter(x=>!casks.includes(x));
-      return [f.length && 'brew install '+f.join(' '), c.length && 'brew install --cask '+c.join(' ')]; }
-    case 4: return p.map(x => `./osx.sh   # section: ${x}`);
-    case 5: return [p.includes('mongodb-community') && 'brew tap mongodb/brew', p.length && 'brew install '+p.join(' '), p.includes('mysql') && 'brew install --cask mysqlworkbench'];
+    case 0: return [p.includes('bootstrap') && './.dots bootstrap', only(p.filter(x=>x!=='bootstrap'), 'osxprep')];
+    case 2: return [only(p, shell, `DEFAULT_SHELL=${shell} `)];
+    case 3: return [only(names, 'brew')];
+    case 4: return [only(p, 'osx')];
+    case 5: return [only(p, 'datastores')];
   }
-  return [];
+  return []; // step 1 only chooses DEFAULT_SHELL
 }
 const esc = s => s.replace(/[&<]/g, c => c==='&'?'&amp;':'&lt;');
 const terminal = (lines, open, title='Command preview', out='') => `<details id="cmd" ${open?'open':''}><summary>${title}</summary><pre>${lines.filter(Boolean).map(l=>`<span class="p">$</span> ${esc(l)}`).join('\n')||'# Nothing selected'}${out&&'\n'+out}\n<span class="p">$</span> <span class="cursor"></span></pre></details>`;
@@ -209,7 +207,7 @@ function render(){
   view.innerHTML = step===6 ? (run?progress():review()) :
     `<div><h1>${s.q}</h1><p class="muted">${s.hint || (step===2?`Features for ${shell==='zsh'?'zsh':'Bash 5'}.`:'')}</p></div>` +
     groups(step).map(([title,list]) => (title?`<h2>${title}</h2>`:'') + `<div class="grid">${list.map(tile).join('')}</div>`).join('') +
-    terminal(commands(step), wasOpen ?? true);
+    terminal(commands(step===1?2:step), wasOpen ?? true);
   const n = step<6 ? picked(step).length : [3,5].reduce((a,i)=>a+picked(i).length,0);
   document.getElementById('count').textContent = `Step ${step+1} of 7 · ${n} selected`;
   document.getElementById('back').disabled = step===0;

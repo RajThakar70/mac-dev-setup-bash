@@ -6,5 +6,5 @@
 - [x] Details popover on multi-package tiles, descriptions stored locally (done 2026-11-28)
 - [ ] Future scope: retry mechanism for failed installs
 - [ ] VM to test the application, plus test cases
-- [ ] Refactor files so similar things live in the same file
-- [ ] Plan how to build the macOS app
+- [x] Refactor files so similar things live in the same file (done 2026-11-28)
+- [x] Plan how to build the macOS app (done 2026-11-28)

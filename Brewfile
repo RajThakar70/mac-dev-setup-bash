@@ -1,4 +1,4 @@
-# Brewfile: everything brew.sh installs, in one declarative list.
+# Brewfile: everything `.dots brew` installs, in one declarative list.
 #
 #   brew bundle --file=Brewfile          # install / update everything below
 #   brew bundle check --file=Brewfile    # exit 0 if everything is installed
@@ -36,6 +36,7 @@ brew "wget"
 
 brew "python"     # latest Python 3 (python3 / pip3)
 brew "lua"
+# brew "node"
 # brew "rbenv"
 # brew "ruby-build"
 # brew "php"

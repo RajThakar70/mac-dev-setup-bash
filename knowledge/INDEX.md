@@ -4,3 +4,5 @@
 - decisions.md: decisions and why (create when first needed)
 - task/TASKS.md: dated task list, read with PROGRESS.md
 - notes/mockup.md: UI mockup
+- notes/scripts.md: setup scripts and tests
+- plans/: scripts plan (2026-11-28) and macos-app.md

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Usage: ./.dots [--dry-run] [--yes] <step> [<step> ...]
+# Usage: ./.dots [--dry-run] [--yes] [--only=ITEM ...] <step> [<step> ...]
 #
 # Steps (run in the order given):
 #   bootstrap   copy the dotfiles in this repo into ~ (existing files are backed up)
@@ -8,13 +8,15 @@
 #   brew        install Homebrew and everything in Brewfile
 #   bash        Bash 5 + bash-completion@2
 #   zsh         Oh My Zsh + zsh plugins
-#   osx         apply macOS defaults (read osx.sh first!)
+#   osx         apply macOS defaults (read scripts/macos.sh first!)
 #   datastores  databases (mysql, postgres, redis, ...)
 #   all         bootstrap osxprep brew bash zsh osx
 #
 # Options:
 #   --dry-run   print what would run, change nothing (same as DRY_RUN=1)
 #   --yes, -y   don't ask for confirmation
+#   --only=ITEM run just this item of ONE step (repeatable); items are listed
+#               at the top of scripts/*.sh. For osx, a section name.
 #
 # Environment:
 #   DEFAULT_SHELL=zsh|bash   login shell to set during `all` (default: zsh)
@@ -27,22 +29,32 @@ source ./lib/common.sh
 DEFAULT_SHELL="${DEFAULT_SHELL:-zsh}"
 ASSUME_YES=0
 STEPS=()
+ONLY=""   # never inherited from the environment
+NL=$'\n'
 
-usage() { sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; }
 
 for arg in "$@"; do
     case "${arg}" in
         --dry-run) DRY_RUN=1 ;;
         --yes|-y)  ASSUME_YES=1 ;;
         -h|--help) usage; exit 0 ;;
+        --only=*)
+            item="${arg#--only=}"
+            [[ -n "${item}" ]] || die "--only needs an item."
+            ONLY="${ONLY}${ONLY:+${NL}}${item}" ;;
         all)       STEPS+=(bootstrap osxprep brew bash zsh osx) ;;
         bootstrap|osxprep|brew|bash|zsh|osx|datastores) STEPS+=("${arg}") ;;
         *) die "Unknown step: ${arg} (see ./.dots --help)" ;;
     esac
 done
-export DRY_RUN
+export DRY_RUN ONLY
 
 [[ ${#STEPS[@]} -gt 0 ]] || { usage; exit 1; }
+if [[ -n "${ONLY}" ]]; then
+    [[ ${#STEPS[@]} -eq 1 && "${STEPS[0]}" != "bootstrap" ]] ||
+        die "--only works with exactly one step, and not with bootstrap."
+fi
 [[ "${DEFAULT_SHELL}" == "zsh" || "${DEFAULT_SHELL}" == "bash" ]] || die "DEFAULT_SHELL must be zsh or bash."
 
 banner() {
@@ -91,10 +103,12 @@ bootstrap() {
         fi
         copied=$((copied + 1))
     done < <(find . \
-        \( -name .git -o -name lib -o -name init -o -name tests -o -name .github \) -prune -o \
+        \( -name .git -o -name lib -o -name init -o -name tests -o -name .github \
+           -o -name scripts -o -name knowledge -o -name design -o -name .claude \) -prune -o \
         \( -type f -o -type l \) \
         ! -name .dots ! -name '*.sh' ! -name 'Brewfile*' ! -name .DS_Store \
         ! -name README.md ! -name CREDITS.md ! -name LICENSE \
+        ! -name AGENTS.md ! -name CLAUDE.md \
         -print0)
 
     echo "Copied ${copied} file(s) into ${HOME}."
@@ -106,7 +120,7 @@ bootstrap() {
 login_shell_flag() { [[ "${DEFAULT_SHELL}" == "$1" ]] && echo 1 || echo 0; }
 
 run_steps() {
-    local step
+    local step status=0
     for step in "${STEPS[@]}"; do
         case "${step}" in
             bootstrap)
@@ -114,25 +128,26 @@ run_steps() {
                 bootstrap ;;
             osxprep)
                 banner "Updating macOS and installing Xcode Command Line Tools."
-                ./osxprep.sh ;;
+                ./scripts/install.sh osxprep ;;
             brew)
                 banner "Installing Homebrew and the Brewfile. This can take a while."
-                ./brew.sh ;;
+                ./scripts/install.sh brew ;;
             bash)
                 banner "Setting up Bash 5 + bash-completion@2."
-                SET_LOGIN_SHELL="$(login_shell_flag bash)" ./bash.sh ;;
+                SET_LOGIN_SHELL="$(login_shell_flag bash)" ./scripts/shell.sh bash ;;
             zsh)
                 banner "Setting up zsh + Oh My Zsh."
-                SET_LOGIN_SHELL="$(login_shell_flag zsh)" ./zsh.sh ;;
+                SET_LOGIN_SHELL="$(login_shell_flag zsh)" ./scripts/shell.sh zsh ;;
             osx)
-                # Read osx.sh and tweak it before running: the defaults are opinionated.
+                # Read scripts/macos.sh and tweak it before running: the defaults are opinionated.
                 banner "Setting macOS defaults."
-                ./osx.sh ;;
+                ./scripts/macos.sh ;;
             datastores)
                 banner "Installing data stores."
-                ./datastores.sh ;;
-        esac
+                ./scripts/install.sh datastores ;;
+        esac || status=1
     done
+    return "${status}"
 }
 
 if [[ "${ASSUME_YES}" != "1" && "${DRY_RUN}" != "1" ]]; then
@@ -149,6 +164,6 @@ for step in "${STEPS[@]}"; do
     fi
 done
 
-run_steps
+run_steps || { banner "Finished with errors; see above."; exit 1; }
 
 banner "Done. Restart your computer so every change takes effect."

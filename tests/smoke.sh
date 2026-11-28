@@ -22,7 +22,7 @@ pass() { printf '  \033[32mok\033[0m   %s\n' "$*"; }
 fail() { printf '  \033[31mFAIL\033[0m %s\n' "$*"; failures=$((failures + 1)); }
 section() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 
-SCRIPTS=(.dots brew.sh bash.sh zsh.sh osxprep.sh osx.sh datastores.sh lib/common.sh tests/smoke.sh)
+SCRIPTS=(.dots scripts/install.sh scripts/shell.sh scripts/macos.sh lib/common.sh tests/smoke.sh tests/cases.sh)
 SHARED=(.bash_profile .bashrc .exports .aliases .functions .bash_prompt)
 ZSH_FILES=(.zshrc .zprofile .zsh_prompt)
 
@@ -54,6 +54,9 @@ else
 fi
 if ./.dots nonsense > /dev/null 2>&1; then fail ".dots rejects unknown steps"; else pass ".dots rejects unknown steps"; fi
 
+section "Behaviour cases"
+if tests/cases.sh; then pass "tests/cases.sh"; else fail "tests/cases.sh (see above)"; fi
+
 section "Bootstrap into a throwaway HOME"
 FAKE_HOME="$(mktemp -d)"
 trap 'rm -rf "${FAKE_HOME}"' EXIT
@@ -69,7 +72,7 @@ fi
 for f in .bash_profile .zshrc .zprofile .zsh_prompt .aliases .functions .exports .gitconfig .vimrc; do
     if [[ -f "${FAKE_HOME}/$f" ]]; then pass "copied $f"; else fail "missing $f"; fi
 done
-for f in brew.sh .dots Brewfile README.md lib/common.sh; do
+for f in scripts .dots Brewfile README.md lib/common.sh; do
     if [[ -e "${FAKE_HOME}/$f" ]]; then fail "should not copy $f"; else pass "did not copy $f"; fi
 done
 if grep -qx "real-key" "${FAKE_HOME}/.aws/credentials"; then pass "kept existing AWS credentials"; else fail "overwrote AWS credentials"; fi

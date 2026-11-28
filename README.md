@@ -18,6 +18,8 @@ tests/smoke.sh                 # safe: lint + test in a throwaway HOME, installs
 ./.dots all                    # bootstrap osxprep brew bash zsh osx (zsh becomes the login shell)
 DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 ./.dots bootstrap zsh          # or pick individual steps
+./.dots --only=git --only=iterm2 brew    # or individual items of one step
+./.dots --only=Finder --only=Screen osx  # macOS defaults by section
 ```
 
 | Step | What it does |
@@ -27,8 +29,12 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 | `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
 | `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
-| `osx` | macOS defaults from [`osx.sh`](osx.sh). Read it first. |
+| `osx` | macOS defaults from [`scripts/macos.sh`](scripts/macos.sh). Read it first. |
 | `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). |
+
+Item names for `--only` are listed at the top of the files in [`scripts/`](scripts). `--only` takes one step at a time; with `bash` or `zsh` it still sets the `DEFAULT_SHELL` login shell.
+
+> The long guide below predates this layout: where it says `bootstrap.sh`, `osxprep.sh`, `brew.sh`, `osx.sh` or `datastores.sh`, use the matching `./.dots` step.
 
 Shell files: `.exports`, `.aliases` and `.functions` are shared by both shells.
 Bash uses `.bash_profile` / `.bashrc` / `.bash_prompt`; zsh uses `.zprofile` /
@@ -263,13 +269,13 @@ The `bootstrap.sh` script will sync the dev-setup repo to your local home direct
 
 First, fork or [clone the repo](#clone-the-repo).  The `bootstrap.sh` script will pull in the latest version and copy the files to your home folder `~`:
 
-    $ source bootstrap.sh
+    $ ./.dots bootstrap
 
 To update later on, just run that command again.
 
 Alternatively, to update while avoiding the confirmation prompt:
 
-    $ set -- -f; source bootstrap.sh
+    $ ./.dots --yes bootstrap
 
 #### Running without Git
 
@@ -325,7 +331,7 @@ You could also use `~/.extra` to override settings, functions, and aliases from 
 
 Run the `osxprep.sh` script:
 
-    $ ./osxprep.sh
+    $ ./.dots osxprep
 
 `osxprep.sh` will first install all updates.  If a restart is required, simply run the script again.  Once all updates are installed, `osxprep.sh` will then [Install Xcode Command Line Tools](#install-xcode-command-line-tools).
 
@@ -365,7 +371,7 @@ Some of the apps installed by the `brew.sh` script include: Chrome, Firefox, Sub
 
 Run the `brew.sh` script:
 
-    $ ./brew.sh
+    $ ./.dots brew
 
 The `brew.sh` script takes awhile to complete, as some formulae need to be installed from source.
 
@@ -384,7 +390,7 @@ When setting up a new Mac, you may want to set OS X defaults geared towards deve
 
 Run the `osx.sh` script:
 
-    $ ./osx.sh
+    $ ./.dots osx
 
 **For your terminal customization to take full effect, quit and re-start the terminal.**
 
@@ -437,7 +443,7 @@ To set up a development environment to work with Spark, Hadoop MapReduce, and Am
 
 To set up common data stores, run the `datastores.sh` script:
 
-    $ ./datastores.sh
+    $ ./.dots datastores
 
 [Section 5: Data Stores](#section-5-data-stores) describes the installed packages and usage.
 

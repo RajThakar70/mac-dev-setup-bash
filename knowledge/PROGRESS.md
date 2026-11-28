@@ -4,12 +4,10 @@
 Native macOS app (SwiftUI) fronting these setup scripts. Design system: https://claude.ai/artifact/75TVSQG3hyMyQNXw1zLZ6V
 
 ## Now
-Mockup has a package details popover. Planning refactor, testing and the app.
+Scripts refactored with per-item selection; local tests pass. VM runner written, never run.
 
 ## Next step
-Get the app engine choice (all Swift, recommended, vs Swift UI over the scripts), then write the plan in `knowledge/plans/` for approval.
+With user OK: install Tart, download the image, run `tests/vm.sh`, then the VM cases in `tests/README.md`.
 
 ## Open questions
-- App engine. If all Swift: skip merging the setup scripts (picked as the refactor) since they would be retired?
-- Add Node.js to the Brewfile?
-- Full Xcode is not installed (needed for UI tests).
+- Full Xcode is not installed (needed for the app).

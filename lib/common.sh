@@ -2,7 +2,7 @@
 # Shared helpers for the setup scripts. Source it, don't run it:
 #   source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 
-# Repo root (the folder that holds .dots, brew.sh, ...).
+# Repo root (the folder that holds .dots, Brewfile, ...).
 DOTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export DOTS_DIR
 
@@ -20,6 +20,38 @@ run() {
     else
         "$@"
     fi
+}
+
+# Items picked with `.dots --only=`, one per line. Empty means everything.
+ONLY="${ONLY:-}"
+selected() { [[ -z "${ONLY}" ]] || grep -qxF -- "$1" <<< "${ONLY}"; }
+
+# Die unless every picked item is in the list $1 (one per line).
+check_only() {
+    local item
+    [[ -z "${ONLY}" ]] && return 0
+    while IFS= read -r item; do
+        grep -qxF -- "${item}" <<< "$1" || die "Unknown item: ${item}"
+    done <<< "${ONLY}"
+}
+
+# scripts/macos.sh is split into sections by "####" comment boxes.
+section_names() {
+    awk '/^##########/ { box = !box; first = box; next }
+         box && first { sub(/^# /, ""); sub(/ *#$/, ""); first = 0
+                        if ($0 != "Kill affected applications") print }' "$1"
+}
+
+# filter_sections FILE NAME...: the preamble, the named sections and the closing step.
+filter_sections() {
+    local file="$1"; shift
+    WANT="$(printf '%s\n' "$@")" awk '
+        BEGIN { n = split(ENVIRON["WANT"], a, "\n"); for (i = 1; i <= n; i++) want[a[i]] = 1; keep = 1 }
+        /^##########/ { box = !box; if (box) { first = 1; bar = $0 } else if (keep) print; next }
+        box && first { first = 0; name = $0; sub(/^# /, "", name); sub(/ *#$/, "", name)
+                       keep = (name in want) || name == "Kill affected applications"
+                       if (keep) print bar }
+        keep' "${file}"
 }
 
 is_macos() { [[ "$(uname -s)" == "Darwin" ]]; }
