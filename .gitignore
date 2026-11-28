@@ -31,3 +31,6 @@ scratch/
 
 # Generated knowledge graph (Graphify)
 knowledge/graphify-out/
+
+# App icons copied from this Mac for the UI mockup (vendor trademarks)
+design/mockup/icons/
