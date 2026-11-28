@@ -4,11 +4,12 @@
 Native macOS app (SwiftUI) fronting these setup scripts. Design system: https://claude.ai/artifact/75TVSQG3hyMyQNXw1zLZ6V
 
 ## Now
-HTML mockup of the 7-step wizard in `design/mockup/index.html`, awaiting review.
+Mockup has a package details popover. Planning refactor, testing and the app.
 
 ## Next step
-Apply review feedback to the mockup. The SwiftUI theme layer (tokens, asset catalog, sync script) is not started.
+Get the app engine choice (all Swift, recommended, vs Swift UI over the scripts), then write the plan in `knowledge/plans/` for approval.
 
 ## Open questions
-- Scripts can't install a chosen subset: add per-item selection to Brewfile, osx.sh and datastores.sh?
+- App engine. If all Swift: skip merging the setup scripts (picked as the refactor) since they would be retired?
 - Add Node.js to the Brewfile?
+- Full Xcode is not installed (needed for UI tests).
