@@ -6,3 +6,4 @@
   (names: vscode, chrome, docker, iterm2, sublime).
 - Colour values are hand-copied from the design system's tokens.json.
 - Per-item commands shown are what the app would run; the scripts don't support subsets yet.
+- Bundle tiles have a Details popover; package descriptions are in `design/mockup/details.js`.

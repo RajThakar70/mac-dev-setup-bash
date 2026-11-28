@@ -36,6 +36,13 @@ h1{font-size:28px;line-height:34px;letter-spacing:-.01em}h2{font-size:20px;line-
 .tile:has(:checked)::after{content:"✓";position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:9px;background:var(--accent);color:var(--on-accent);text-align:center;font-size:11px}
 .tile:has(:focus-visible){outline:2px solid var(--accent-ink);outline-offset:2px}
 .tile strong{display:block;font-size:15px;line-height:20px}
+.cell{position:relative;display:grid}
+.cell:has(.more) .tile{padding-bottom:31px}.cell:has(.more) .tile:has(:checked){padding-bottom:30px}
+.more{position:absolute;right:8px;bottom:8px;border:0;padding:0 4px;font-size:11px;color:var(--accent-ink);text-decoration:underline}
+[popover]{margin:auto;width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto;padding:16px;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;box-shadow:0 20px 60px #0005}
+[popover]::backdrop{background:#0006}
+dt{font:600 12px/18px ui-monospace,"SF Mono",Menlo,monospace;margin-top:8px}dd{color:var(--ink-muted)}
+[popover] button{margin-top:16px}
 .slot{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:6px}
 .slot img{width:32px;height:32px}
 .ic{display:inline-block;width:32px;height:32px;flex:none;background:currentColor;mask:var(--u) center/contain no-repeat;-webkit-mask:var(--u) center/contain no-repeat}
@@ -66,7 +73,9 @@ footer .cap{margin-right:auto}
     <footer><span class="cap" id="count"></span><button id="back">Back</button><button id="next" class="primary">Continue</button></footer>
   </main>
 </div>
+<div id="info" popover aria-labelledby="info-title"></div>
 
+<script src="details.js"></script>
 <script>
 // Lucide stands in for SF Symbols, which browsers can't draw. Product marks: Simple Icons (CC0), drawn in ink.
 const sf = n => `https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/icons/${n}.svg`;
@@ -168,7 +177,13 @@ function commands(i){
 const esc = s => s.replace(/[&<]/g, c => c==='&'?'&amp;':'&lt;');
 const terminal = (lines, open, title='Command preview', out='') => `<details id="cmd" ${open?'open':''}><summary>${title}</summary><pre>${lines.filter(Boolean).map(l=>`<span class="p">$</span> ${esc(l)}`).join('\n')||'# Nothing selected'}${out&&'\n'+out}\n<span class="p">$</span> <span class="cursor"></span></pre></details>`;
 
-const tile = t => `<label class="tile"><input type="${STEPS[step].radio?'radio':'checkbox'}" name="s${step}" value="${t[0]}" ${isOn(step,t)?'checked':''}>${icon(t[1])}<span><strong>${t[2]}</strong><span class="muted">${t[3]}</span>${t[5]||''}</span></label>`;
+// bundle tiles (more than one package) get a Details button, outside the label so it doesn't toggle the tile
+const packages = t => t[0]==='mysql' ? ['mysql','mysqlworkbench'] : t[0].split(' ');
+const more = t => step!==4 && packages(t).length>1 ? `<button class="more" data-info="${t[0]}" aria-label="Details: ${t[2]}">Details</button>` : '';
+const showInfo = id => { const t = items(step).find(x=>x[0]===id), box = document.getElementById('info');
+  box.innerHTML = `<h2 id="info-title">${t[2]}</h2><dl>${packages(t).map(n=>`<dt>${n}</dt><dd>${DETAILS[n]||''}</dd>`).join('')}</dl><button popovertarget="info" popovertargetaction="hide">Close</button>`;
+  box.showPopover(); };
+const tile = t => `<div class="cell"><label class="tile"><input type="${STEPS[step].radio?'radio':'checkbox'}" name="s${step}" value="${t[0]}" ${isOn(step,t)?'checked':''}>${icon(t[1])}<span><strong>${t[2]}</strong><span class="muted">${t[3]}</span>${t[5]||''}</span></label>${more(t)}</div>`;
 
 function review(){
   const rows = [0,1,2,3,4,5].map(i => `<tr><td>${mask(sf(STEPS[i].sym),'s')}</td><td><strong>${STEPS[i].name}</strong></td><td class="muted">${items(i).filter(t=>isOn(i,t)).map(t=>t[2]).join(', ')||'Skipped'}</td></tr>`).join('');
@@ -214,13 +229,15 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.i) go(+b.dataset.i);
+  if (b.dataset.info) showInfo(b.dataset.info);
+  else if (b.dataset.i) go(+b.dataset.i);
   else if (b.id==='back') go(step-1);
   else if (b.id==='next') { if (step<6) go(step+1); else { run=1; render(); } }
   else if (b.id==='demo') { run = run===1?2:1; render(); }
   else if (b.id==='theme') { const r=document.documentElement; const dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme:dark)').matches; r.dataset.theme = dark?'light':'dark'; }
 });
 document.addEventListener('keydown', e => {
+  if (document.querySelector(':popover-open')) return; // Escape closes the popover, not the step
   if (e.key==='Escape') go(step-1);
   if (e.key==='Enter' && !e.target.closest('button,summary')) document.getElementById('next').click();
 });
