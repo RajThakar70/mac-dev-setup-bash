@@ -12,19 +12,20 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 osxprep() {
     check_only "$(printf '%s\n' updates rosetta xcode)"
     sudo_keepalive
+    local status=0
 
     if selected updates; then
         info "Installing macOS updates. If a restart is needed, run this again afterwards."
-        run sudo softwareupdate --install --all --verbose
+        run sudo softwareupdate --install --all --verbose || status=1
     fi
 
     # Rosetta 2 lets Intel-only apps run on Apple Silicon.
     if selected rosetta && [[ "$(uname -m)" == "arm64" ]] && ! /usr/bin/pgrep -q oahd; then
         info "Installing Rosetta 2"
-        run sudo softwareupdate --install-rosetta --agree-to-license
+        run sudo softwareupdate --install-rosetta --agree-to-license || status=1
     fi
 
-    selected xcode || return 0
+    selected xcode || return "${status}"
     if xcode-select -p > /dev/null 2>&1; then
         echo "Xcode Command Line Tools are already installed."
     else
@@ -35,6 +36,7 @@ osxprep() {
             until xcode-select -p > /dev/null 2>&1; do sleep 10; done
         fi
     fi
+    return "${status}"
 }
 
 brew_packages() {
@@ -53,8 +55,11 @@ brew_packages() {
 
     sudo_keepalive
     ensure_homebrew
-    info "Updating Homebrew"
-    run brew update
+    # The app updates once, then sets SKIP_BREW_UPDATE for the following items.
+    if [[ "${SKIP_BREW_UPDATE:-0}" != "1" ]]; then
+        info "Updating Homebrew"
+        run brew update
+    fi
 
     # A selection installs only what was picked: no upgrade or cleanup of the rest.
     if [[ -z "${ONLY}" ]]; then

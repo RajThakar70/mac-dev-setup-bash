@@ -4,10 +4,11 @@
 Native macOS app (SwiftUI) fronting these setup scripts. Design system: https://claude.ai/artifact/75TVSQG3hyMyQNXw1zLZ6V
 
 ## Now
-Wizard screens built (`scripts/build-app --open`); user to click through.
+Install engine built; password flow proven in the VM with a stand-in helper.
 
 ## Next step
-Apply feedback, then the installer engine (`plans/macos-app.md`, step 5): decide how the app runs steps and asks for the admin password. VM cases 5, 8, 10 still unrun.
+User runs the app cases in `tests/README.md` via `tests/vm.sh --app`. Then plan step 6 (port scripts to Swift) or retry (step 7). VM cases 5, 8, 10 still unrun.
 
 ## Open questions
+- Homebrew install on a Mac without it is untested (VM image already has it).
 - `tests/smoke.sh` printed "rm: Directory not empty" on cleanup in the VM; harmless, not investigated.

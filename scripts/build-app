@@ -24,6 +24,19 @@ cat > "${app}/Contents/Info.plist" <<'PLIST'
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
+# The setup scripts and dotfiles the app runs (tracked files only).
+setup="${app}/Contents/Resources/setup"
+mkdir -p "${setup}"
+(cd .. && git ls-files -z) | while IFS= read -r -d '' file; do
+    case "${file}" in
+        MacDevSetup/*|design/*|knowledge/*|tests/*|.github/*|.claude/*|AGENTS.md|CLAUDE.md) continue ;;
+    esac
+    mkdir -p "${setup}/$(dirname "${file}")"
+    cp -pP "../${file}" "${setup}/${file}"
+done
+cp askpass.sh "${app}/Contents/Resources/"
+chmod +x "${app}/Contents/Resources/askpass.sh"
+
 codesign --force --sign - "${app}" 2> /dev/null
 echo "Built ${app}"
 if [[ "${1:-}" == "--open" ]]; then open "${app}"; fi

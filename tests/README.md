@@ -5,7 +5,8 @@
 | Behaviour cases | `tests/cases.sh` | No |
 | Lint, shells, throwaway HOME (includes the cases) | `tests/smoke.sh` | No |
 | Smoke test + zsh setup in a disposable VM | `tests/vm.sh` | Only the VM |
-| Real installs, checked (VM cases 1-4, 6, 7, 9) | `tests/vm.sh tests/vm-cases.sh` | Only the VM |
+| Try the app in a VM window | `tests/vm.sh --app` | Only the VM |
+| Real installs, checked (VM cases 1-4, 6, 7, 9 and the password flow) | `tests/vm.sh tests/vm-cases.sh` | Only the VM |
 
 ## VM test cases
 
@@ -23,3 +24,14 @@ Cases 5, 8 and 10 are manual: `KEEP=1 tests/vm.sh '<command>'`. The base image a
 | 8 | `./.dots --yes osxprep` | Updates and Command Line Tools complete; re-run is safe |
 | 9 | Run case 2 twice | Second run succeeds without reinstalling |
 | 10 | Case 4 with the network off | Exits non-zero and says what failed |
+
+## App test cases (`tests/vm.sh --app`, password: admin)
+
+| # | Do | Expected |
+| --- | --- | --- |
+| A | Pick only Rosetta 2 and Lua, then Install | Confirmation first; password dialog only if needed; both end "Installed" |
+| B | Choose Bash 5, Install, press Cancel in the password dialog | That item says "Failed"; the rest still run |
+| C | Same again, type the password | Login shell becomes Bash 5 |
+| D | Press Stop during a long install | Current item "Failed", the rest "Queued" |
+| E | Tick macOS defaults "Finder" only | One row; Finder shows hidden files afterwards |
+| F | Quit the app mid-install, reopen | No script left running; a new install works |

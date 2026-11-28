@@ -71,7 +71,7 @@ banner() {
 # Credential templates (.aws/, .s3cfg, .mrjob.conf) are only copied when you
 # don't have one yet, so real keys are never overwritten by placeholders.
 bootstrap() {
-    local backup_dir rel dest copied=0 backed_up=0
+    local backup_dir rel dest copied=0 backed_up=0 failed=0
     backup_dir="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
     while IFS= read -r -d '' rel; do
@@ -99,7 +99,7 @@ bootstrap() {
         if [[ -L "${rel}" ]]; then
             run ln -s "$(readlink "${rel}")" "${dest}"
         else
-            run cp -p "${rel}" "${dest}"
+            run cp -p "${rel}" "${dest}" || failed=1
         fi
         copied=$((copied + 1))
     done < <(find . \
@@ -116,6 +116,7 @@ bootstrap() {
     if [[ ${backed_up} -gt 0 ]]; then
         echo "Backed up ${backed_up} replaced file(s) to ${backup_dir}"
     fi
+    return "${failed}"
 }
 
 login_shell_flag() { [[ "${DEFAULT_SHELL}" == "$1" ]] && echo 1 || echo 0; }

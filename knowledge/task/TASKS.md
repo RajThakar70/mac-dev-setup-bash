@@ -11,3 +11,5 @@
 - [x] SwiftUI theme layer, token sync script and colour preview (done 2026-11-28)
 - [x] Bundle free product icons and build the app item catalog (done 2026-11-28)
 - [x] Wizard screens in the macOS app, without installing (done 2026-11-28)
+- [x] Install engine with password dialog (done 2026-11-28)
+- [ ] Test the app in the VM (user)

@@ -6,3 +6,4 @@
 - `.dots` exits non-zero if any step failed.
 - Tests: `tests/README.md`. Tart comes from `openai/tools/tart`; its `softnet` dependency is left untrusted in Homebrew (user's choice), so upgrading Tart needs a trust again.
 - VM shared folder: copy with `cp -RX` (symlinks fail on extended attributes). `tart exec` has no terminal.
+- With `SUDO_ASKPASS` set (the app), `sudo` is wrapped to add `-A` and nothing prompts up front. `SKIP_BREW_UPDATE=1` skips `brew update`.

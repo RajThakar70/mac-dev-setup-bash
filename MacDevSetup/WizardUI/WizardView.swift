@@ -1,14 +1,22 @@
 import AppKit
 import Catalog
 import DesignSystem
+import Engine
 import SwiftUI
 
 public struct WizardView: View {
     @State private var wizard: Wizard
     @State private var showCommands = true
+    @State private var installer: Installer?
+    @State private var confirmInstall = false
+    private let runner: Installer.Runner?
     @Environment(\.colorScheme) private var scheme
 
-    public init(catalog: Catalog, page: Wizard.Page = .prepare) {
+    /// Without a runner (no bundled scripts) Install stays disabled.
+    public init(catalog: Catalog, page: Wizard.Page = .prepare, runner: Installer.Runner? = nil,
+                installer: Installer? = nil) {
+        self.runner = runner
+        _installer = State(initialValue: installer)
         var wizard = Wizard(catalog: catalog)
         wizard.go(to: page)
         _wizard = State(initialValue: wizard)
@@ -16,24 +24,40 @@ public struct WizardView: View {
 
     public var body: some View {
         HStack(spacing: 0) {
-            sidebar
+            sidebar.disabled(installer != nil)
             VStack(spacing: 0) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: Spacing.space4) {
-                        if wizard.page == .review { review } else { stepContent }
+                if let installer {
+                    InstallView(installer: installer)
+                    Divider()
+                    installFooter(installer)
+                } else {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: Spacing.space4) {
+                            if wizard.page == .review { review } else { stepContent }
+                        }
+                        .padding(Spacing.space8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .padding(Spacing.space8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .id(wizard.page)  // each page starts at the top
+                    Divider()
+                    footer
                 }
-                .id(wizard.page)  // each page starts at the top
-                Divider()
-                footer
             }
             .background(Color.ds.bg)
         }
         .foregroundStyle(Color.ds.ink)
         .font(.ds.body)
         .frame(minWidth: 780, minHeight: 560)
+        .confirmationDialog("Install on this Mac?", isPresented: $confirmInstall) {
+            Button("Install \(InstallTask.list(for: wizard).count) items") { install() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This installs software and changes settings and files in your home folder. Replaced dotfiles are backed up.")
+        }
+        // Don't leave scripts running after the app quits.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+            installer?.stop()
+        }
     }
 
     private var sidebar: some View {
@@ -118,8 +142,32 @@ public struct WizardView: View {
             Divider()
         }
         CommandPreview(commands: wizard.allCommands, isExpanded: $showCommands)
-        Text("Installing from the app isn't built yet. Run these commands in Terminal from the setup folder.")
-            .font(.ds.caption).foregroundStyle(Color.ds.inkMuted)
+        if runner == nil {
+            Text("This build has no setup scripts inside. Build the app with scripts/build-app.")
+                .font(.ds.caption).foregroundStyle(Color.ds.inkMuted)
+        }
+    }
+
+    private func install() {
+        guard let runner else { return }
+        let installer = Installer(tasks: InstallTask.list(for: wizard), runner: runner)
+        self.installer = installer
+        installer.start()
+    }
+
+    private func installFooter(_ installer: Installer) -> some View {
+        HStack(spacing: Spacing.space2) {
+            Text("\(installer.count(.installed)) installed · \(installer.count(.failed)) failed · \(installer.count(.queued)) queued")
+                .font(.ds.caption).foregroundStyle(Color.ds.inkMuted)
+            Spacer()
+            if installer.isFinished {
+                Button("Done") { self.installer = nil }.buttonStyle(PrimaryButtonStyle())
+            } else {
+                Button("Stop") { installer.stop() }
+            }
+        }
+        .padding(.horizontal, Spacing.space8)
+        .padding(.vertical, Spacing.space4)
     }
 
     private var footer: some View {
@@ -133,10 +181,12 @@ public struct WizardView: View {
             Button("Back") { wizard.back() }
                 .keyboardShortcut(.cancelAction)
                 .disabled(wizard.page == .prepare)
-            Button(wizard.page == .review ? "Install" : "Continue") { wizard.next() }
+            Button(wizard.page == .review ? "Install" : "Continue") {
+                if wizard.page == .review { confirmInstall = true } else { wizard.next() }
+            }
                 .keyboardShortcut(.defaultAction)
                 .buttonStyle(PrimaryButtonStyle())
-                .disabled(wizard.page == .review)  // ponytail: no install engine yet (app plan step 5)
+                .disabled(wizard.page == .review && (runner == nil || InstallTask.list(for: wizard).isEmpty))
         }
         .padding(.horizontal, Spacing.space8)
         .padding(.vertical, Spacing.space4)

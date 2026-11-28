@@ -1,6 +1,9 @@
 # macOS app (`MacDevSetup/`)
 
-- Swift package; `DesignSystem`, `Catalog` (data and `Wizard` state), `WizardUI` (screens), `App` (entry point). Nothing installs yet.
+- Swift package; `DesignSystem`, `Catalog` (data and `Wizard` state), `WizardUI` (screens), `Engine` (tasks, runner), `App` (entry point).
+- Install runs `.dots` from `Contents/Resources/setup` (tracked files copied by `scripts/build-app`), one item per run; `askpass.sh` is the password dialog. Without the bundled scripts (run from Xcode) Install is disabled.
+- Only test installs in the VM: `tests/vm.sh --app`.
+- Limits: Stop can't end processes already running as root; the real dialog is untested by automation.
 - Build and run: `scripts/build-app --open`. Screen images: prefix the test command with `TEST_RUNNER_SCREENS_DIR=<folder>` (offscreen renders; check window behaviour in the real app).
 - `Catalog/catalog.json` is the list of everything the app offers; tests check it against the scripts. The mockup has its own copy of the data.
 - Icons: installed app, else `ProductIcons.xcassets` (see CREDITS.md), else SF Symbol. Oh My Zsh's mark renders as a block, so it uses a symbol.

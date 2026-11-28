@@ -28,8 +28,8 @@ setup_bash() {
 
     brew_bash="$(homebrew_prefix)/bin/bash"
     if [[ -x "${brew_bash}" || "${DRY_RUN}" == "1" ]]; then
-        allow_shell "${brew_bash}"
-        if [[ "${SET_LOGIN_SHELL}" == "1" ]]; then set_login_shell "${brew_bash}"; fi
+        allow_shell "${brew_bash}" || status=1
+        if [[ "${SET_LOGIN_SHELL}" == "1" ]]; then set_login_shell "${brew_bash}" || status=1; fi
     fi
 
     echo "Bash setup done. Open a new terminal (or run: exec ${brew_bash} -l)."
@@ -62,8 +62,8 @@ setup_zsh() {
         fi
     fi
 
-    allow_shell "/bin/zsh"
-    if [[ "${SET_LOGIN_SHELL}" == "1" ]]; then set_login_shell "/bin/zsh"; fi
+    allow_shell "/bin/zsh" || status=1
+    if [[ "${SET_LOGIN_SHELL}" == "1" ]]; then set_login_shell "/bin/zsh" || status=1; fi
 
     echo "zsh setup done. Open a new terminal (or run: exec zsh -l)."
     return "${status}"

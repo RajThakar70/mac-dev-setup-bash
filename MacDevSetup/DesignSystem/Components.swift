@@ -23,7 +23,7 @@ public enum DSStatus: CaseIterable, Sendable {
         case .installed: "Installed"
         case .warning: "Restart needed"
         case .failed: "Failed"
-        case .downloading: "Downloading"
+        case .downloading: "Installing"
         case .queued: "Queued"
         }
     }

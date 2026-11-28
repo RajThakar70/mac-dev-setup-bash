@@ -92,6 +92,17 @@ mkdir -p "${TMP}/sudo"
 printf '#!/bin/sh\n[ "$1" = -n ]\n' > "${TMP}/sudo/sudo"; chmod +x "${TMP}/sudo/sudo"
 check "no password prompt needed" env PATH="${TMP}/sudo:${PATH}" bash -c 'source lib/common.sh; DRY_RUN=0; sudo_keepalive' 
 
+echo "app mode: sudo goes through the askpass helper"
+mkdir -p "${TMP}/ask"
+printf '#!/bin/sh\necho "$*" >> "%s/sudo-args"\n[ -z "$FAIL_SUDO" ]\n' "${TMP}" > "${TMP}/ask/sudo"; chmod +x "${TMP}/ask/sudo"
+printf '#!/bin/sh\nexit 1\n' > "${TMP}/ask/softwareupdate"; chmod +x "${TMP}/ask/softwareupdate"
+asked() { : > "${TMP}/sudo-args"; env PATH="${TMP}/ask:${PATH}" SUDO_ASKPASS=/bin/false bash -c "source lib/common.sh; $1"; cat "${TMP}/sudo-args"; }
+check "sudo uses the helper" test "$(asked 'sudo true')" = "-A true"
+check "sudo -n is left alone" test "$(asked 'sudo -n true')" = "-n true"
+check "no password asked up front" test -z "$(asked sudo_keepalive)"
+check "a failed macOS update is reported" env PATH="${TMP}/ask:${PATH}" SUDO_ASKPASS=/bin/false FAIL_SUDO=1 ONLY=updates bash -c '! scripts/install.sh osxprep'
+check "brew update can be skipped" lacks "$(SKIP_BREW_UPDATE=1 dry --only=git brew)" 'brew update'
+
 echo "bootstrap copies only dotfiles"
 mkdir -p "${TMP}/home"
 HOME="${TMP}/home" ./.dots --yes bootstrap > /dev/null 2>&1

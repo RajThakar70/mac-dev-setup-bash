@@ -56,10 +56,21 @@ filter_sections() {
 
 is_macos() { [[ "$(uname -s)" == "Darwin" ]]; }
 
+# The app sets SUDO_ASKPASS to a dialog helper, as there is no terminal to type into.
+sudo() {
+    if [[ -n "${SUDO_ASKPASS:-}" && "${1:-}" != "-n" ]]; then
+        command sudo -A "$@"
+    else
+        command sudo "$@"
+    fi
+}
+
 # Ask for the administrator password once, then keep sudo alive until the
 # calling script exits.
 sudo_keepalive() {
     [[ "${DRY_RUN}" == "1" ]] && return 0
+    # With the dialog helper, only ask when a command really needs it.
+    [[ -n "${SUDO_ASKPASS:-}" ]] && return 0
     sudo -n true 2>/dev/null || sudo -v || die "sudo is required."
     while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 }
