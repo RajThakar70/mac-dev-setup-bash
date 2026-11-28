@@ -1,0 +1,721 @@
+{
+ "steps": [
+  {
+   "id": "prepare",
+   "title": "Prepare",
+   "question": "Prepare this Mac",
+   "items": [
+    {
+     "id": "bootstrap",
+     "name": "Copy dotfiles",
+     "summary": "Replaced files are backed up to ~/.dotfiles-backup/",
+     "group": null,
+     "packages": [
+      "bootstrap"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "doc.badge.gearshape",
+     "bundleID": null
+    },
+    {
+     "id": "updates",
+     "name": "macOS updates",
+     "summary": "softwareupdate, all available",
+     "group": null,
+     "packages": [
+      "updates"
+     ],
+     "selected": true,
+     "icon": "apple",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "rosetta",
+     "name": "Rosetta 2",
+     "summary": "Apple Silicon only",
+     "group": null,
+     "packages": [
+      "rosetta"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "cpu",
+     "bundleID": null
+    },
+    {
+     "id": "xcode",
+     "name": "Command Line Tools",
+     "summary": "Needed by Homebrew",
+     "group": null,
+     "packages": [
+      "xcode"
+     ],
+     "selected": true,
+     "icon": "xcode",
+     "symbol": "shippingbox",
+     "bundleID": null
+    }
+   ]
+  },
+  {
+   "id": "shell",
+   "title": "Shell",
+   "question": "Choose your shell",
+   "items": [
+    {
+     "id": "zsh",
+     "name": "zsh + Oh My Zsh",
+     "summary": "Apple’s /bin/zsh with plugins",
+     "group": null,
+     "packages": [
+      "zsh"
+     ],
+     "selected": true,
+     "icon": "zsh",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "bash",
+     "name": "Bash 5",
+     "summary": "Homebrew’s Bash, not Apple’s 3.2",
+     "group": null,
+     "packages": [
+      "bash"
+     ],
+     "selected": false,
+     "icon": "gnubash",
+     "symbol": "shippingbox",
+     "bundleID": null
+    }
+   ]
+  },
+  {
+   "id": "features-zsh",
+   "title": "Shell features",
+   "question": "Which shell features do you want?",
+   "items": [
+    {
+     "id": "oh-my-zsh",
+     "name": "Oh My Zsh",
+     "summary": "Framework and themes",
+     "group": null,
+     "packages": [
+      "oh-my-zsh"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": null
+    },
+    {
+     "id": "zsh-completions",
+     "name": "Completions",
+     "summary": "More tab completions",
+     "group": null,
+     "packages": [
+      "zsh-completions"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "text.badge.plus",
+     "bundleID": null
+    },
+    {
+     "id": "zsh-autosuggestions",
+     "name": "Autosuggestions",
+     "summary": "Suggests from history",
+     "group": null,
+     "packages": [
+      "zsh-autosuggestions"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "sparkles",
+     "bundleID": null
+    },
+    {
+     "id": "zsh-syntax-highlighting",
+     "name": "Syntax highlighting",
+     "summary": "Colours commands as you type",
+     "group": null,
+     "packages": [
+      "zsh-syntax-highlighting"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "highlighter",
+     "bundleID": null
+    }
+   ]
+  },
+  {
+   "id": "features-bash",
+   "title": "Shell features",
+   "question": "Which shell features do you want?",
+   "items": [
+    {
+     "id": "bash",
+     "name": "Bash 5",
+     "summary": "Added to /etc/shells",
+     "group": null,
+     "packages": [
+      "bash"
+     ],
+     "selected": true,
+     "icon": "gnubash",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "bash-completion@2",
+     "name": "bash-completion@2",
+     "summary": "Tab completion",
+     "group": null,
+     "packages": [
+      "bash-completion@2"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "text.badge.plus",
+     "bundleID": null
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "Tools",
+   "question": "Which tools should be installed?",
+   "items": [
+    {
+     "id": "iterm2",
+     "name": "iTerm2",
+     "summary": "Terminal",
+     "group": "Apps",
+     "packages": [
+      "iterm2"
+     ],
+     "selected": true,
+     "icon": "iterm2",
+     "symbol": "terminal",
+     "bundleID": "com.googlecode.iterm2"
+    },
+    {
+     "id": "visual-studio-code",
+     "name": "Visual Studio Code",
+     "summary": "Editor",
+     "group": "Apps",
+     "packages": [
+      "visual-studio-code"
+     ],
+     "selected": true,
+     "icon": "visualstudiocode",
+     "symbol": "chevron.left.forwardslash.chevron.right",
+     "bundleID": "com.microsoft.VSCode"
+    },
+    {
+     "id": "sublime-text",
+     "name": "Sublime Text",
+     "summary": "Editor",
+     "group": "Apps",
+     "packages": [
+      "sublime-text"
+     ],
+     "selected": true,
+     "icon": "sublimetext",
+     "symbol": "doc.text",
+     "bundleID": "com.sublimetext.4"
+    },
+    {
+     "id": "macdown-3000",
+     "name": "MacDown 3000",
+     "summary": "Markdown editor",
+     "group": "Apps",
+     "packages": [
+      "macdown-3000"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "square.and.pencil",
+     "bundleID": null
+    },
+    {
+     "id": "syntax-highlight",
+     "name": "Quick Look plugins",
+     "summary": "Preview code and installers",
+     "group": "Apps",
+     "packages": [
+      "syntax-highlight",
+      "suspicious-package"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "eye",
+     "bundleID": null
+    },
+    {
+     "id": "docker-desktop",
+     "name": "Docker Desktop",
+     "summary": "Off in the Brewfile",
+     "group": "Apps",
+     "packages": [
+      "docker-desktop"
+     ],
+     "selected": false,
+     "icon": "docker",
+     "symbol": "shippingbox",
+     "bundleID": "com.docker.docker"
+    },
+    {
+     "id": "google-chrome",
+     "name": "Google Chrome",
+     "summary": "Off in the Brewfile",
+     "group": "Apps",
+     "packages": [
+      "google-chrome"
+     ],
+     "selected": false,
+     "icon": "googlechrome",
+     "symbol": "globe",
+     "bundleID": "com.google.Chrome"
+    },
+    {
+     "id": "python",
+     "name": "Python",
+     "summary": "Latest Python 3",
+     "group": "Languages",
+     "packages": [
+      "python"
+     ],
+     "selected": true,
+     "icon": "python",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "node",
+     "name": "Node.js",
+     "summary": "JavaScript runtime",
+     "group": "Languages",
+     "packages": [
+      "node"
+     ],
+     "selected": false,
+     "icon": "nodedotjs",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "lua",
+     "name": "Lua",
+     "summary": "Scripting language",
+     "group": "Languages",
+     "packages": [
+      "lua"
+     ],
+     "selected": true,
+     "icon": "lua",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "git",
+     "name": "Git",
+     "summary": "With git-lfs, git-extras, git-flow",
+     "group": "Command line",
+     "packages": [
+      "git",
+      "git-lfs",
+      "git-extras",
+      "git-flow-next"
+     ],
+     "selected": true,
+     "icon": "git",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "gh",
+     "name": "GitHub CLI",
+     "summary": "gh",
+     "group": "Command line",
+     "packages": [
+      "gh"
+     ],
+     "selected": true,
+     "icon": "github",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "docker",
+     "name": "Docker CLI",
+     "summary": "Container commands",
+     "group": "Command line",
+     "packages": [
+      "docker"
+     ],
+     "selected": true,
+     "icon": "docker",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "colima",
+     "name": "Colima",
+     "summary": "Lightweight Docker runtime",
+     "group": "Command line",
+     "packages": [
+      "colima"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "heroku/brew/heroku",
+     "name": "Heroku CLI",
+     "summary": "heroku",
+     "group": "Command line",
+     "packages": [
+      "heroku/brew/heroku"
+     ],
+     "selected": true,
+     "icon": "heroku",
+     "symbol": "cloud",
+     "bundleID": null
+    },
+    {
+     "id": "vim",
+     "name": "Vim",
+     "summary": "Newer than macOS ships",
+     "group": "Command line",
+     "packages": [
+      "vim"
+     ],
+     "selected": true,
+     "icon": "vim",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "coreutils",
+     "name": "GNU tools",
+     "summary": "coreutils, findutils, sed, grep, wget",
+     "group": "Command line",
+     "packages": [
+      "coreutils",
+      "moreutils",
+      "findutils",
+      "gnu-sed",
+      "grep",
+      "wget"
+     ],
+     "selected": true,
+     "icon": "gnu",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "shellcheck",
+     "name": "ShellCheck",
+     "summary": "Lints shell scripts",
+     "group": "Command line",
+     "packages": [
+      "shellcheck"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "checkmark.shield",
+     "bundleID": null
+    },
+    {
+     "id": "imagemagick",
+     "name": "ImageMagick",
+     "summary": "Image conversion",
+     "group": "Command line",
+     "packages": [
+      "imagemagick"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "photo",
+     "bundleID": null
+    },
+    {
+     "id": "openssh",
+     "name": "Utilities",
+     "summary": "openssh, ack, p7zip, qpdf and 6 more",
+     "group": "Command line",
+     "packages": [
+      "openssh",
+      "screen",
+      "ack",
+      "dark-mode",
+      "lynx",
+      "p7zip",
+      "pigz",
+      "qpdf",
+      "libxml2",
+      "libxslt"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "wrench",
+     "bundleID": null
+    },
+    {
+     "id": "binutils",
+     "name": "Security set",
+     "summary": "nmap, sqlmap, john, hydra and 16 more",
+     "group": "Security and CTF",
+     "packages": [
+      "binutils",
+      "binwalk",
+      "cifer",
+      "dex2jar",
+      "dns2tcp",
+      "fcrackzip",
+      "foremost",
+      "hydra",
+      "john",
+      "knock",
+      "netpbm",
+      "nmap",
+      "pngcheck",
+      "socat",
+      "sqlmap",
+      "tcpflow",
+      "tcpreplay",
+      "ucspi-tcp",
+      "xpdf",
+      "xz"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "dot.radiowaves.left.and.right",
+     "bundleID": null
+    }
+   ]
+  },
+  {
+   "id": "macos",
+   "title": "macOS defaults",
+   "question": "Which macOS defaults should change?",
+   "items": [
+    {
+     "id": "General UI/UX",
+     "name": "General UI",
+     "summary": "Panels, dialogs, smart quotes",
+     "group": null,
+     "packages": [
+      "General UI/UX"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "macwindow",
+     "bundleID": null
+    },
+    {
+     "id": "Trackpad, mouse, keyboard, Bluetooth accessories, and input",
+     "name": "Input",
+     "summary": "Tap to click, fast key repeat",
+     "group": null,
+     "packages": [
+      "Trackpad, mouse, keyboard, Bluetooth accessories, and input"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "keyboard",
+     "bundleID": null
+    },
+    {
+     "id": "Screen",
+     "name": "Screen",
+     "summary": "Screenshots, password on wake",
+     "group": null,
+     "packages": [
+      "Screen"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "display",
+     "bundleID": null
+    },
+    {
+     "id": "Finder",
+     "name": "Finder",
+     "summary": "Hidden files, path bar",
+     "group": null,
+     "packages": [
+      "Finder"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "folder",
+     "bundleID": null
+    },
+    {
+     "id": "Dock, Dashboard, and hot corners",
+     "name": "Dock",
+     "summary": "Icon size, hot corners",
+     "group": null,
+     "packages": [
+      "Dock, Dashboard, and hot corners"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "dock.rectangle",
+     "bundleID": null
+    },
+    {
+     "id": "Safari & WebKit",
+     "name": "Safari",
+     "summary": "Developer settings",
+     "group": null,
+     "packages": [
+      "Safari & WebKit"
+     ],
+     "selected": false,
+     "icon": "safari",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "Terminal & iTerm 2",
+     "name": "Terminal & iTerm2",
+     "summary": "Themes and encoding",
+     "group": null,
+     "packages": [
+      "Terminal & iTerm 2"
+     ],
+     "selected": true,
+     "icon": "iterm2",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "Google Chrome & Google Chrome Canary",
+     "name": "Chrome",
+     "summary": "Gestures and print dialog",
+     "group": null,
+     "packages": [
+      "Google Chrome & Google Chrome Canary"
+     ],
+     "selected": false,
+     "icon": "googlechrome",
+     "symbol": "shippingbox",
+     "bundleID": null
+    }
+   ]
+  },
+  {
+   "id": "datastores",
+   "title": "Data stores",
+   "question": "Do you need any databases?",
+   "items": [
+    {
+     "id": "postgresql@17",
+     "name": "PostgreSQL 17",
+     "summary": "Relational",
+     "group": null,
+     "packages": [
+      "postgresql@17"
+     ],
+     "selected": false,
+     "icon": "postgresql",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "mysql",
+     "name": "MySQL",
+     "summary": "With MySQL Workbench",
+     "group": null,
+     "packages": [
+      "mysql"
+     ],
+     "selected": false,
+     "icon": "mysql",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "redis",
+     "name": "Redis",
+     "summary": "Key-value store",
+     "group": null,
+     "packages": [
+      "redis"
+     ],
+     "selected": false,
+     "icon": "redis",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "mongodb-community",
+     "name": "MongoDB",
+     "summary": "From the mongodb/brew tap",
+     "group": null,
+     "packages": [
+      "mongodb-community"
+     ],
+     "selected": false,
+     "icon": "mongodb",
+     "symbol": "shippingbox",
+     "bundleID": null
+    }
+   ]
+  }
+ ],
+ "details": {
+  "git": "Version control. Newer than the copy from Apple.",
+  "git-lfs": "Stores large files outside normal Git history.",
+  "git-extras": "Extra git commands such as git summary and git undo.",
+  "git-flow-next": "Branching workflow commands; replaces git-flow.",
+  "coreutils": "GNU file and shell commands, prefixed with g (gls, gdate).",
+  "moreutils": "Small extras such as sponge, ts and vipe.",
+  "findutils": "GNU find, locate and xargs (gfind, gxargs).",
+  "gnu-sed": "GNU sed, installed as gsed.",
+  "grep": "GNU grep, installed as ggrep.",
+  "wget": "Downloads files from the command line.",
+  "openssh": "Newer SSH client and server tools.",
+  "screen": "Keeps terminal sessions running after you disconnect.",
+  "ack": "Searches source code.",
+  "dark-mode": "Switches macOS Dark mode from the terminal.",
+  "lynx": "Text-only web browser.",
+  "p7zip": "Reads and writes 7z archives.",
+  "pigz": "gzip that uses all CPU cores.",
+  "qpdf": "Merges and transforms PDF files; used by the mergepdf alias.",
+  "libxml2": "XML library needed to build some packages.",
+  "libxslt": "XSLT library needed to build some packages.",
+  "binutils": "GNU tools for inspecting binary files.",
+  "binwalk": "Finds files embedded in firmware images.",
+  "cifer": "Classical cipher cracking.",
+  "dex2jar": "Converts Android DEX files to JAR.",
+  "dns2tcp": "Tunnels TCP over DNS.",
+  "fcrackzip": "Recovers ZIP passwords.",
+  "foremost": "Recovers files from disk images.",
+  "hydra": "Tests network logins against password lists.",
+  "john": "John the Ripper password auditing.",
+  "knock": "Port-knocking client.",
+  "netpbm": "Image format conversion tools.",
+  "nmap": "Network and port scanner.",
+  "pngcheck": "Validates PNG files.",
+  "socat": "Relays data between sockets, files and processes.",
+  "sqlmap": "Tests web apps for SQL injection.",
+  "tcpflow": "Records the data of TCP connections.",
+  "tcpreplay": "Replays captured network traffic.",
+  "ucspi-tcp": "tcpserver and related networking tools.",
+  "xpdf": "PDF text and image extraction tools.",
+  "xz": "XZ compression.",
+  "syntax-highlight": "Quick Look preview with highlighted source code.",
+  "suspicious-package": "Quick Look preview of installer packages.",
+  "mysql": "MySQL database server.",
+  "mysqlworkbench": "Graphical client for MySQL."
+ }
+}

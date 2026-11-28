@@ -57,3 +57,6 @@ This repo builds on the awesome work from the following repos:
 * [Android SDK](http://geckobrosradio.com/wp-content/uploads/2014/06/android-logo-png.png)
 * [Android Studio](http://www.eightbitdreams.com/wp-content/uploads/2015/05/android-studio-logo.png)
 * [IntelliJ IDEA](http://www.jetbrains.com/img/logos/intellijIdea.png)
+## App product icons
+
+`MacDevSetup/DesignSystem/ProductIcons.xcassets`: [Simple Icons](https://simpleicons.org) 13.21.0 (CC0), except `visualstudiocode` from [Devicon](https://devicon.dev) 2.16.0 (MIT). All product names and logos are trademarks of their owners, used only to identify the tools. Their use implies no endorsement.

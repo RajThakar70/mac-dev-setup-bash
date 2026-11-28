@@ -4,6 +4,10 @@ import SwiftUI
 public struct ThemePreview: View {
     public init() {}
 
+    static let marks = [
+        "apple", "docker", "git", "github", "gnu", "gnubash", "googlechrome", "heroku", "homebrew", "iterm2", "lua", "mongodb", "mysql", "nodedotjs", "postgresql", "python", "redis", "safari", "sublimetext", "vim", "visualstudiocode", "xcode", "zsh",
+    ]
+
     public var body: some View {
         HStack(alignment: .top, spacing: 0) {
             column("Light", .light)
@@ -38,9 +42,17 @@ public struct ThemePreview: View {
             .background(Color.ds.terminal, in: RoundedRectangle(cornerRadius: Radius.lg))
             ForEach(DSStatus.allCases, id: \.self) { StatusLabel($0) }
             HStack(spacing: Spacing.space2) {
-                ProductIcon(bundleID: "com.microsoft.VSCode", fallback: "chevron.left.forwardslash.chevron.right")
-                ProductIcon(bundleID: "com.google.Chrome", fallback: "globe")
-                ProductIcon(bundleID: "com.googlecode.iterm2", fallback: "terminal")
+                ProductIcon(bundleID: "com.microsoft.VSCode", asset: "visualstudiocode", fallback: "chevron.left.forwardslash.chevron.right")
+                ProductIcon(bundleID: "com.google.Chrome", asset: "googlechrome", fallback: "globe")
+                ProductIcon(bundleID: "com.googlecode.iterm2", asset: "iterm2", fallback: "terminal")
+            }
+            // Every bundled mark, as shown when the app isn't installed.
+            ForEach(Array(stride(from: 0, to: Self.marks.count, by: 5)), id: \.self) { start in
+                HStack(spacing: Spacing.space1) {
+                    ForEach(Self.marks[start..<min(start + 5, Self.marks.count)], id: \.self) {
+                        ProductIcon(asset: $0, fallback: "questionmark")
+                    }
+                }
             }
         }
         .foregroundStyle(Color.ds.ink)

@@ -9,3 +9,4 @@
 - [x] Refactor files so similar things live in the same file (done 2026-11-28)
 - [x] Plan how to build the macOS app (done 2026-11-28)
 - [x] SwiftUI theme layer, token sync script and colour preview (done 2026-11-28)
+- [x] Bundle free product icons and build the app item catalog (done 2026-11-28)

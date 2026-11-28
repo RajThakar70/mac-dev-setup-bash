@@ -48,25 +48,50 @@ public struct StatusLabel: View {
     }
 }
 
-/// The installed app's own icon, never redrawn. Falls back to an SF Symbol.
-/// 32pt icon in a 40pt slot.
+/// Where a product's icon comes from: the installed app, else the bundled mark, else an SF Symbol.
+public enum ProductArtwork: Equatable {
+    case installed(URL)
+    case bundled(String)
+    case symbol
+
+    public static func resolve(bundleID: String?, asset: String?) -> ProductArtwork {
+        if let bundleID, let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
+            return .installed(url)
+        }
+        if let asset, image(asset) != nil { return .bundled(asset) }
+        return .symbol
+    }
+
+    /// A one-colour product mark from ProductIcons.xcassets.
+    public static func image(_ name: String) -> NSImage? {
+        Bundle.module.image(forResource: name)
+    }
+}
+
+/// 32pt icon in a 40pt slot. App icons are never redrawn; one-colour marks are drawn in ink.
 public struct ProductIcon: View {
-    let bundleID: String
+    let bundleID: String?
+    let asset: String?
     let fallback: String
-    public init(bundleID: String, fallback: String) {
+    public init(bundleID: String? = nil, asset: String? = nil, fallback: String) {
         self.bundleID = bundleID
+        self.asset = asset
         self.fallback = fallback
     }
 
     public var body: some View {
         Group {
-            if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
+            switch ProductArtwork.resolve(bundleID: bundleID, asset: asset) {
+            case .installed(let url):
                 Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable()
-            } else {
+            case .bundled(let name):
+                Image(name, bundle: .module).renderingMode(.template).resizable().scaledToFit()
+                    .padding(Spacing.space1)
+            case .symbol:
                 Image(systemName: fallback).resizable().scaledToFit().padding(Spacing.space1)
-                    .foregroundStyle(Color.ds.ink)
             }
         }
+        .foregroundStyle(Color.ds.ink)
         .frame(width: 32, height: 32)
         .frame(width: 40, height: 40)
         .accessibilityHidden(true)
