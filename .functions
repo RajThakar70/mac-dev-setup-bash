@@ -1,3 +1,5 @@
+# Shared by Bash and zsh.
+
 # Simple calculator
 function calc() {
     local result="";
@@ -23,7 +25,7 @@ function mkd() {
 
 # Change working directory to the top-most Finder window location
 function cdf() { # short for `cdfinder`
-    cd "$(osascript -e 'tell app "Finder" to POSIX path of (insertion location as alias)')";
+    cd "$(osascript -e 'tell app "Finder" to POSIX path of (insertion location as alias)')" || return;
 }
 
 # Create a .tar.gz archive, using `zopfli`, `pigz` or `gzip` for compression
@@ -61,9 +63,11 @@ function fs() {
     else
         local arg=-sh;
     fi
-    if [[ -n "$@" ]]; then
+    if [[ $# -gt 0 ]]; then
         du $arg -- "$@";
     else
+        # zsh: don't error when there are no dotfiles to match
+        [ -n "${ZSH_VERSION:-}" ] && setopt local_options null_glob;
         du $arg .[^.]* *;
     fi;
 }
@@ -85,22 +89,11 @@ function dataurl() {
     echo "data:${mimeType};base64,$(openssl base64 -in "$1" | tr -d '\n')";
 }
 
-# Create a git.io short URL
-function gitio() {
-    if [ -z "${1}" -o -z "${2}" ]; then
-        echo "Usage: \`gitio slug url\`";
-        return 1;
-    fi;
-    curl -i http://git.io/ -F "url=${2}" -F "code=${1}";
-}
-
 # Start an HTTP server from a directory, optionally specifying the port
 function server() {
     local port="${1:-8000}";
     sleep 1 && open "http://localhost:${port}/" &
-    # Set the default Content-Type to `text/plain` instead of `application/octet-stream`
-    # And serve everything as UTF-8 (although not technically correct, this doesn’t break anything for binary files)
-    python -c $'import SimpleHTTPServer;\nmap = SimpleHTTPServer.SimpleHTTPRequestHandler.extensions_map;\nmap[""] = "text/plain";\nfor key, value in map.items():\n\tmap[key] = value + ";charset=UTF-8";\nSimpleHTTPServer.test();' "$port";
+    python3 -m http.server "$port";
 }
 
 # Start a PHP server from a directory, optionally specifying the port
@@ -125,9 +118,9 @@ function gz() {
 # Usage: `json '{"foo":42}'` or `echo '{"foo":42}' | json`
 function json() {
     if [ -t 0 ]; then # argument
-        python -mjson.tool <<< "$*" | pygmentize -l javascript;
+        python3 -m json.tool <<< "$*" | pygmentize -l json;
     else # pipe
-        python -mjson.tool | pygmentize -l javascript;
+        python3 -m json.tool | pygmentize -l json;
     fi;
 }
 
@@ -147,7 +140,7 @@ function escape() {
 
 # Decode \x{ABCD}-style Unicode escape sequences
 function unidecode() {
-    perl -e "binmode(STDOUT, ':utf8'); print \"$@\"";
+    perl -e "binmode(STDOUT, ':utf8'); print \"$*\"";
     # print a newline unless we’re piping the output to another program
     if [ -t 1 ]; then
         echo ""; # newline
@@ -156,7 +149,7 @@ function unidecode() {
 
 # Get a character’s Unicode code point
 function codepoint() {
-    perl -e "use utf8; print sprintf('U+%04X', ord(\"$@\"))";
+    perl -e "use utf8; print sprintf('U+%04X', ord(\"$*\"))";
     # print a newline unless we’re piping the output to another program
     if [ -t 1 ]; then
         echo ""; # newline
@@ -207,13 +200,13 @@ function s() {
     fi;
 }
 
-# `a` with no arguments opens the current directory in Atom Editor, otherwise
-# opens the given location
-function a() {
+# `vsc` with no arguments opens the current directory in VS Code, otherwise
+# opens the given location (Atom was discontinued in 2022)
+function vsc() {
     if [ $# -eq 0 ]; then
-        atom .;
+        code .;
     else
-        atom "$@";
+        code "$@";
     fi;
 }
 

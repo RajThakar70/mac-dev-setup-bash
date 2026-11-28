@@ -25,3 +25,6 @@ Thumbs.db
 
 # Repo scratch directory
 scratch/
+
+# Backups made by .dots
+.dotfiles-backup/

@@ -1,0 +1,56 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Also run brew.sh (installs the whole Brewfile, ~30 min)"
+        type: boolean
+        default: false
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shellcheck and zsh
+        run: |
+          if [[ "$RUNNER_OS" == "macOS" ]]; then
+            brew install shellcheck
+          else
+            sudo apt-get update -q && sudo apt-get install -y -q shellcheck zsh
+          fi
+      - name: Smoke test (throwaway HOME, installs nothing)
+        run: tests/smoke.sh
+
+  # A real run on a fresh, disposable macOS VM: the closest thing to a new Mac.
+  macos-install:
+    runs-on: macos-latest
+    needs: smoke
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bootstrap dotfiles + Bash + zsh setup
+        run: ./.dots --yes bootstrap bash zsh
+      - name: Full Brewfile install
+        if: ${{ inputs.full }}
+        run: ./.dots --yes brew
+      - name: Login shells start without errors
+        run: |
+          for sh in /opt/homebrew/bin/bash /bin/zsh; do
+            err="$("$sh" -l -i -c 'exit' 2>&1 >/dev/null | grep -vE 'no job control|terminal process group|^logout$' || true)"
+            if [[ -n "$err" ]]; then echo "$sh printed: $err"; exit 1; fi
+            echo "$sh ok"
+          done
+      - name: bash-completion@2 and Oh My Zsh are active
+        run: |
+          /opt/homebrew/bin/bash -l -i -c 'complete -p git' 2>/dev/null | grep -q git
+          /bin/zsh -l -i -c 'type omz' > /dev/null
+      - name: Brewfile check
+        if: ${{ inputs.full }}
+        run: brew bundle check --file=Brewfile --verbose

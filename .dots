@@ -1,111 +1,154 @@
 #!/usr/bin/env bash
+#
+# Usage: ./.dots [--dry-run] [--yes] <step> [<step> ...]
+#
+# Steps (run in the order given):
+#   bootstrap   copy the dotfiles in this repo into ~ (existing files are backed up)
+#   osxprep     install macOS updates and the Xcode Command Line Tools
+#   brew        install Homebrew and everything in Brewfile
+#   bash        Bash 5 + bash-completion@2
+#   zsh         Oh My Zsh + zsh plugins
+#   osx         apply macOS defaults (read osx.sh first!)
+#   datastores  databases (mysql, postgres, redis, ...)
+#   all         bootstrap osxprep brew bash zsh osx
+#
+# Options:
+#   --dry-run   print what would run, change nothing (same as DRY_RUN=1)
+#   --yes, -y   don't ask for confirmation
+#
+# Environment:
+#   DEFAULT_SHELL=zsh|bash   login shell to set during `all` (default: zsh)
 
-function runDots() {
-    # Ask for the administrator password upfront
-    sudo -v
+set -uo pipefail
 
-    # Keep-alive: update existing `sudo` time stamp until the script has finished
-    while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+source ./lib/common.sh
 
-    # Run sections based on command line arguments
-    for ARG in "$@"
-    do
-        if [ $ARG == "bootstrap" ] || [ $ARG == "all" ]; then
-            echo ""
-            echo "------------------------------"
-            echo "Syncing the dev-setup repo to your local machine."
-            echo "------------------------------"
-            echo ""
-            cd ~ && curl -#L https://github.com/donnemartin/dev-setup/tarball/master | tar -xzv --strip-components 1 --exclude={README.md,LICENSE}
-        fi
-        if [ $ARG == "osxprep" ] || [ $ARG == "all" ]; then
-            # Run the osxprep.sh Script
-            echo ""
-            echo "------------------------------"
-            echo "Updating OSX and installing Xcode command line tools"
-            echo "------------------------------"
-            echo ""
-            ./osxprep.sh
-        fi
-        if [ $ARG == "brew" ] || [ $ARG == "all" ]; then
-            # Run the brew.sh Script
-            # For a full listing of installed formulae and apps, refer to
-            # the commented brew.sh source file directly and tweak it to
-            # suit your needs.
-            echo ""
-            echo "------------------------------"
-            echo "Installing Homebrew along with some common formulae and apps."
-            echo "This might take a while to complete, as some formulae need to be installed from source."
-            echo "------------------------------"
-            echo ""
-            ./brew.sh
-        fi
-        if [ $ARG == "osx" ] || [ $ARG == "all" ]; then
-            # Run the osx.sh Script
-            # I strongly suggest you read through the commented osx.sh
-            # source file and tweak any settings based on your personal
-            # preferences. The script defaults are intended for you to
-            # customize. For example, if you are not running an SSD you
-            # might want to change some of the settings listed in the
-            # SSD section.
-            echo ""
-            echo "------------------------------"
-            echo "Setting sensible OSX defaults."
-            echo "------------------------------"
-            echo ""
-            ./osx.sh
-        fi
-        if [ $ARG == "pydata" ] || [ $ARG == "all" ]; then
-            # Run the pydata.sh Script
-            echo "------------------------------"
-            echo "Setting up Python data development environment."
-            echo "------------------------------"
-            echo ""
-            ./pydata.sh
-        fi
-        if [ $ARG == "aws" ] || [ $ARG == "all" ]; then
-            # Run the aws.sh Script
-            echo "------------------------------"
-            echo "Setting up AWS development environment."
-            echo "------------------------------"
-            echo ""
-            ./aws.sh
-        fi
-        if [ $ARG == "datastores" ] || [ $ARG == "all" ]; then
-            # Run the datastores.sh Script
-            echo "------------------------------"
-            echo "Setting up data stores."
-            echo "------------------------------"
-            echo ""
-            ./datastores.sh
-        fi
-        if [ $ARG == "web" ] || [ $ARG == "all" ]; then
-            # Run the web.sh Script
-            echo "------------------------------"
-            echo "Setting up JavaScript web development environment."
-            echo "------------------------------"
-            echo ""
-            ./web.sh
-        fi
-        if [ $ARG == "android" ] || [ $ARG == "all" ]; then
-            # Run the android.sh Script
-            echo "------------------------------"
-            echo "Setting up Android development environment."
-            echo "------------------------------"
-            echo ""
-            ./android.sh
-        fi
-    done
+DEFAULT_SHELL="${DEFAULT_SHELL:-zsh}"
+ASSUME_YES=0
+STEPS=()
 
+usage() { sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; }
+
+for arg in "$@"; do
+    case "${arg}" in
+        --dry-run) DRY_RUN=1 ;;
+        --yes|-y)  ASSUME_YES=1 ;;
+        -h|--help) usage; exit 0 ;;
+        all)       STEPS+=(bootstrap osxprep brew bash zsh osx) ;;
+        bootstrap|osxprep|brew|bash|zsh|osx|datastores) STEPS+=("${arg}") ;;
+        *) die "Unknown step: ${arg} (see ./.dots --help)" ;;
+    esac
+done
+export DRY_RUN
+
+[[ ${#STEPS[@]} -gt 0 ]] || { usage; exit 1; }
+[[ "${DEFAULT_SHELL}" == "zsh" || "${DEFAULT_SHELL}" == "bash" ]] || die "DEFAULT_SHELL must be zsh or bash."
+
+banner() {
+    echo ""
     echo "------------------------------"
-    echo "Completed running .dots, restart your computer to ensure all updates take effect"
+    echo "$*"
     echo "------------------------------"
+    echo ""
 }
 
-read -p "This script may overwrite existing files in your home directory. Are you sure? (y/n) " -n 1;
-echo "";
-if [[ $REPLY =~ ^[Yy]$ ]]; then
-    runDots $@
-fi;
+# Copy dotfiles into ~. Scripts, docs and repo plumbing stay in the repo.
+# Anything that would be overwritten is moved to ~/.dotfiles-backup/<time>/.
+#
+# Credential templates (.aws/, .s3cfg, .mrjob.conf) are only copied when you
+# don't have one yet, so real keys are never overwritten by placeholders.
+bootstrap() {
+    local backup_dir rel dest copied=0 backed_up=0
+    backup_dir="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
-unset runDots;
+    while IFS= read -r -d '' rel; do
+        rel="${rel#./}"
+        dest="${HOME}/${rel}"
+
+        case "${rel}" in
+            .aws/*|.s3cfg|.mrjob.conf)
+                [[ -e "${dest}" ]] && continue ;;
+        esac
+
+        # Already identical: nothing to do.
+        if [[ -L "${rel}" ]]; then
+            [[ -L "${dest}" && "$(readlink "${dest}")" == "$(readlink "${rel}")" ]] && continue
+        else
+            [[ -f "${dest}" && ! -L "${dest}" ]] && cmp -s "${rel}" "${dest}" && continue
+        fi
+
+        if [[ -e "${dest}" || -L "${dest}" ]]; then
+            run mkdir -p "$(dirname "${backup_dir}/${rel}")"
+            run mv "${dest}" "${backup_dir}/${rel}"
+            backed_up=$((backed_up + 1))
+        fi
+        run mkdir -p "$(dirname "${dest}")"
+        if [[ -L "${rel}" ]]; then
+            run ln -s "$(readlink "${rel}")" "${dest}"
+        else
+            run cp -p "${rel}" "${dest}"
+        fi
+        copied=$((copied + 1))
+    done < <(find . \
+        \( -name .git -o -name lib -o -name init -o -name tests -o -name .github \) -prune -o \
+        \( -type f -o -type l \) \
+        ! -name .dots ! -name '*.sh' ! -name 'Brewfile*' ! -name .DS_Store \
+        ! -name README.md ! -name CREDITS.md ! -name LICENSE \
+        -print0)
+
+    echo "Copied ${copied} file(s) into ${HOME}."
+    if [[ ${backed_up} -gt 0 ]]; then
+        echo "Backed up ${backed_up} replaced file(s) to ${backup_dir}"
+    fi
+}
+
+login_shell_flag() { [[ "${DEFAULT_SHELL}" == "$1" ]] && echo 1 || echo 0; }
+
+run_steps() {
+    local step
+    for step in "${STEPS[@]}"; do
+        case "${step}" in
+            bootstrap)
+                banner "Copying dotfiles into your home folder."
+                bootstrap ;;
+            osxprep)
+                banner "Updating macOS and installing Xcode Command Line Tools."
+                ./osxprep.sh ;;
+            brew)
+                banner "Installing Homebrew and the Brewfile. This can take a while."
+                ./brew.sh ;;
+            bash)
+                banner "Setting up Bash 5 + bash-completion@2."
+                SET_LOGIN_SHELL="$(login_shell_flag bash)" ./bash.sh ;;
+            zsh)
+                banner "Setting up zsh + Oh My Zsh."
+                SET_LOGIN_SHELL="$(login_shell_flag zsh)" ./zsh.sh ;;
+            osx)
+                # Read osx.sh and tweak it before running: the defaults are opinionated.
+                banner "Setting macOS defaults."
+                ./osx.sh ;;
+            datastores)
+                banner "Installing data stores."
+                ./datastores.sh ;;
+        esac
+    done
+}
+
+if [[ "${ASSUME_YES}" != "1" && "${DRY_RUN}" != "1" ]]; then
+    read -r -p "This may overwrite files in your home folder (backups are kept). Continue? (y/n) " -n 1
+    echo ""
+    [[ "${REPLY}" =~ ^[Yy]$ ]] || exit 0
+fi
+
+# Everything except `bootstrap` needs admin rights.
+for step in "${STEPS[@]}"; do
+    if [[ "${step}" != "bootstrap" ]]; then
+        sudo_keepalive
+        break
+    fi
+done
+
+run_steps
+
+banner "Done. Restart your computer so every change takes effect."

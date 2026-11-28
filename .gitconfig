@@ -131,6 +131,10 @@
     # Automatically correct and execute mistyped commands
     autocorrect = 1
 
+[init]
+
+    defaultBranch = main
+
 [merge]
 
     # Include summaries of merged commits in newly created merge commit messages
@@ -138,10 +142,10 @@
 
 [push]
 
-    # Use the Git 1.x.x default to avoid errors on machines with old Git
-    # installations. To use `simple` instead, add this to your `~/.extra` file:
-    # `git config --global push.default simple`. See http://git.io/mMah-w.
-    default = matching
+    # Push the current branch to its upstream (Git 2.0+ default).
+    default = simple
+    # Create the upstream branch automatically on first push.
+    autoSetupRemote = true
     # Make `git push` push relevant annotated tags when pushing branches out.
     followTags = true
 
@@ -153,7 +157,7 @@
     pushInsteadOf = "github:"
     pushInsteadOf = "git://github.com/"
 
-[url "git://github.com/"]
+[url "https://github.com/"]
 
     insteadOf = "github:"
 
@@ -163,6 +167,6 @@
     pushInsteadOf = "gist:"
     pushInsteadOf = "git://gist.github.com/"
 
-[url "git://gist.github.com/"]
+[url "https://gist.github.com/"]
 
     insteadOf = "gist:"

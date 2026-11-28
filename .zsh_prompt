@@ -1,0 +1,69 @@
+# zsh version of ~/.bash_prompt: the same Solarized Dark prompt.
+#
+#   user at host in ~/dir on branch [+!?$]
+#   $
+#
+# + staged, ! unstaged, ? untracked, $ stashed.
+
+setopt PROMPT_SUBST
+
+if [[ $COLORTERM = gnome-* && $TERM = xterm ]] && infocmp gnome-256color > /dev/null 2>&1; then
+    export TERM='gnome-256color'
+elif infocmp xterm-256color > /dev/null 2>&1; then
+    export TERM='xterm-256color'
+fi
+
+# Solarized colors (256-color palette numbers, same as .bash_prompt).
+typeset -A solarized=(
+    blue 33 cyan 37 green 64 orange 166 purple 125
+    red 124 violet 61 white 15 yellow 136
+)
+
+prompt_git() {
+    git rev-parse --is-inside-work-tree &> /dev/null || return
+
+    local s='' branchName=''
+
+    # Skip the status checks when inside the .git folder itself.
+    if [[ "$(git rev-parse --is-inside-git-dir 2> /dev/null)" == 'false' ]]; then
+        git update-index --really-refresh -q &> /dev/null
+        git diff --quiet --ignore-submodules --cached || s+='+'         # staged
+        git diff-files --quiet --ignore-submodules -- || s+='!'         # unstaged
+        [[ -n "$(git ls-files --others --exclude-standard)" ]] && s+='?' # untracked
+        git rev-parse --verify refs/stash &> /dev/null && s+='$'        # stashed
+    fi
+
+    branchName="$(git symbolic-ref --quiet --short HEAD 2> /dev/null ||
+        git rev-parse --short HEAD 2> /dev/null ||
+        echo '(unknown)')"
+
+    [[ -n "${s}" ]] && s=" [${s}]"
+
+    # %% escapes a literal % in prompt output.
+    print -n "%F{${solarized[white]}} on %F{${solarized[violet]}}${branchName//\%/%%}%F{${solarized[blue]}}${s}"
+}
+
+# Highlight the user name when logged in as root.
+if [[ "${USER}" == "root" ]]; then
+    userStyle="%F{${solarized[red]}}"
+else
+    userStyle="%F{${solarized[orange]}}"
+fi
+
+# Highlight the hostname when connected via SSH.
+if [[ -n "${SSH_TTY}" ]]; then
+    hostStyle="%B%F{${solarized[red]}}"
+else
+    hostStyle="%F{${solarized[yellow]}}"
+fi
+
+# Set the terminal title to the current working directory.
+precmd_set_title() { print -Pn "\e]0;%~\a"; }
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd precmd_set_title
+
+PROMPT=$'\n'"%B${userStyle}%n%F{${solarized[white]}} at ${hostStyle}%m%F{${solarized[white]}} in %F{${solarized[green]}}%~"'$(prompt_git)'$'\n'"%F{${solarized[white]}}%# %f%b"
+PROMPT2="%F{${solarized[yellow]}}→ %f"
+RPROMPT=''
+
+unset userStyle hostStyle

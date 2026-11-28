@@ -1,26 +1,43 @@
+# Shared by Bash (~/.bash_profile) and zsh (~/.zshrc).
+
 # Make vim the default editor.
-export EDITOR='vim';
+export EDITOR='vim'
 
 # Enable persistent REPL history for `node`.
-NODE_REPL_HISTORY_FILE=~/.node_history;
+export NODE_REPL_HISTORY=~/.node_history
 # Allow 32³ entries; the default is 1000.
-NODE_REPL_HISTORY_SIZE='32768';
+export NODE_REPL_HISTORY_SIZE='32768'
 
-# Increase Bash history size. Allow 32³ entries; the default is 500.
-export HISTSIZE='32768';
-export HISTFILESIZE="${HISTSIZE}";
-# Omit duplicates and commands that begin with a space from history.
-export HISTCONTROL='ignoreboth';
+# Enable persistent REPL history for `python` (3.13+ REPL).
+export PYTHON_HISTORY=~/.python_history
+
+# Increase history size. Allow 32³ entries; the default is 500.
+export HISTSIZE='32768'
+if [ -n "${BASH_VERSION:-}" ]; then
+    export HISTFILESIZE="${HISTSIZE}"
+    # Omit duplicates and commands that begin with a space from history.
+    export HISTCONTROL='ignoreboth'
+    # Silence "The default interactive shell is now zsh" when using Apple's bash.
+    export BASH_SILENCE_DEPRECATION_WARNING=1
+elif [ -n "${ZSH_VERSION:-}" ]; then
+    export SAVEHIST="${HISTSIZE}"
+fi
 
 # Prefer US English and use UTF-8.
-export LANG='en_US.UTF-8';
-export LC_ALL='en_US.UTF-8';
+export LANG='en_US.UTF-8'
+export LC_ALL='en_US.UTF-8'
 
-# Highlight section titles in manual pages.
-export LESS_TERMCAP_md="${yellow}";
+# Highlight section titles in manual pages (Solarized yellow).
+LESS_TERMCAP_md="$(tput bold 2> /dev/null)$(tput setaf 136 2> /dev/null)"
+export LESS_TERMCAP_md
+export LESS_TERMCAP_me="$(tput sgr0 2> /dev/null)"
 
-# Don’t clear the screen after quitting a manual page.
-export MANPAGER='less -X';
+# Don't clear the screen after quitting a manual page.
+export MANPAGER='less -X'
 
-# Always enable colored `grep` output.
-export GREP_OPTIONS='--color=auto';
+# Homebrew: don't send analytics, and don't nag about env hints.
+export HOMEBREW_NO_ANALYTICS=1
+export HOMEBREW_NO_ENV_HINTS=1
+
+# Colored `grep` output is set up as an alias in .aliases
+# (GREP_OPTIONS is deprecated and ignored by modern grep).

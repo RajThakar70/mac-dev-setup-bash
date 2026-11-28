@@ -5,6 +5,42 @@ dev-setup
   <img src="https://raw.githubusercontent.com/donnemartin/dev-setup-resources/master/res/repo-header.gif">
 </p>
 
+## Quick start (this fork)
+
+Works on Apple Silicon and Intel Macs, with Bash or zsh.
+
+```bash
+git clone https://github.com/RajThakar70/mac-dev-setup-bash.git ~/mac-dev-setup-bash
+cd ~/mac-dev-setup-bash
+
+tests/smoke.sh                 # safe: lint + test in a throwaway HOME, installs nothing
+./.dots --dry-run all          # print what would happen
+./.dots all                    # bootstrap osxprep brew bash zsh osx (zsh becomes the login shell)
+DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
+./.dots bootstrap zsh          # or pick individual steps
+```
+
+| Step | What it does |
+| --- | --- |
+| `bootstrap` | Copies the dotfiles into `~`. Replaced files are backed up to `~/.dotfiles-backup/<time>/`; existing `.aws/`, `.s3cfg`, `.mrjob.conf` are never overwritten. |
+| `osxprep` | macOS updates, Rosetta 2 (Apple Silicon), Xcode Command Line Tools. |
+| `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. |
+| `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
+| `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
+| `osx` | macOS defaults from [`osx.sh`](osx.sh). Read it first. |
+| `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). |
+
+Shell files: `.exports`, `.aliases` and `.functions` are shared by both shells.
+Bash uses `.bash_profile` / `.bashrc` / `.bash_prompt`; zsh uses `.zprofile` /
+`.zshrc` / `.zsh_prompt` (the same Solarized prompt). Put machine-specific
+settings in `~/.extra` (both shells) or `~/.zshrc.local`.
+
+Testing: `tests/smoke.sh` runs locally on macOS or Linux. The GitHub Actions
+workflow in `.github/workflows/test.yml` runs it, then does a real install on a
+fresh macOS runner (run it manually with "full" checked to install the whole Brewfile).
+
+> The rest of this README is the original upstream documentation and is partly out of date.
+
 ## Motivation
 
 Setting up a new developer machine can be an **ad-hoc, manual, and time-consuming** process.  `dev-setup` aims to **simplify** the process with **easy-to-understand instructions** and **dotfiles/scripts** to **automate the setup** of the following:

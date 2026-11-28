@@ -1,34 +1,23 @@
 #!/usr/bin/env bash
+# Install data stores with Homebrew. Start one with e.g. `brew services start redis`.
 
-# Install command-line tools using Homebrew.
+set -uo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 
-# Ask for the administrator password upfront.
-sudo -v
+ensure_homebrew
+run brew update
 
-# Keep-alive: update existing `sudo` time stamp until the script has finished.
-while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
+run brew install mysql
+run brew install postgresql@17
+run brew install redis
 
-# Check for Homebrew,
-# Install if we don't have it
-if test ! $(which brew); then
-  echo "Installing homebrew..."
-  ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-fi
+# MongoDB lives in its own tap since its license change.
+run brew tap mongodb/brew
+run brew install mongodb-community
 
-# Make sure we’re using the latest Homebrew.
-brew update
+# Elasticsearch was removed from Homebrew core; it's easiest to run it in Docker:
+#   docker run -p 9200:9200 -e discovery.type=single-node docker.elastic.co/elasticsearch/elasticsearch:<version>
 
-# Install data stores
-brew install mysql
-brew install postgresql
-brew install mongo
-brew install redis
-brew install elasticsearch
+run brew install --cask mysqlworkbench
 
-# Install mysql workbench
-# Install Cask
-brew install caskroom/cask/brew-cask
-brew cask install --appdir="/Applications" mysqlworkbench
-
-# Remove outdated versions from the cellar.
-brew cleanup
+run brew cleanup
