@@ -525,9 +525,48 @@
      "bundleID": null
     },
     {
+     "id": "Spotlight",
+     "name": "Spotlight",
+     "summary": "Search results and indexing",
+     "group": null,
+     "packages": [
+      "Spotlight"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "magnifyingglass",
+     "bundleID": null
+    },
+    {
+     "id": "Time Machine",
+     "name": "Time Machine",
+     "summary": "Backup disk prompts",
+     "group": null,
+     "packages": [
+      "Time Machine"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "clock.arrow.circlepath",
+     "bundleID": null
+    },
+    {
+     "id": "Activity Monitor",
+     "name": "Activity Monitor",
+     "summary": "Process list and CPU Dock icon",
+     "group": null,
+     "packages": [
+      "Activity Monitor"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "waveform.path.ecg",
+     "bundleID": null
+    },
+    {
      "id": "Trackpad, mouse, keyboard, Bluetooth accessories, and input",
      "name": "Input",
-     "summary": "Tap to click, fast key repeat",
+     "summary": "Natural scrolling, fast key repeat",
      "group": null,
      "packages": [
       "Trackpad, mouse, keyboard, Bluetooth accessories, and input"
@@ -566,7 +605,7 @@
     {
      "id": "Dock, Dashboard, and hot corners",
      "name": "Dock",
-     "summary": "Icon size, hot corners",
+     "summary": "Auto-hide, indicators and Spaces",
      "group": null,
      "packages": [
       "Dock, Dashboard, and hot corners"
@@ -574,19 +613,6 @@
      "selected": true,
      "icon": null,
      "symbol": "dock.rectangle",
-     "bundleID": null
-    },
-    {
-     "id": "Safari & WebKit",
-     "name": "Safari",
-     "summary": "Developer settings",
-     "group": null,
-     "packages": [
-      "Safari & WebKit"
-     ],
-     "selected": false,
-     "icon": "safari",
-     "symbol": "shippingbox",
      "bundleID": null
     },
     {
@@ -603,12 +629,12 @@
      "bundleID": null
     },
     {
-     "id": "Google Chrome & Google Chrome Canary",
+     "id": "Google Chrome",
      "name": "Chrome",
      "summary": "Gestures and print dialog",
      "group": null,
      "packages": [
-      "Google Chrome & Google Chrome Canary"
+      "Google Chrome"
      ],
      "selected": false,
      "icon": "googlechrome",

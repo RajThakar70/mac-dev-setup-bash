@@ -1,36 +1,33 @@
 # What `scripts/macos.sh` changes
 
-Refer to a setting by its number when asking for a change. Update this file with the script.
+Refer to a setting by its number when asking for a change. Update this file with the script. See [macOS review](macos-review.md) for current behavior, sources and the original commented settings.
 
 - **App:** on / off = offered in the app, ticked or not by default; "no" = only the CLI applies it. `./.dots osx` and `all` apply every section.
-- **Flags:** [sudo] needs the password. [old?] probably has no effect on current macOS (from general knowledge, not tested here). [review] worth a deliberate decision.
+- **Flags:** [sudo] needs the password. [unverified] the behavior or preference on macOS 27.2.1 is unverified. [review] worth a deliberate decision.
 
 ## Always runs, even with `--only`
 
 - 0.1 Quits System Settings. [review]
-- 0.2 Asks for the admin password, even if the chosen sections don't need it.
-- 0.3 At the end, force-quits Activity Monitor, Address Book, Calendar, Contacts, cfprefsd, Dock, Finder, Chrome, Chrome Canary, Mail, Messages, Opera, Safari, SizeUp, Spectacle, SystemUIServer, Transmission, iCal. [review] unsaved work in these apps can be lost.
+- 0.2 Prepares admin access, even for sections that don't need it. The CLI may prompt upfront and the app uses its password helper.
+- 0.3 At the end, force-quits Activity Monitor, Address Book, Calendar, Contacts, cfprefsd, Dock, Finder, Google Chrome, SystemUIServer, iCal. [review] unsaved work in these apps can be lost.
 - Nothing records the previous values, so there is no undo.
 
 ## 1. General UI/UX (app: on)
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 1.1 | Mute the startup sound | [sudo] |
-| 1.2 | Reduce transparency | |
-| 1.3 | Menu bar: hide Time Machine, Volume, User; show Bluetooth, Wi-Fi, Battery, Clock | [old?] |
 | 1.4 | Sidebar icon size: medium | |
 | 1.5 | Near-instant window resize | |
 | 1.6 | Save and print panels open expanded | |
 | 1.7 | New documents save to disk, not iCloud | |
 | 1.8 | Printer app quits when jobs finish | |
-| 1.9 | Rebuild the "Open With" database (`lsregister -kill`) | [old?] |
-| 1.10 | Show control characters in text views | [review] |
-| 1.11 | Help Viewer windows don't float | [old?] |
+| 1.9 | Refresh application registrations for “Open With” (`lsregister -f -r -apps local,system,user`) | |
+| 1.10 | Show control characters in text views | [unverified] [review] |
+| 1.11 | Help Viewer windows don't float | [unverified] |
 | 1.12 | Login window clock shows host name and system info | [sudo] |
 | 1.13 | Restart automatically after a freeze | [sudo] |
 | 1.14 | Computer never sleeps | [sudo] [review] battery drain on laptops |
-| 1.15 | Check for software updates daily | |
+| 1.15 | Request daily software update checks | [unverified] |
 | 1.16 | Smart quotes off | |
 | 1.17 | Smart dashes off | |
 
@@ -44,30 +41,34 @@ Everything is commented out (local snapshots, hibernation and sleep image, motio
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 3.1 | Require password immediately after sleep or screen saver | [old?] check in System Settings; this is a security setting |
-| 3.2 | Screenshots go to `~/Pictures/Screenshots` (folder is created) | |
-| 3.3 | Screenshots as PNG | |
+| 3.1 | Require password immediately after sleep or screen saver | [unverified] check in System Settings; this is a security setting |
+| 3.2 | Save screenshots to `~/Pictures/Screenshots` using the macOS 27 location key (folder is created) | |
+| 3.3 | Request PNG screenshots | [unverified] HDR interaction |
 | 3.4 | No shadow in window screenshots | |
-| 3.5 | Font smoothing for non-Apple LCDs | [old?] |
-| 3.6 | Enable HiDPI display modes (restart) | [sudo] |
+| 3.5 | Turn on font smoothing for this Mac | |
+| 3.6 | Request additional HiDPI display modes | [sudo] [unverified] |
 
 Commented out: screenshots to Desktop.
 
-## 4. Spotlight (app: no)
+## 4. Spotlight (app: on)
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 4.1 | Search only Applications, System Settings, Folders, PDF, Fonts. Off: Documents, Messages, Contacts, Events, Images, Bookmarks, Music, Movies, Presentations, Spreadsheets, Source, definitions, conversions, calculator, web search, suggestions | [review] hides documents and source files |
+| 4.1 | Request results only for Applications, System Settings, Folders, PDF, Fonts. Off: Documents, Messages, Contacts, Events, Images, Bookmarks, Music, Movies, Presentations, Spreadsheets, Source, definitions, conversions, calculator, web search, suggestions | [unverified] [review] |
 | 4.2 | Turn indexing on for the main volume | [sudo] |
 | 4.3 | Erase and rebuild the whole index | [sudo] [review] slow, heavy |
 
-## 5. Time Machine (app: no)
+Commented out: hide the Spotlight menu item and exclude newly mounted volumes.
+
+## 5. Time Machine (app: on)
 
 | No. | Change | Flags |
 | --- | --- | --- |
 | 5.1 | Don't offer new disks as backup drives | |
 
-## 6. Activity Monitor (app: no)
+Commented out: disable local Time Machine backups.
+
+## 6. Activity Monitor (app: on)
 
 | No. | Change |
 | --- | --- |
@@ -80,10 +81,8 @@ Commented out: screenshots to Desktop.
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 7.1 | Tap to click | |
-| 7.2 | Bottom-right corner is right-click | |
-| 7.3 | "Natural" scrolling off | [review] |
-| 7.4 | Higher Bluetooth audio bitpool | [old?] |
+| 7.3 | Natural scrolling on | |
+| 7.4 | Higher Bluetooth audio bitpool | [unverified] |
 | 7.5 | Keyboard access to all dialog controls | |
 | 7.6 | Ctrl + scroll zooms the screen, following keyboard focus | |
 | 7.7 | Key repeat instead of the accent popup | |
@@ -97,14 +96,13 @@ Commented out: language and units, timezone, iTunes media keys.
 | No. | Change | Flags |
 | --- | --- | --- |
 | 8.1 | Allow quitting Finder with ⌘Q | |
-| 8.2 | Finder animations off | |
 | 8.3 | New windows open Desktop | |
 | 8.4 | Desktop shows internal, external, server and removable drives | |
 | 8.5 | Show hidden files | [review] |
 | 8.6 | Show all filename extensions | |
 | 8.7 | Show path bar | |
-| 8.8 | Select text in Quick Look | [old?] |
-| 8.9 | Full POSIX path in window title | |
+| 8.8 | Select text in Quick Look | [unverified] |
+| 8.9 | Request full POSIX path in window title | [unverified] |
 | 8.10 | Search the current folder by default | |
 | 8.11 | No warning when changing an extension | [review] |
 | 8.12 | Spring-loaded folders, 0.5 s delay | |
@@ -113,62 +111,21 @@ Commented out: language and units, timezone, iTunes media keys.
 | 8.15 | Icon views: item info, labels at bottom (desktop), snap to grid, spacing 50, icon size 24 | [review] 24 is very small |
 | 8.16 | List view by default | |
 | 8.17 | No warning before emptying the Trash | [review] |
-| 8.18 | AirDrop over any network interface | [old?] |
+| 8.18 | AirDrop over any network interface | [unverified] |
 | 8.19 | Show `~/Library` | |
-| 8.20 | Get Info opens General, Open With, Permissions | |
+| 8.20 | Request expanded General, Open With and Sharing & Permissions in Get Info | [unverified] |
 
 Commented out: status bar, skip disk image verification, secure Trash, SuperDrive, Dropbox icons.
 
-## 9. Dock and hot corners (app: on)
+## 9. Dock (app: on)
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 9.1 | Hover highlight in stack grid view | |
-| 9.2 | Dock icon size 36 | |
-| 9.3 | Minimise with the scale effect | |
 | 9.4 | Spring loading for all Dock items | |
 | 9.5 | Dots under open apps | |
-| 9.6 | No launch animation | |
-| 9.7 | Faster Mission Control animation | |
 | 9.8 | Mission Control doesn't group windows by app | |
 | 9.9 | Spaces keep their order | |
-| 9.10 | Auto-hide the Dock, with no delay or animation | [review] |
-| 9.11 | Reset Launchpad (deletes `~/Library/Application Support/Dock/*-*.db`) | [review] deletes files; [old?] |
-| 9.12 | Link Simulator into `/Applications` (only with Xcode) | [sudo] |
-| 9.13 | Hot corners: top left Mission Control, top right Desktop, bottom left screen saver | [review] |
-
-Commented out: minimise into app icon, wipe Dock icons, Dashboard, translucent hidden apps, Launchpad gesture, spacers.
-
-## 10. Safari and WebKit (app: off)
-
-Safari's settings are sandboxed, so these writes probably need Full Disk Access.
-
-| No. | Change | Flags |
-| --- | --- | --- |
-| 10.1 | Don't send searches to Apple; no search suggestions | |
-| 10.2 | Tab highlights every item on a page | |
-| 10.3 | Show the full URL | |
-| 10.4 | Home page `about:blank` | |
-| 10.5 | Don't auto-open "safe" downloads | |
-| 10.6 | Hide bookmarks bar and Top Sites sidebar | [old?] |
-| 10.7 | No thumbnail cache for History and Top Sites | [old?] |
-| 10.8 | Internal debug menu | [old?] |
-| 10.9 | Find on page matches "contains" | |
-| 10.10 | Remove proxy icons from the bookmarks bar | [old?] |
-| 10.11 | Develop menu and Web Inspector, also in app web views | |
-
-Commented out: Backspace goes back.
-
-## 11. Mail (app: no)
-
-| No. | Change | Flags |
-| --- | --- | --- |
-| 11.1 | No send or reply animations | [old?] |
-| 11.2 | Copy addresses without names | |
-| 11.3 | ⌘Enter sends | |
-| 11.4 | Threaded view sorted by date | |
-| 11.5 | Attachments shown as icons | |
-| 11.6 | Spell check off | [review] |
+| 9.10 | Auto-hide the Dock | |
 
 ## 12. Terminal and iTerm 2 (app: on)
 
@@ -185,41 +142,19 @@ Commented out: focus follows mouse.
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 13.1 | Address Book and iCal debug menus | [old?] |
+| 13.1 | Address Book and iCal debug menus | [unverified] |
 | 13.2 | TextEdit: plain text, UTF-8, tab width 4 | |
-| 13.3 | Disk Utility debug menu and advanced image options | [old?] |
+| 13.3 | Disk Utility debug menu and advanced image options | [unverified] |
 
-## 14. Mac App Store (app: no)
+Commented out: Dashboard developer mode.
 
-| No. | Change | Flags |
-| --- | --- | --- |
-| 14.1 | WebKit developer tools and debug menu | [old?] |
+## 16. Chrome (app: off)
 
-## 15. Messages (app: no)
+The section ID is `Google Chrome`.
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 15.1 | Emoji substitution, smart quotes and spell check off | [old?] |
-
-## 16. Chrome and Chrome Canary (app: off)
-
-| No. | Change | Flags |
-| --- | --- | --- |
-| 16.1 | Allow user script installs from `gist.githubusercontent.com` and `http://userscripts.org` | [review] security: remove (plain http, dead site) |
+| 16.1 | Allow user script installs from `gist.githubusercontent.com` and `http://userscripts.org` | [unverified] [review] |
 | 16.2 | No two-finger or mouse swipe to go back | |
 | 16.3 | System print dialog instead of Chrome's preview | [review] |
 | 16.4 | Print dialog expanded | |
-
-## 17 to 23. Other third-party apps (app: no)
-
-| No. | App | Change | Flags |
-| --- | --- | --- | --- |
-| 17.1 | GPGMail 2 | Don't sign new mail by default | [old?] |
-| 18.1 | Opera, Opera Developer | Print dialog expanded | |
-| 19.1 | SizeUp | Start at login, don't show preferences | [old?] |
-| 20.1 | Sublime Text | Copy `init/Preferences.sublime-settings` over yours | [review] overwrites without backup |
-| 21.1 | Transmission | Incomplete downloads in `~/Documents/Torrents` | |
-| 21.2 | Transmission | No download prompt; delete the original `.torrent` | [review] |
-| 21.3 | Transmission | Hide donate and legal messages | [review] |
-| 22.1 | Twitter.app | All commented out | [review] delete |
-| 23.1 | Spectacle | 22 window shortcuts, stored as binary data | [old?] app is discontinued |

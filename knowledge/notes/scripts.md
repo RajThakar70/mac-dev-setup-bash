@@ -11,3 +11,4 @@
 - `brew` and `datastores` share `brew_update` (honours `SKIP_BREW_UPDATE`) and `brew_cleanup` (skipped when `ONLY` is set).
 - Run downloaded installers with `remote_script` (never `run ... "$(curl ...)"`, which downloads even in a dry run).
 - `scripts/macos.sh` sections are ordered by family (listed in its header). They share no settings keys or variables, so order only affects reading.
+- Use [the macOS settings inventory](macos-settings.md) for section choices and [the macOS 27 review](macos-review.md) for compatibility.

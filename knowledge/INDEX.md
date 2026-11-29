@@ -8,3 +8,4 @@
 - plans/: scripts plan (2026-11-28) and macos-app.md
 - notes/app.md: Swift package, theme and token sync
 - notes/macos-settings.md: numbered list of everything scripts/macos.sh changes
+- notes/macos-review.md: macOS 27 compatibility, old settings and font/theme design

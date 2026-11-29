@@ -58,6 +58,11 @@ check "bash skips completion" lacks "${out}" 'brew install bash-completion@2'
 check "osxprep can skip updates" lacks "$(dry --only=xcode osxprep)" 'softwareupdate --install --all'
 check "osx lists only chosen section" has "$(dry --only=Finder osx)" 'would apply: Finder'
 check "osx leaves other sections out" lacks "$(dry --only=Finder osx)" 'would apply: Dock'
+check "osx can select Chrome" has "$(dry --only='Google Chrome' osx)" 'would apply: Google Chrome'
+out="$(dry --only=Spotlight --only='Time Machine' --only='Activity Monitor' osx)"
+for name in Spotlight 'Time Machine' 'Activity Monitor'; do
+    check "osx can select ${name}" has "${out}" "would apply: ${name}"
+done
 
 echo "bad input"
 rejects() { ! ./.dots --dry-run "$@"; }
@@ -66,6 +71,7 @@ check "unknown item" rejects --only=nope brew
 check "empty item" rejects --only= brew
 check "two steps with --only" rejects --only=git brew zsh
 check "bootstrap takes no items" rejects --only=x bootstrap
+check "osx rejects removed Safari section" rejects --only='Safari & WebKit' osx
 check "ONLY from the environment is ignored" has "$(ONLY=redis dry datastores)" 'brew install mysql'
 
 echo "osx sections"
@@ -73,14 +79,14 @@ echo "osx sections"
 source lib/common.sh
 finder="$(filter_sections scripts/macos.sh Finder 2>/dev/null)"
 check "filter keeps Finder" has "${finder}" 'com.apple.finder'
-check "filter drops Mail" lacks "${finder}" 'defaults write com.apple.mail'
+check "filter drops Screen" lacks "${finder}" 'com.apple.screencapture'
 check "filter keeps the closing step" has "${finder}" 'killall'
 broken=""
 while IFS= read -r name; do
     filter_sections scripts/macos.sh "${name}" | bash -n 2>/dev/null || broken="${broken} ${name};"
 done < <(section_names scripts/macos.sh 2>/dev/null)
 check "every section parses on its own${broken}" test -z "${broken}"
-check "sections are found" test "$(section_names scripts/macos.sh 2>/dev/null | wc -l)" -gt 10
+check "the existing Dock id still works" has "$(filter_sections scripts/macos.sh 'Dock, Dashboard, and hot corners' 2>/dev/null)" 'autohide -bool true'
 
 echo "a real selection runs only that section (fake sections, stubbed sudo)"
 { awk '/^##########/{exit} {print}' scripts/macos.sh

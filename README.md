@@ -29,7 +29,7 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 | `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
 | `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
-| `osx` | macOS defaults from [`scripts/macos.sh`](scripts/macos.sh). Read it first. |
+| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
 | `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). With `--only`, old versions aren't cleaned up. |
 
 Item names for `--only` are listed at the top of the files in [`scripts/`](scripts). `--only` takes one step at a time; with `bash` or `zsh` it still sets the `DEFAULT_SHELL` login shell.
@@ -384,11 +384,9 @@ The `brew.sh` script takes awhile to complete, as some formulae need to be insta
   <br/>
 </p>
 
-When setting up a new Mac, you may want to set OS X defaults geared towards developers.  The `osx.sh` script also configures common third-party apps such Sublime Text and Chrome.
+In this fork, the `osx` step applies the sections in [`scripts/macos.sh`](scripts/macos.sh), including Terminal, iTerm2 and Google Chrome. Use `./.dots --dry-run osx` to see the section IDs. Read the [numbered settings](knowledge/notes/macos-settings.md) before applying them.
 
-**Note**: **I strongly encourage you read through the commented [osx.sh source file](https://github.com/donnemartin/dev-setup/blob/master/osx.sh) and tweak any settings based on your personal preferences.  The script defaults are intended for you to customize.**  For example, if you are not running an SSD you might want to change some of the settings listed in the SSD section.
-
-Run the `osx.sh` script:
+Apply all macOS sections:
 
     $ ./.dots osx
 
