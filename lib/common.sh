@@ -93,13 +93,26 @@ load_brew_env() {
     fi
 }
 
+# Download an installer and run it: remote_script URL INTERPRETER [ARG...]
+# A dry run downloads nothing.
+remote_script() {
+    local url="$1" interpreter="$2" code
+    shift 2
+    if [[ "${DRY_RUN}" == "1" ]]; then
+        echo "[dry-run] download and run ${url} $*"
+        return 0
+    fi
+    code="$(curl -fsSL "${url}")" || return 1
+    "${interpreter}" -c "${code}" "${interpreter}" "$@"
+}
+
 # Install Homebrew if missing, using the official installer.
 ensure_homebrew() {
     load_brew_env
     if ! command -v brew > /dev/null 2>&1; then
         info "Installing Homebrew"
-        run env NONINTERACTIVE=1 /bin/bash -c \
-            "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        NONINTERACTIVE=1 remote_script \
+            https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh /bin/bash
         load_brew_env
     fi
     command -v brew > /dev/null 2>&1 || [[ "${DRY_RUN}" == "1" ]] || die "Homebrew is not available."

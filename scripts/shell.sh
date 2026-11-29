@@ -85,8 +85,8 @@ setup_zsh() {
         else
             info "Installing Oh My Zsh"
             # --unattended: no prompts, don't chsh. --keep-zshrc: keep this repo's .zshrc.
-            run sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" \
-                "" --unattended --keep-zshrc || status=1
+            remote_script https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh \
+                sh --unattended --keep-zshrc || status=1
         fi
     fi
 

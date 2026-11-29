@@ -107,6 +107,19 @@ check "no password asked up front" test -z "$(asked sudo_keepalive)"
 check "a failed macOS update is reported" env PATH="${TMP}/ask:${PATH}" SUDO_ASKPASS=/bin/false FAIL_SUDO=1 ONLY=updates bash -c '! scripts/install.sh osxprep'
 check "brew update can be skipped" lacks "$(SKIP_BREW_UPDATE=1 dry --only=git brew)" 'brew update'
 
+echo "installer downloads"
+mkdir -p "${TMP}/net"
+printf '#!/bin/sh\necho "$*" >> "%s/downloads"\nexit 22\n' "${TMP}" > "${TMP}/net/curl"; chmod +x "${TMP}/net/curl"
+net() { : > "${TMP}/downloads"; env PATH="${TMP}/net:/usr/bin:/bin" ZSH="${TMP}/no-omz" bash -c "source lib/common.sh; load_brew_env() { :; }; $1"; }
+net 'DRY_RUN=1; ensure_homebrew' > /dev/null 2>&1
+check "dry run downloads no Homebrew installer" test ! -s "${TMP}/downloads"
+: > "${TMP}/downloads"
+env PATH="${TMP}/net:${PATH}" ZSH="${TMP}/no-omz" ./.dots --dry-run --only=oh-my-zsh zsh > /dev/null 2>&1
+check "dry run downloads no Oh My Zsh installer" test ! -s "${TMP}/downloads"
+check "a failed download is reported" net '! remote_script https://example.invalid/x sh'
+printf '#!/bin/sh\necho '\''echo "got $1 $NONINTERACTIVE"'\''\n' > "${TMP}/net/curl"
+check "downloaded installer gets arguments and environment" test "$(net 'NONINTERACTIVE=1 remote_script u sh --flag')" = "got --flag 1"
+
 echo "bootstrap copies only dotfiles"
 mkdir -p "${TMP}/home"
 HOME="${TMP}/home" ./.dots --yes bootstrap > /dev/null 2>&1
