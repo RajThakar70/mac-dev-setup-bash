@@ -55,11 +55,7 @@ brew_packages() {
 
     sudo_keepalive
     ensure_homebrew
-    # The app updates once, then sets SKIP_BREW_UPDATE for the following items.
-    if [[ "${SKIP_BREW_UPDATE:-0}" != "1" ]]; then
-        info "Updating Homebrew"
-        run brew update
-    fi
+    brew_update
 
     # A selection installs only what was picked: no upgrade or cleanup of the rest.
     if [[ -z "${ONLY}" ]]; then
@@ -73,12 +69,8 @@ brew_packages() {
     local status=0
     run brew bundle --file="${brewfile}" || { warn "Some Brewfile entries failed; see above."; status=1; }
 
-    if [[ -z "${ONLY}" ]]; then
-        info "Cleaning up old versions"
-        run brew cleanup
-    else
-        rm -f "${brewfile}"
-    fi
+    brew_cleanup
+    if [[ -n "${ONLY}" ]]; then rm -f "${brewfile}"; fi
     return "${status}"
 }
 
@@ -86,7 +78,7 @@ datastores() {
     check_only "$(printf '%s\n' mysql postgresql@17 redis mongodb-community)"
     local status=0
     ensure_homebrew
-    run brew update
+    brew_update
 
     if selected mysql; then
         run brew install mysql || status=1
@@ -101,7 +93,7 @@ datastores() {
     fi
     # Elasticsearch was removed from Homebrew core; run it in Docker instead.
 
-    run brew cleanup
+    brew_cleanup
     return "${status}"
 }
 

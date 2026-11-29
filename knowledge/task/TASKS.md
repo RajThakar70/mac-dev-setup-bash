@@ -16,3 +16,4 @@
 
 ## 2026-11-29
 - [x] Refactoring: list the install scripts by step and what can be grouped (done 2026-11-29)
+- [x] Refactor shell and brew scripts: one package list, shared brew update and cleanup (done 2026-11-29)

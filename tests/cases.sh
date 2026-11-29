@@ -46,6 +46,9 @@ check "brew allows optional (commented) entries" has "$(dry --only=node brew)" '
 out="$(dry --only=redis datastores)"
 check "datastores installs chosen" has "${out}" 'brew install redis'
 check "datastores skips the rest" lacks "${out}" 'mysql'
+check "datastores selection cleans up nothing else" lacks "${out}" 'brew cleanup'
+check "datastores full run cleans up" has "$(dry datastores)" 'brew cleanup'
+check "datastores brew update can be skipped" lacks "$(SKIP_BREW_UPDATE=1 dry --only=redis datastores)" 'brew update'
 check "mysql brings Workbench" has "$(dry --only=mysql datastores)" 'mysqlworkbench'
 out="$(dry --only=zsh-autosuggestions zsh)"
 check "zsh installs chosen plugin" has "${out}" 'brew install zsh-autosuggestions'
@@ -58,6 +61,7 @@ check "osx leaves other sections out" lacks "$(dry --only=Finder osx)" 'would ap
 
 echo "bad input"
 rejects() { ! ./.dots --dry-run "$@"; }
+check "brew leaves shell packages to the shell steps" rejects --only=zsh-completions brew
 check "unknown item" rejects --only=nope brew
 check "empty item" rejects --only= brew
 check "two steps with --only" rejects --only=git brew zsh

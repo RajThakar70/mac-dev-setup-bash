@@ -49,7 +49,10 @@ public struct InstallTask: Identifiable, Sendable {
                                          arguments: ["--yes"] + only(items.flatMap(\.packages)) + ["osx"]))
             case .macos: break
             case .datastores:
-                for item in items { add(item, only(item.packages) + ["datastores"]) }
+                for item in items {
+                    add(item, only(item.packages) + ["datastores"], brewUpdated ? ["SKIP_BREW_UPDATE": "1"] : [:])
+                    brewUpdated = true
+                }
             }
         }
         return tasks

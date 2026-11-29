@@ -105,7 +105,7 @@ setopt LIST_TYPES
 # app names are completed by zsh's built-in completion functions.
 
 ###############################################################################
-# Plugins from Homebrew (installed by zsh.sh / Brewfile)                      #
+# Plugins from Homebrew (installed by scripts/shell.sh)                      #
 ###############################################################################
 
 if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then

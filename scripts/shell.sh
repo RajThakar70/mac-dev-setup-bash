@@ -13,6 +13,34 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 
 SET_LOGIN_SHELL="${SET_LOGIN_SHELL:-0}"
 
+is_macos() { [[ "$(uname -s)" == "Darwin" ]]; }
+
+# Add a shell to /etc/shells (needed before chsh will accept it).
+allow_shell() {
+    local shell_path="$1"
+    if ! grep -qxF "${shell_path}" /etc/shells; then
+        info "Adding ${shell_path} to /etc/shells"
+        run sudo sh -c "echo '${shell_path}' >> /etc/shells"
+    fi
+}
+
+# Make a shell the login shell for the current user, if it isn't already.
+set_login_shell() {
+    local shell_path="$1"
+    local current
+    if is_macos; then
+        current="$(dscl . -read "/Users/${USER}" UserShell 2>/dev/null | awk '{print $2}')"
+    else
+        current="$(getent passwd "${USER}" | cut -d: -f7)"
+    fi
+    if [[ "${current}" != "${shell_path}" ]]; then
+        info "Changing login shell to ${shell_path}"
+        run sudo chsh -s "${shell_path}" "${USER}"
+    else
+        echo "Login shell is already ${shell_path}."
+    fi
+}
+
 setup_bash() {
     check_only "$(printf '%s\n' bash bash-completion@2)"
     local status=0 brew_bash

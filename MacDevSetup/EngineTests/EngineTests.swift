@@ -18,6 +18,16 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(Set(tasks.map(\.id)).count, tasks.count)
     }
 
+    func testHomebrewIsUpdatedOnlyOnce() throws {
+        var wizard = try wizard()
+        wizard.go(to: .datastores)
+        wizard.toggle("redis")
+        let brewTasks = InstallTask.list(for: wizard).filter { ["brew", "datastores"].contains($0.arguments.last) }
+        XCTAssertEqual(brewTasks.last?.arguments.last, "datastores")
+        XCTAssertEqual(brewTasks.map { $0.environment["SKIP_BREW_UPDATE"] },
+                       [nil] + Array(repeating: "1", count: brewTasks.count - 1))
+    }
+
     func testScriptsAcceptEveryTask() throws {
         for task in InstallTask.list(for: try wizard()) {
             let process = Process()

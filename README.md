@@ -26,11 +26,11 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 | --- | --- |
 | `bootstrap` | Copies the dotfiles into `~`. Replaced files are backed up to `~/.dotfiles-backup/<time>/`; existing `.aws/`, `.s3cfg`, `.mrjob.conf` are never overwritten. |
 | `osxprep` | macOS updates, Rosetta 2 (Apple Silicon), Xcode Command Line Tools. |
-| `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. |
+| `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
 | `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
 | `osx` | macOS defaults from [`scripts/macos.sh`](scripts/macos.sh). Read it first. |
-| `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). |
+| `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). With `--only`, old versions aren't cleaned up. |
 
 Item names for `--only` are listed at the top of the files in [`scripts/`](scripts). `--only` takes one step at a time; with `bash` or `zsh` it still sets the `DEFAULT_SHELL` login shell.
 

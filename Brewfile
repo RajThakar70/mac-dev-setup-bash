@@ -4,20 +4,12 @@
 #   brew bundle check --file=Brewfile    # exit 0 if everything is installed
 #   brew bundle cleanup --file=Brewfile  # list things installed but not listed here
 #
+# Shells and zsh plugins are not listed: scripts/shell.sh installs them.
+#
 # Lines that are commented out were turned off on purpose; uncomment to enable.
 # Packages that no longer exist in Homebrew are noted at the bottom.
 
 tap "heroku/brew"
-
-###############################################################################
-# Shells                                                                      #
-###############################################################################
-
-brew "bash"               # Bash 5 (macOS ships Bash 3.2 from 2007)
-brew "bash-completion@2"  # completion for Bash 4.2+ (replaces bash-completion / bash-completion2)
-brew "zsh-completions"    # extra completion definitions for zsh
-brew "zsh-autosuggestions"
-brew "zsh-syntax-highlighting"
 
 ###############################################################################
 # GNU tools (the BSD versions that ship with macOS are older / different)     #

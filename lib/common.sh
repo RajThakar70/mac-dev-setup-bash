@@ -54,8 +54,6 @@ filter_sections() {
         keep' "${file}"
 }
 
-is_macos() { [[ "$(uname -s)" == "Darwin" ]]; }
-
 # The app sets SUDO_ASKPASS to a dialog helper, as there is no terminal to type into.
 sudo() {
     if [[ -n "${SUDO_ASKPASS:-}" && "${1:-}" != "-n" ]]; then
@@ -107,28 +105,16 @@ ensure_homebrew() {
     command -v brew > /dev/null 2>&1 || [[ "${DRY_RUN}" == "1" ]] || die "Homebrew is not available."
 }
 
-# Add a shell to /etc/shells (needed before chsh will accept it).
-allow_shell() {
-    local shell_path="$1"
-    if ! grep -qxF "${shell_path}" /etc/shells; then
-        info "Adding ${shell_path} to /etc/shells"
-        run sudo sh -c "echo '${shell_path}' >> /etc/shells"
-    fi
+# The app updates once, then sets SKIP_BREW_UPDATE for the following runs.
+brew_update() {
+    [[ "${SKIP_BREW_UPDATE:-0}" == "1" ]] && return 0
+    info "Updating Homebrew"
+    run brew update
 }
 
-# Make a shell the login shell for the current user, if it isn't already.
-set_login_shell() {
-    local shell_path="$1"
-    local current
-    if is_macos; then
-        current="$(dscl . -read "/Users/${USER}" UserShell 2>/dev/null | awk '{print $2}')"
-    else
-        current="$(getent passwd "${USER}" | cut -d: -f7)"
-    fi
-    if [[ "${current}" != "${shell_path}" ]]; then
-        info "Changing login shell to ${shell_path}"
-        run sudo chsh -s "${shell_path}" "${USER}"
-    else
-        echo "Login shell is already ${shell_path}."
-    fi
+# A selection installs only what was picked, so it cleans up nothing else.
+brew_cleanup() {
+    [[ -n "${ONLY}" ]] && return 0
+    info "Cleaning up old versions"
+    run brew cleanup
 }

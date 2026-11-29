@@ -7,3 +7,5 @@
 - Tests: `tests/README.md`. Tart comes from `openai/tools/tart`; its `softnet` dependency is left untrusted in Homebrew (user's choice), so upgrading Tart needs a trust again.
 - VM shared folder: copy with `cp -RX` (symlinks fail on extended attributes). `tart exec` has no terminal.
 - With `SUDO_ASKPASS` set (the app), `sudo` is wrapped to add `-A` and nothing prompts up front. `SKIP_BREW_UPDATE=1` skips `brew update`.
+- Shells and zsh plugins are installed by `scripts/shell.sh` only, not listed in `Brewfile` (so `brew bundle cleanup` reports them as unlisted).
+- `brew` and `datastores` share `brew_update` (honours `SKIP_BREW_UPDATE`) and `brew_cleanup` (skipped when `ONLY` is set).
