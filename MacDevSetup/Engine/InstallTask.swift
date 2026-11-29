@@ -20,39 +20,26 @@ public struct InstallTask: Identifiable, Sendable {
     /// One task per ticked item, in page order. macOS sections share one task because each run
     /// restarts Finder, the Dock and others.
     public static func list(for wizard: Wizard) -> [InstallTask] {
-        func only(_ packages: [String]) -> [String] { packages.map { "--only=\($0)" } }
         var tasks: [InstallTask] = []
         var brewUpdated = false
         for page in Wizard.Page.allCases {
             let items = wizard.pickedItems(on: page)
-            func add(_ item: Catalog.Item, _ arguments: [String], _ environment: [String: String] = [:]) {
-                tasks.append(InstallTask(id: "\(page)-\(item.id)", title: item.name,
-                                         arguments: ["--yes"] + arguments, environment: environment, item: item))
+            func add(_ id: String, _ title: String, _ packages: [String], item: Catalog.Item? = nil) {
+                for call in wizard.calls(packages, on: page) {
+                    var environment = wizard.environment(on: page)
+                    if call.step == "brew" || call.step == "datastores" {
+                        if brewUpdated { environment["SKIP_BREW_UPDATE"] = "1" }
+                        brewUpdated = true
+                    }
+                    tasks.append(InstallTask(id: id, title: title,
+                                             arguments: ["--yes"] + call.only.map { "--only=\($0)" } + [call.step],
+                                             environment: environment, item: item))
+                }
             }
-            switch page {
-            case .shell, .review: break
-            case .prepare:
-                for item in items {
-                    add(item, item.id == "bootstrap" ? ["bootstrap"] : only(item.packages) + ["osxprep"])
-                }
-            case .features:
-                for item in items {
-                    add(item, only(item.packages) + [wizard.shell], ["DEFAULT_SHELL": wizard.shell])
-                }
-            case .tools:
-                for item in items {
-                    add(item, only(item.packages) + ["brew"], brewUpdated ? ["SKIP_BREW_UPDATE": "1"] : [:])
-                    brewUpdated = true
-                }
-            case .macos where !items.isEmpty:
-                tasks.append(InstallTask(id: "macos", title: "macOS defaults: " + items.map(\.name).joined(separator: ", "),
-                                         arguments: ["--yes"] + only(items.flatMap(\.packages)) + ["osx"]))
-            case .macos: break
-            case .datastores:
-                for item in items {
-                    add(item, only(item.packages) + ["datastores"], brewUpdated ? ["SKIP_BREW_UPDATE": "1"] : [:])
-                    brewUpdated = true
-                }
+            if page == .macos {
+                add("macos", "macOS defaults: " + items.map(\.name).joined(separator: ", "), items.flatMap(\.packages))
+            } else if page != .shell {
+                for item in items { add("\(page)-\(item.id)", item.name, item.packages, item: item) }
             }
         }
         return tasks

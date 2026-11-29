@@ -55,21 +55,37 @@ public struct Wizard: Sendable {
         step(for: page)?.items.filter { isOn($0.id, on: page) } ?? []
     }
 
-    /// Nothing picked means no command: a bare step would install everything.
-    public func commands(for page: Page) -> [String] {
-        let packages = pickedItems(on: page).flatMap(\.packages)
-        func only(_ list: [String], _ step: String, env: String = "") -> [String] {
-            list.isEmpty ? [] : ["\(env)./.dots \(list.map(Self.argument).joined(separator: " ")) \(step)"]
-        }
+    /// One `.dots` run: its `--only` items and its step.
+    public struct Call: Sendable {
+        public let only: [String]
+        public let step: String
+    }
+
+    /// The `.dots` runs that install these packages from a page; the command preview and the
+    /// install tasks both come from here. Nothing picked means no run: a bare step would
+    /// install everything.
+    public func calls(_ packages: [String], on page: Page) -> [Call] {
+        func run(_ only: [String], _ step: String) -> [Call] { only.isEmpty ? [] : [Call(only: only, step: step)] }
         switch page {
         case .prepare:
-            return (packages.contains("bootstrap") ? ["./.dots bootstrap"] : [])
-                + only(packages.filter { $0 != "bootstrap" }, "osxprep")
-        case .features: return only(packages, shell, env: "DEFAULT_SHELL=\(shell) ")
-        case .tools: return only(packages, "brew")
-        case .macos: return only(packages, "osx")
-        case .datastores: return only(packages, "datastores")
+            return (packages.contains("bootstrap") ? [Call(only: [], step: "bootstrap")] : [])
+                + run(packages.filter { $0 != "bootstrap" }, "osxprep")
+        case .features: return run(packages, shell)
+        case .tools: return run(packages, "brew")
+        case .macos: return run(packages, "osx")
+        case .datastores: return run(packages, "datastores")
         case .shell, .review: return []  // the shell page only chooses DEFAULT_SHELL
+        }
+    }
+
+    public func environment(on page: Page) -> [String: String] {
+        page == .features ? ["DEFAULT_SHELL": shell] : [:]
+    }
+
+    public func commands(for page: Page) -> [String] {
+        let env = environment(on: page).map { "\($0.key)=\($0.value) " }.joined()
+        return calls(pickedItems(on: page).flatMap(\.packages), on: page).map { call in
+            env + (["./.dots"] + call.only.map(Self.argument) + [call.step]).joined(separator: " ")
         }
     }
 

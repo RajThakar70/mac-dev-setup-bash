@@ -11,3 +11,4 @@
 - Test (from `MacDevSetup/`): `xcodebuild test -scheme MacDevSetup-Package -destination 'platform=macOS'`. Use xcodebuild, since the asset catalog needs it.
 - Preview: open `Package.swift` in Xcode, then `ThemePreview.swift`. Or prefix the test command with `TEST_RUNNER_PREVIEW_PNG=<absolute path>`.
 - Font tokens carry size and weight only; apply line height in views if needed.
+- The page to `.dots` mapping lives in `Wizard.calls` and `Wizard.environment`; the command preview and `InstallTask.list` both use it.
