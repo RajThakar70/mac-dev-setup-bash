@@ -13,3 +13,6 @@
 - [x] Wizard screens in the macOS app, without installing (done 2026-11-28)
 - [x] Install engine with password dialog (done 2026-11-28)
 - [ ] Test the app in the VM (user)
+
+## 2026-11-29
+- [x] Refactoring: list the install scripts by step and what can be grouped (done 2026-11-29)
