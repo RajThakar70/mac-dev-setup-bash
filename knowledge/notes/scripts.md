@@ -10,3 +10,4 @@
 - Shells and zsh plugins are installed by `scripts/shell.sh` only, not listed in `Brewfile` (so `brew bundle cleanup` reports them as unlisted).
 - `brew` and `datastores` share `brew_update` (honours `SKIP_BREW_UPDATE`) and `brew_cleanup` (skipped when `ONLY` is set).
 - Run downloaded installers with `remote_script` (never `run ... "$(curl ...)"`, which downloads even in a dry run).
+- `scripts/macos.sh` sections are ordered by family (listed in its header). They share no settings keys or variables, so order only affects reading.

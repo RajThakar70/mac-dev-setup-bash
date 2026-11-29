@@ -18,3 +18,4 @@
 - [x] Refactoring: list the install scripts by step and what can be grouped (done 2026-11-29)
 - [x] Refactor shell and brew scripts: one package list, shared brew update and cleanup (done 2026-11-29)
 - [x] Fix the dry run downloading the Homebrew and Oh My Zsh installers (done 2026-11-29)
+- [x] Finish the refactor: shared step mapping in the app, macos.sh sections by family (done 2026-11-29)
