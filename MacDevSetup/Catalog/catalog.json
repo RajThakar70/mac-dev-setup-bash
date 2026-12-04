@@ -181,17 +181,30 @@
    "question": "Which tools should be installed?",
    "items": [
     {
-     "id": "iterm2",
-     "name": "iTerm2",
+     "id": "ghostty",
+     "name": "Ghostty",
      "summary": "Terminal",
      "group": "Apps",
      "packages": [
-      "iterm2"
+      "ghostty"
      ],
      "selected": true,
-     "icon": "iterm2",
+     "icon": null,
      "symbol": "terminal",
-     "bundleID": "com.googlecode.iterm2"
+     "bundleID": "com.mitchellh.ghostty"
+    },
+    {
+     "id": "warp",
+     "name": "Warp",
+     "summary": "Terminal with AI agents",
+     "group": "Apps",
+     "packages": [
+      "warp"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": "dev.warp.Warp-Stable"
     },
     {
      "id": "visual-studio-code",
@@ -207,12 +220,93 @@
      "bundleID": "com.microsoft.VSCode"
     },
     {
-     "id": "syntax-highlight",
-     "name": "Quick Look plugins",
-     "summary": "Preview source code",
+     "id": "cursor",
+     "name": "Cursor",
+     "summary": "AI code editor",
      "group": "Apps",
      "packages": [
-      "syntax-highlight"
+      "cursor"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "chevron.left.forwardslash.chevron.right",
+     "bundleID": "com.todesktop.230313mzl4w4u92"
+    },
+    {
+     "id": "kiro",
+     "name": "Kiro",
+     "summary": "Agent IDE by Amazon",
+     "group": "Apps",
+     "packages": [
+      "kiro"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "chevron.left.forwardslash.chevron.right",
+     "bundleID": "dev.kiro.desktop"
+    },
+    {
+     "id": "antigravity",
+     "name": "Antigravity",
+     "summary": "Agent IDE by Google",
+     "group": "Apps",
+     "packages": [
+      "antigravity"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "chevron.left.forwardslash.chevron.right",
+     "bundleID": "com.google.antigravity"
+    },
+    {
+     "id": "claude",
+     "name": "Claude",
+     "summary": "Claude Desktop",
+     "group": "Apps",
+     "packages": [
+      "claude"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "sparkles",
+     "bundleID": "com.anthropic.claudefordesktop"
+    },
+    {
+     "id": "chatgpt",
+     "name": "ChatGPT",
+     "summary": "OpenAI's app, with Codex",
+     "group": "Apps",
+     "packages": [
+      "chatgpt"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "sparkles",
+     "bundleID": "com.openai.codex"
+    },
+    {
+     "id": "obsidian",
+     "name": "Obsidian",
+     "summary": "Markdown notes",
+     "group": "Apps",
+     "packages": [
+      "obsidian"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "note.text",
+     "bundleID": "md.obsidian"
+    },
+    {
+     "id": "syntax-highlight",
+     "name": "Quick Look plugins",
+     "summary": "Preview code, Markdown, video, apps",
+     "group": "Apps",
+     "packages": [
+      "syntax-highlight",
+      "qlmarkdown",
+      "quicklook-video",
+      "apparency"
      ],
      "selected": true,
      "icon": null,
@@ -244,6 +338,162 @@
      "icon": "googlechrome",
      "symbol": "globe",
      "bundleID": "com.google.Chrome"
+    },
+    {
+     "id": "claude-code",
+     "name": "Claude Code",
+     "summary": "Anthropic's coding agent",
+     "group": "AI tools",
+     "packages": [
+      "claude-code"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": null
+    },
+    {
+     "id": "codex",
+     "name": "Codex CLI",
+     "summary": "OpenAI's coding agent",
+     "group": "AI tools",
+     "packages": [
+      "codex"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": null
+    },
+    {
+     "id": "copilot-cli",
+     "name": "Copilot CLI",
+     "summary": "GitHub Copilot's coding agent",
+     "group": "AI tools",
+     "packages": [
+      "copilot-cli"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": null
+    },
+    {
+     "id": "antigravity-cli",
+     "name": "Antigravity CLI",
+     "summary": "Google's agent CLI",
+     "group": "AI tools",
+     "packages": [
+      "antigravity-cli"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": null
+    },
+    {
+     "id": "opencode",
+     "name": "OpenCode",
+     "summary": "Open-source coding agent",
+     "group": "AI tools",
+     "packages": [
+      "opencode"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": null
+    },
+    {
+     "id": "qwen-code",
+     "name": "Qwen Code",
+     "summary": "Qwen's agent CLI",
+     "group": "AI tools",
+     "packages": [
+      "qwen-code"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": null
+    },
+    {
+     "id": "llm",
+     "name": "llm",
+     "summary": "One CLI for many models",
+     "group": "AI tools",
+     "packages": [
+      "llm"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "terminal",
+     "bundleID": null
+    },
+    {
+     "id": "ollama-app",
+     "name": "Ollama",
+     "summary": "Run local models",
+     "group": "AI tools",
+     "packages": [
+      "ollama-app"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "cpu",
+     "bundleID": "com.electron.ollama"
+    },
+    {
+     "id": "llama.cpp",
+     "name": "llama.cpp",
+     "summary": "Local model engine",
+     "group": "AI tools",
+     "packages": [
+      "llama.cpp"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "cpu",
+     "bundleID": null
+    },
+    {
+     "id": "mlx-lm",
+     "name": "MLX LM",
+     "summary": "Run models with Apple's MLX",
+     "group": "AI tools",
+     "packages": [
+      "mlx-lm"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "cpu",
+     "bundleID": null
+    },
+    {
+     "id": "hf",
+     "name": "Hugging Face CLI",
+     "summary": "Download models and datasets",
+     "group": "AI tools",
+     "packages": [
+      "hf"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "arrow.down.circle",
+     "bundleID": null
+    },
+    {
+     "id": "lm-studio",
+     "name": "LM Studio",
+     "summary": "Local models with a GUI",
+     "group": "AI tools",
+     "packages": [
+      "lm-studio"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "cpu",
+     "bundleID": "ai.elementlabs.lmstudio"
     },
     {
      "id": "font-fira-code",
@@ -292,8 +542,21 @@
      "packages": [
       "node"
      ],
-     "selected": false,
+     "selected": true,
      "icon": "nodedotjs",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "uv",
+     "name": "uv",
+     "summary": "Python packages and tools",
+     "group": "Languages",
+     "packages": [
+      "uv"
+     ],
+     "selected": true,
+     "icon": null,
      "symbol": "shippingbox",
      "bundleID": null
     },
@@ -429,6 +692,140 @@
      "selected": true,
      "icon": null,
      "symbol": "wrench",
+     "bundleID": null
+    },
+    {
+     "id": "ripgrep",
+     "name": "Modern basics",
+     "summary": "ripgrep, fd, fzf, jq, tree",
+     "group": "Command line",
+     "packages": [
+      "ripgrep",
+      "fd",
+      "fzf",
+      "jq",
+      "tree"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "magnifyingglass",
+     "bundleID": null
+    },
+    {
+     "id": "bat",
+     "name": "bat",
+     "summary": "cat with syntax highlighting",
+     "group": "Command line",
+     "packages": [
+      "bat"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "eza",
+     "name": "eza",
+     "summary": "Modern ls",
+     "group": "Command line",
+     "packages": [
+      "eza"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "zoxide",
+     "name": "zoxide",
+     "summary": "Smarter cd",
+     "group": "Command line",
+     "packages": [
+      "zoxide"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "tmux",
+     "name": "tmux",
+     "summary": "Terminal multiplexer",
+     "group": "Command line",
+     "packages": [
+      "tmux"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "git-delta",
+     "name": "delta",
+     "summary": "Nicer git diffs",
+     "group": "Command line",
+     "packages": [
+      "git-delta"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "lazygit",
+     "name": "lazygit",
+     "summary": "Terminal UI for git",
+     "group": "Command line",
+     "packages": [
+      "lazygit"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "btop",
+     "name": "btop",
+     "summary": "Resource monitor",
+     "group": "Command line",
+     "packages": [
+      "btop"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "sevenzip",
+     "name": "7-Zip",
+     "summary": "Official 7-Zip",
+     "group": "Command line",
+     "packages": [
+      "sevenzip"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "tart",
+     "name": "Tart",
+     "summary": "macOS and Linux VMs",
+     "group": "Command line",
+     "packages": [
+      "tart"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "desktopcomputer",
      "bundleID": null
     },
     {
@@ -576,16 +973,16 @@
      "bundleID": null
     },
     {
-     "id": "Terminal & iTerm 2",
-     "name": "Terminal & iTerm2",
+     "id": "Terminal & Ghostty",
+     "name": "Terminal & Ghostty",
      "summary": "Dracula profiles and UTF-8",
      "group": null,
      "packages": [
-      "Terminal & iTerm 2"
+      "Terminal & Ghostty"
      ],
      "selected": true,
-     "icon": "iterm2",
-     "symbol": "shippingbox",
+     "icon": null,
+     "symbol": "terminal",
      "bundleID": null
     },
     {
@@ -721,6 +1118,14 @@
   "xz": "XZ compression.",
   "syntax-highlight": "Quick Look preview with highlighted source code.",
   "mysql": "MySQL database server.",
-  "mysqlworkbench": "Graphical client for MySQL."
+  "mysqlworkbench": "Graphical client for MySQL.",
+  "qlmarkdown": "Quick Look preview of rendered Markdown.",
+  "quicklook-video": "Quick Look thumbnails and previews for more video formats.",
+  "apparency": "Inspect app bundles, with a Quick Look extension.",
+  "ripgrep": "Very fast code search (rg).",
+  "fd": "Simple, fast alternative to find.",
+  "fzf": "Fuzzy finder for files and shell history.",
+  "jq": "JSON processor.",
+  "tree": "Shows folders as a tree."
  }
 }

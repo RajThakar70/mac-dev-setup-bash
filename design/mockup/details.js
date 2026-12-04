@@ -41,6 +41,14 @@ const DETAILS = {
   'xpdf': 'PDF text and image extraction tools.',
   'xz': 'XZ compression.',
   'syntax-highlight': 'Quick Look preview with highlighted source code.',
+  'qlmarkdown': 'Quick Look preview of rendered Markdown.',
+  'quicklook-video': 'Quick Look thumbnails and previews for more video formats.',
+  'apparency': 'Inspect app bundles, with a Quick Look extension.',
+  'ripgrep': 'Very fast code search (rg).',
+  'fd': 'Simple, fast alternative to find.',
+  'fzf': 'Fuzzy finder for files and shell history.',
+  'jq': 'JSON processor.',
+  'tree': 'Shows folders as a tree.',
   'mysql': 'MySQL database server.',
   'mysqlworkbench': 'Graphical client for MySQL.'
 };

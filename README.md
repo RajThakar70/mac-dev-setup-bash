@@ -18,7 +18,7 @@ tests/smoke.sh                 # safe: lint + test in a throwaway HOME, installs
 ./.dots all                    # bootstrap osxprep brew bash zsh osx (zsh becomes the login shell)
 DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 ./.dots bootstrap zsh          # or pick individual steps
-./.dots --only=git --only=iterm2 brew    # or individual items of one step
+./.dots --only=git --only=ghostty brew    # or individual items of one step
 ./.dots --only=Finder --only=Screen osx  # macOS defaults by section
 ```
 
@@ -29,7 +29,7 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 | `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
 | `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
-| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock, plus the Dracula theme with Fira Code (or JetBrains Mono) in Terminal, iTerm2, VS Code and Vim. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
+| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock, plus the Dracula theme with Fira Code (or JetBrains Mono) in Terminal, Ghostty, VS Code and Vim. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
 | `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). With `--only`, old versions aren't cleaned up. |
 
 Item names for `--only` are listed at the top of the files in [`scripts/`](scripts). `--only` takes one step at a time; with `bash` or `zsh` it still sets the `DEFAULT_SHELL` login shell.
@@ -54,7 +54,7 @@ Setting up a new developer machine can be an **ad-hoc, manual, and time-consumin
 * **OS X updates and Xcode Command Line Tools**
 * **OS X defaults** geared towards developers
 * **Developer tools**: Vim, bash, tab completion, curl, git, GNU core utils, Python, Ruby, etc
-* **Developer apps**: iTerm2, Atom, VirtualBox, Vagrant, Docker, Chrome, etc
+* **Developer apps**: Ghostty, VS Code, Docker, Claude, ChatGPT, Obsidian, etc
 * **Python data analysis**: IPython Notebook, NumPy, Pandas, Scikit-Learn, Matplotlib, etc
 * **Big Data platforms**: Spark (with IPython Notebook integration) and MapReduce
 * **Cloud services**: Amazon Web Services (Boto, AWS CLI, S3cmd, etc)

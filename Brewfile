@@ -25,7 +25,8 @@ brew "wget"
 ###############################################################################
 
 brew "python"     # latest Python 3 (python3 / pip3)
-# brew "node"
+brew "node"       # many MCP servers and agent CLIs run via npx
+brew "uv"         # fast Python package and tool manager (uvx)
 # brew "rbenv"
 # brew "ruby-build"
 
@@ -82,45 +83,91 @@ brew "pigz"
 brew "qpdf"           # used by the `mergepdf` alias
 brew "shellcheck"     # lints these very scripts
 # brew "pv"
-# brew "tree"
+brew "tree"       # used by the `tre` function
 # brew "zopfli"
 # brew "pkgconf"     # was pkg-config
+
+# Modern basics
+brew "ripgrep"        # rg: fast code search (replaces ack for most uses)
+brew "fd"             # simple, fast find
+brew "fzf"            # fuzzy finder; .zshrc/.bashrc turn on its key bindings
+brew "jq"             # JSON processor
+# brew "bat"          # cat with syntax highlighting
+# brew "eza"          # modern ls
+# brew "zoxide"       # smarter cd; .zshrc/.bashrc turn it on when installed
+# brew "tmux"         # terminal multiplexer (replaces screen)
+# brew "git-delta"    # nicer git diff output
+# brew "lazygit"      # terminal UI for git
+# brew "btop"         # resource monitor
+# brew "sevenzip"     # official 7-Zip (p7zip is unmaintained)
 
 # lxml / libxslt (keg-only: build tools find them via pkg-config, no force-linking)
 brew "libxml2"
 brew "libxslt"
 
 ###############################################################################
-# Containers                                                                  #
+# AI tools                                                                    #
+###############################################################################
+
+cask "claude-code"         # Anthropic's coding agent
+cask "codex"               # OpenAI's coding agent
+# cask "copilot-cli"       # GitHub Copilot's coding agent
+# cask "antigravity-cli"   # Google's agent CLI (replaces the deprecated gemini-cli)
+# brew "opencode"          # open-source coding agent, any model
+# brew "qwen-code"         # Qwen's agent CLI
+# brew "llm"               # one CLI for many models
+
+# Local models (Ollama bundles its own llama.cpp engine)
+# cask "ollama-app"        # menu bar app plus the ollama CLI
+# brew "llama.cpp"
+brew "mlx-lm"              # run models with Apple's MLX
+brew "hf"                  # Hugging Face CLI
+# cask "lm-studio"
+
+###############################################################################
+# Containers and VMs                                                          #
 ###############################################################################
 
 brew "docker"        # Docker CLI (+ completions)
 brew "colima"        # lightweight Docker runtime; or use the docker-desktop cask below
+# brew "tart"        # macOS and Linux VMs (tests/vm.sh uses it)
 
 ###############################################################################
 # Apps (casks)                                                                #
 ###############################################################################
 
-# Core
-cask "iterm2"
+# Terminal
+cask "ghostty"             # fast native terminal; Dracula setup in `.dots osx`
+# cask "warp"              # terminal with AI agents (needs an account)
 
 # Development tools
 cask "visual-studio-code"  # Atom was discontinued in 2022
+# cask "cursor"            # AI code editor
+# cask "kiro"              # Amazon's agent IDE
+# cask "antigravity"       # Google's agent IDE
 # cask "docker-desktop"
 
+# AI apps
+cask "claude"              # Claude Desktop
+cask "chatgpt"             # ChatGPT (also replaces the discontinued Codex app)
+
 # Misc
+cask "obsidian"
 # cask "google-chrome"
 # cask "slack"
 # cask "1password"
 
-# Fonts: the Dracula Terminal, iTerm2 and editor setup (`.dots osx`) uses
+# Fonts: the Dracula Terminal, Ghostty and editor setup (`.dots osx`) uses
 # Fira Code, or JetBrains Mono when Fira Code isn't installed.
 cask "font-fira-code"
 # cask "font-jetbrains-mono"
 
 # Quick Look: macOS 15 dropped the old .qlgenerator plugins (qlcolorcode,
-# qlstephen, qlmarkdown, quicklook-json, ...). This one uses the new API:
-cask "syntax-highlight"
+# qlstephen, quicklook-json, ...). These use the new extension API:
+cask "syntax-highlight"    # source code
+cask "qlmarkdown"          # rendered Markdown
+cask "quicklook-video"     # video thumbnails and previews
+cask "apparency"           # inspect app bundles
 
 ###############################################################################
 # Removed from Homebrew (kept here so nobody re-adds them by accident)        #

@@ -66,3 +66,9 @@ complete -W "NSGlobalDomain" defaults
 
 # Add `killall` tab completion for common apps
 complete -o "nospace" -W "Contacts Calendar Dock Finder Mail Safari Music SystemUIServer Terminal" killall
+
+# fzf key bindings (Ctrl-R history, Ctrl-T files) and zoxide (`z`), when installed
+if (( BASH_VERSINFO[0] >= 4 )); then
+    command -v fzf > /dev/null && eval "$(fzf --bash)"
+    command -v zoxide > /dev/null && eval "$(zoxide init bash)"
+fi
