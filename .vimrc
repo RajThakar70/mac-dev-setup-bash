@@ -1,7 +1,7 @@
-" Use the Solarized Dark theme
+" Use the Dracula theme (installed by `.dots osx`, section Editors; silent until then)
 set background=dark
-colorscheme solarized
-let g:solarized_termtrans=1
+silent! packadd! dracula
+silent! colorscheme dracula
 
 " Make Vim more useful
 set nocompatible

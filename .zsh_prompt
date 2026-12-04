@@ -1,4 +1,4 @@
-# zsh version of ~/.bash_prompt: the same Solarized Dark prompt.
+# zsh version of ~/.bash_prompt: the same Dracula prompt.
 #
 #   user at host in ~/dir on branch [+!?$]
 #   $
@@ -13,10 +13,10 @@ elif infocmp xterm-256color > /dev/null 2>&1; then
     export TERM='xterm-256color'
 fi
 
-# Solarized colors (256-color palette numbers, same as .bash_prompt).
-typeset -A solarized=(
-    blue 33 cyan 37 green 64 orange 166 purple 125
-    red 124 violet 61 white 15 yellow 136
+# Dracula colors (256-color palette numbers, same as .bash_prompt).
+typeset -A dracula=(
+    blue 141 cyan 117 green 84 orange 215 purple 212
+    red 203 violet 141 white 253 yellow 228
 )
 
 prompt_git() {
@@ -40,21 +40,21 @@ prompt_git() {
     [[ -n "${s}" ]] && s=" [${s}]"
 
     # %% escapes a literal % in prompt output.
-    print -n "%F{${solarized[white]}} on %F{${solarized[violet]}}${branchName//\%/%%}%F{${solarized[blue]}}${s}"
+    print -n "%F{${dracula[white]}} on %F{${dracula[violet]}}${branchName//\%/%%}%F{${dracula[blue]}}${s}"
 }
 
 # Highlight the user name when logged in as root.
 if [[ "${USER}" == "root" ]]; then
-    userStyle="%F{${solarized[red]}}"
+    userStyle="%F{${dracula[red]}}"
 else
-    userStyle="%F{${solarized[orange]}}"
+    userStyle="%F{${dracula[orange]}}"
 fi
 
 # Highlight the hostname when connected via SSH.
 if [[ -n "${SSH_TTY}" ]]; then
-    hostStyle="%B%F{${solarized[red]}}"
+    hostStyle="%B%F{${dracula[red]}}"
 else
-    hostStyle="%F{${solarized[yellow]}}"
+    hostStyle="%F{${dracula[yellow]}}"
 fi
 
 # Set the terminal title to the current working directory.
@@ -62,8 +62,8 @@ precmd_set_title() { print -Pn "\e]0;%~\a"; }
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd precmd_set_title
 
-PROMPT=$'\n'"%B${userStyle}%n%F{${solarized[white]}} at ${hostStyle}%m%F{${solarized[white]}} in %F{${solarized[green]}}%~"'$(prompt_git)'$'\n'"%F{${solarized[white]}}%# %f%b"
-PROMPT2="%F{${solarized[yellow]}}→ %f"
+PROMPT=$'\n'"%B${userStyle}%n%F{${dracula[white]}} at ${hostStyle}%m%F{${dracula[white]}} in %F{${dracula[green]}}%~"'$(prompt_git)'$'\n'"%F{${dracula[white]}}%# %f%b"
+PROMPT2="%F{${dracula[yellow]}}→ %f"
 RPROMPT=''
 
 unset userStyle hostStyle
