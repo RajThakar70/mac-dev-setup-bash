@@ -55,12 +55,12 @@ public struct DSColors: Sendable {
 }
 
 public struct DSFonts: Sendable {
-    /// 28/34. The question at the top of each wizard step. One per screen.
-    public let display = Font.system(size: 28, weight: .bold)
-    /// 20/26. Section headings inside a step, and the summary screen.
-    public let title = Font.system(size: 20, weight: .semibold)
-    /// 15/20. Option tile titles and the sidebar's current step.
-    public let headline = Font.system(size: 15, weight: .semibold)
+    /// 26/32. The question at the top of each wizard step. One per screen.
+    public let display = Font.system(size: 26, weight: .bold)
+    /// 17/22. Section headings inside a step, and the summary screen.
+    public let title = Font.system(size: 17, weight: .semibold)
+    /// 13/16. Option tile titles and row labels. The macOS 13pt headline.
+    public let headline = Font.system(size: 13, weight: .semibold)
     /// 13/18. Default text, matching the macOS 13pt body size.
     public let body = Font.system(size: 13, weight: .regular)
     /// 11/14. Step counters, sizes, durations, in ink-muted.
