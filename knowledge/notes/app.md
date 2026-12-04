@@ -21,3 +21,4 @@
 - Offscreen screen renders (`TEST_RUNNER_SCREENS_DIR`) draw the sidebar selection black and controls inactive; check the sidebar in the real app.
 - `ui-ux-pro-max` skill is installed for this project in `.claude/skills/` (untracked). Its `--design-system` output is web-oriented; use `--stack swiftui` and `--domain ux` searches.
 - Tools page groups, in order: Apps, AI tools, Fonts, Languages, Command line, Security and CTF. Groups are drawn from consecutive items, so keep each group together in `catalog.json`. Bundle IDs come from the cask's zap/quit data (ChatGPT is `com.openai.codex`).
+- macOS page (`WizardUI/SettingsPage.swift`): family tabs, one card per section (header switch = section ticked; off dims its rows). Each row: include switch (off sends `skip`), name, ⓘ, control by kind (toggle switch with option label, menu, slider with nearest stop label or number, text field where empty means default), and Reset when changed. All pages sit on `GlowBackground`.

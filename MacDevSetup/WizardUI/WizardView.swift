@@ -46,7 +46,7 @@ public struct WizardView: View {
                     footer
                 }
             }
-            .background(Color.ds.bg)
+            .background(GlowBackground())
             .foregroundStyle(Color.ds.ink)
             .font(.ds.body)
             .navigationTitle("Mac Dev Setup")
@@ -98,26 +98,30 @@ public struct WizardView: View {
                 Text(step.question).font(.ds.display).accessibilityAddTraits(.isHeader)
                 Text(step.hint).foregroundStyle(Color.ds.inkMuted)
             }
-            let groups = step.groups
-            let tabbed = groups.filter { $0.name != nil }.count > 1
-            let shown = tabbed ? [groups.first { $0.name == tab } ?? groups[0]] : groups
-            if tabbed {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    DSSegmentedPicker(selection: Binding(get: { shown[0].name ?? "" }, set: { tab = $0 }),
-                                      options: groups.map { g in
-                        let name = g.name ?? ""
-                        let ticked = g.items.filter { wizard.isOn($0.id, on: wizard.page) }.count
-                        return (name, ticked > 0 ? "\(name) · \(ticked)" : name)
-                    })
+            if wizard.page == .macos {
+                SettingsPage(wizard: $wizard)
+            } else {
+                let groups = step.groups
+                let tabbed = groups.filter { $0.name != nil }.count > 1
+                let shown = tabbed ? [groups.first { $0.name == tab } ?? groups[0]] : groups
+                if tabbed {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        DSSegmentedPicker(selection: Binding(get: { shown[0].name ?? "" }, set: { tab = $0 }),
+                                          options: groups.map { g in
+                            let name = g.name ?? ""
+                            let ticked = g.items.filter { wizard.isOn($0.id, on: wizard.page) }.count
+                            return (name, ticked > 0 ? "\(name) · \(ticked)" : name)
+                        })
+                    }
                 }
-            }
-            ForEach(shown, id: \.name) { group in
-                if !tabbed, let name = group.name { Text(name).font(.ds.title) }
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: Spacing.space4)],
-                          spacing: Spacing.space4) {
-                    ForEach(group.items) { item in
-                        ItemTile(item: item, details: wizard.catalog.details,
-                                 isOn: wizard.isOn(item.id, on: wizard.page)) { wizard.toggle(item.id) }
+                ForEach(shown, id: \.name) { group in
+                    if !tabbed, let name = group.name { Text(name).font(.ds.title) }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: Spacing.space4)],
+                              spacing: Spacing.space4) {
+                        ForEach(group.items) { item in
+                            ItemTile(item: item, details: wizard.catalog.details,
+                                     isOn: wizard.isOn(item.id, on: wizard.page)) { wizard.toggle(item.id) }
+                        }
                     }
                 }
             }

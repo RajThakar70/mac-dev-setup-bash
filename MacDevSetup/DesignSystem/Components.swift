@@ -150,7 +150,7 @@ public struct DSSegmentedPicker<T: Hashable>: View {
                     Text(title)
                         .font(.ds.body.weight(.semibold))
                         .foregroundStyle(on ? Color.ds.onAccent : Color.ds.inkMuted)
-                        .padding(.horizontal, Spacing.space4)
+                        .padding(.horizontal, Spacing.space2 + Spacing.space1)
                         .padding(.vertical, Spacing.space1)
                         .background { if on { Capsule().fill(LinearGradient.dsAccent) } }
                         .contentShape(Capsule())
