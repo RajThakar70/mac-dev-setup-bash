@@ -28,7 +28,6 @@ brew "python"     # latest Python 3 (python3 / pip3)
 # brew "node"
 # brew "rbenv"
 # brew "ruby-build"
-# brew "php"
 
 ###############################################################################
 # Newer versions of tools that ship with macOS                                #
@@ -37,15 +36,6 @@ brew "python"     # latest Python 3 (python3 / pip3)
 brew "vim"
 brew "openssh"
 brew "screen"
-
-###############################################################################
-# Font tools                                                                  #
-###############################################################################
-
-# tap "bramstein/webfonttools"
-# brew "sfnt2woff"
-# brew "sfnt2woff-zopfli"
-# brew "woff2"
 
 ###############################################################################
 # CTF / security tools (see https://github.com/ctfs/write-ups)                #
@@ -80,7 +70,6 @@ brew "xz"
 
 brew "ack"
 brew "dark-mode"
-# brew "exiv2"
 brew "git"
 brew "git-lfs"
 brew "git-flow-next"  # git-flow was archived upstream; git-flow-next is its replacement
@@ -93,14 +82,9 @@ brew "pigz"
 brew "qpdf"           # used by the `mergepdf` alias
 brew "shellcheck"     # lints these very scripts
 # brew "pv"
-# brew "rename"
-# brew "rhino"
-# brew "speedtest-cli"
 # brew "tree"
 # brew "zopfli"
-# brew "pkg-config"
-# brew "libffi"
-# brew "pandoc"
+# brew "pkgconf"     # was pkg-config
 
 # lxml / libxslt (keg-only: build tools find them via pkg-config, no force-linking)
 brew "libxml2"
@@ -111,7 +95,7 @@ brew "libxslt"
 ###############################################################################
 
 brew "docker"        # Docker CLI (+ completions)
-brew "colima"        # lightweight Docker runtime; or use the docker-desktop / orbstack cask below
+brew "colima"        # lightweight Docker runtime; or use the docker-desktop cask below
 
 ###############################################################################
 # Apps (casks)                                                                #
@@ -119,22 +103,15 @@ brew "colima"        # lightweight Docker runtime; or use the docker-desktop / o
 
 # Core
 cask "iterm2"
-# cask "xquartz"
 
 # Development tools
 cask "visual-studio-code"  # Atom was discontinued in 2022
 # cask "docker-desktop"
-# cask "orbstack"
-# cask "utm"               # VMs on Apple Silicon (VirtualBox support there is limited)
-# cask "virtualbox"
-# cask "vagrant"
 
 # Misc
 # cask "google-chrome"
 # cask "slack"
-# cask "dropbox"
 # cask "1password"
-# cask "mactex"
 
 # Fonts: the Dracula Terminal, iTerm2 and editor setup (`.dots osx`) uses
 # Fira Code, or JetBrains Mono when Fira Code isn't installed.
@@ -142,9 +119,8 @@ cask "font-fira-code"
 # cask "font-jetbrains-mono"
 
 # Quick Look: macOS 15 dropped the old .qlgenerator plugins (qlcolorcode,
-# qlstephen, qlmarkdown, quicklook-json, ...). These two use the new API:
+# qlstephen, qlmarkdown, quicklook-json, ...). This one uses the new API:
 cask "syntax-highlight"
-cask "suspicious-package"
 
 ###############################################################################
 # Removed from Homebrew (kept here so nobody re-adds them by accident)        #

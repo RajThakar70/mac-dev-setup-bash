@@ -41,7 +41,6 @@ const DETAILS = {
   'xpdf': 'PDF text and image extraction tools.',
   'xz': 'XZ compression.',
   'syntax-highlight': 'Quick Look preview with highlighted source code.',
-  'suspicious-package': 'Quick Look preview of installer packages.',
   'mysql': 'MySQL database server.',
   'mysqlworkbench': 'Graphical client for MySQL.'
 };
