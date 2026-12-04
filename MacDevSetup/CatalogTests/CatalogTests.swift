@@ -61,4 +61,59 @@ final class CatalogTests: XCTestCase {
             }
         }
     }
+
+    func macosItems() throws -> [Catalog.Item] {
+        try XCTUnwrap(Catalog.load().steps.first { $0.id == "macos" }).items
+    }
+
+    func testSettingsMatchTheScript() throws {
+        let script = try text("scripts/macos.sh")
+        let settings = try macosItems().flatMap { $0.settings ?? [] }
+        for setting in settings {
+            let known = script.contains("${\(setting.id):-") || script.contains("osx_skip \(setting.id)")
+            XCTAssertTrue(known, setting.id)
+            // The default is the script's own fallback literal (a leading ~ means ${HOME}, which osx_path expands).
+            if let value = setting.default, setting.id != "OSX_SCREENSHOT_DIR" {
+                XCTAssertTrue(script.contains("${\(setting.id):-\(value)}"), "\(setting.id) default \(value)")
+            }
+        }
+        XCTAssertTrue(script.contains("${OSX_SCREENSHOT_DIR:-${HOME}/Pictures/Screenshots}"))
+        let ids = Set(settings.map(\.id))
+        let regex = try NSRegularExpression(pattern: "OSX_[A-Z_]+")
+        let range = NSRange(script.startIndex..., in: script)
+        for match in regex.matches(in: script, range: range) {
+            let name = String(script[Range(match.range, in: script)!])
+            XCTAssertTrue(ids.contains(name), "script var not in catalog: \(name)")
+        }
+    }
+
+    func testSettingsAreWellFormed() throws {
+        let items = try macosItems()
+        let settings = items.flatMap { $0.settings ?? [] }
+        XCTAssertEqual(Set(settings.map(\.id)).count, settings.count)
+        for item in items { XCTAssertNotNil(item.family, item.id); XCTAssertNotNil(item.settings, item.id) }
+        for setting in settings {
+            let id = setting.id
+            XCTAssertTrue(id.hasPrefix("OSX_"), id)
+            XCTAssertGreaterThanOrEqual(setting.info.count, 40, id)
+            let values = (setting.options ?? []).map(\.value)
+            switch setting.kind {
+            case .toggle:
+                XCTAssertEqual(values.count, 2, id)
+                XCTAssertTrue(values.contains(setting.default ?? ""), id)
+            case .choice:
+                XCTAssertGreaterThanOrEqual(values.count, 2, id)
+                XCTAssertTrue(values.contains(setting.default ?? ""), id)
+            case .number:
+                let lo = try XCTUnwrap(setting.min, id), hi = try XCTUnwrap(setting.max, id)
+                XCTAssertLessThan(lo, hi, id)
+                let value = try XCTUnwrap(Double(setting.default ?? ""), id)
+                XCTAssertTrue((lo...hi).contains(value), id)
+            case .text:
+                XCTAssertNotNil(setting.default, id)
+            case .action:
+                XCTAssertNil(setting.default, id)
+            }
+        }
+    }
 }

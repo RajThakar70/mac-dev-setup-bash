@@ -940,7 +940,233 @@
      "selected": true,
      "icon": null,
      "symbol": "macwindow",
-     "bundleID": null
+     "bundleID": null,
+     "family": "System",
+     "settings": [
+      {
+       "id": "OSX_SIDEBAR_ICON_SIZE",
+       "name": "Sidebar icon size",
+       "info": "Sets how big the icons are in Finder and other app sidebars. Medium is the macOS default size.",
+       "kind": "choice",
+       "default": "2",
+       "options": [
+        {
+         "value": "1",
+         "label": "Small"
+        },
+        {
+         "value": "2",
+         "label": "Medium"
+        },
+        {
+         "value": "3",
+         "label": "Large"
+        }
+       ]
+      },
+      {
+       "id": "OSX_WINDOW_RESIZE_TIME",
+       "name": "Window resize time (seconds)",
+       "info": "How long windows take to animate when you resize them in Cocoa apps. A tiny value makes resizing feel instant; about 0.2 is the macOS default.",
+       "kind": "number",
+       "default": "0.001",
+       "min": 0.001,
+       "max": 0.2,
+       "step": 0.001,
+       "integer": false
+      },
+      {
+       "id": "OSX_EXPAND_PANELS",
+       "name": "Expanded save and print panels",
+       "info": "Opens the save and print dialogs with all their options visible instead of the short version. It saves a click every time.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SAVE_TO_ICLOUD",
+       "name": "New documents save to",
+       "info": "Chooses whether a new document defaults to iCloud Drive or to a folder on this Mac. Saving to disk avoids files ending up in the cloud by accident.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "iCloud"
+        },
+        {
+         "value": "false",
+         "label": "This Mac"
+        }
+       ]
+      },
+      {
+       "id": "OSX_PRINTER_QUIT_WHEN_DONE",
+       "name": "Quit printer app when jobs finish",
+       "info": "Closes the printer app on its own once every print job is done, so it does not stay open in the Dock.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_REFRESH_OPEN_WITH",
+       "name": "Refresh the Open With menu",
+       "info": "Re-registers installed apps so the Open With menu lists each app once and no stale entries. It does not reset the Launch Services database.",
+       "kind": "action"
+      },
+      {
+       "id": "OSX_SHOW_CONTROL_CHARS",
+       "name": "Show control characters in text",
+       "info": "Shows hidden ASCII control characters, such as a tab or escape, in caret notation (like ^C) in standard text views. Useful when debugging pasted text.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_HELP_VIEWER_NONFLOATING",
+       "name": "Help windows do not float",
+       "info": "Lets Help Viewer windows behave like normal windows instead of staying on top of everything else.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_LOGIN_CLOCK_INFO",
+       "name": "Login window clock shows",
+       "info": "Chooses what the login window shows when you click the clock: the host name, the macOS version or the IP address. Needs your administrator password.",
+       "kind": "choice",
+       "default": "HostName",
+       "options": [
+        {
+         "value": "HostName",
+         "label": "Host name"
+        },
+        {
+         "value": "SystemVersion",
+         "label": "macOS version"
+        },
+        {
+         "value": "IPAddress",
+         "label": "IP address"
+        }
+       ]
+      },
+      {
+       "id": "OSX_RESTART_ON_FREEZE",
+       "name": "Restart if the Mac freezes",
+       "info": "Makes the Mac restart by itself if it locks up completely. Needs your administrator password.",
+       "kind": "toggle",
+       "default": "on",
+       "options": [
+        {
+         "value": "on",
+         "label": "On"
+        },
+        {
+         "value": "off",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SLEEP_MINUTES",
+       "name": "Sleep after (minutes)",
+       "info": "How long the Mac waits with no activity before it sleeps, on battery and on power. 0 means never. Needs your administrator password.",
+       "kind": "number",
+       "default": "60",
+       "min": 0,
+       "max": 180,
+       "step": 5,
+       "integer": true
+      },
+      {
+       "id": "OSX_SMART_QUOTES",
+       "name": "Smart quotes",
+       "info": "Replaces straight quotes with curly ones as you type. Leave it off for code, where curly quotes cause errors.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SMART_DASHES",
+       "name": "Smart dashes",
+       "info": "Turns two hyphens into a long dash as you type. Leave it off for code and command lines, where it changes what you meant.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_RESUME_WINDOWS",
+       "name": "Reopen windows after quitting an app",
+       "info": "Decides whether an app reopens its old windows the next time you start it. Off gives you a clean start every time.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "Spotlight",
@@ -954,7 +1180,22 @@
      "selected": true,
      "icon": null,
      "symbol": "magnifyingglass",
-     "bundleID": null
+     "bundleID": null,
+     "family": "System",
+     "settings": [
+      {
+       "id": "OSX_SPOTLIGHT_RESULTS",
+       "name": "Set Spotlight results",
+       "info": "Puts apps, folders and fonts first and turns off the rest, including web suggestions that would send your searches to Apple. Restarts the Spotlight indexer so it takes effect.",
+       "kind": "action"
+      },
+      {
+       "id": "OSX_SPOTLIGHT_REINDEX",
+       "name": "Rebuild the Spotlight index",
+       "info": "Throws away the search index and builds it again from scratch. This can take a while and needs your administrator password.",
+       "kind": "action"
+      }
+     ]
     },
     {
      "id": "Time Machine",
@@ -968,7 +1209,27 @@
      "selected": true,
      "icon": null,
      "symbol": "clock.arrow.circlepath",
-     "bundleID": null
+     "bundleID": null,
+     "family": "System",
+     "settings": [
+      {
+       "id": "OSX_TIME_MACHINE_NO_NEW_DISKS",
+       "name": "Stop asking to use new disks for backup",
+       "info": "Stops macOS from asking whether each new external drive should be a Time Machine backup disk.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "Activity Monitor",
@@ -982,7 +1243,87 @@
      "selected": true,
      "icon": null,
      "symbol": "waveform.path.ecg",
-     "bundleID": null
+     "bundleID": null,
+     "family": "System",
+     "settings": [
+      {
+       "id": "OSX_ACTIVITY_MAIN_WINDOW",
+       "name": "Show the main window on launch",
+       "info": "Opens the process list when Activity Monitor starts instead of only its Dock icon.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_ACTIVITY_DOCK_ICON",
+       "name": "Dock icon shows",
+       "info": "Makes the Activity Monitor Dock icon draw a live graph. CPU usage is handy for spotting a busy Mac at a glance.",
+       "kind": "choice",
+       "default": "5",
+       "options": [
+        {
+         "value": "0",
+         "label": "Application icon"
+        },
+        {
+         "value": "2",
+         "label": "Network usage"
+        },
+        {
+         "value": "3",
+         "label": "Disk activity"
+        },
+        {
+         "value": "5",
+         "label": "CPU usage"
+        },
+        {
+         "value": "6",
+         "label": "CPU history"
+        }
+       ]
+      },
+      {
+       "id": "OSX_ACTIVITY_PROCESSES",
+       "name": "Processes shown",
+       "info": "Chooses which processes Activity Monitor lists when it opens. All processes shows everything that is running.",
+       "kind": "choice",
+       "default": "0",
+       "options": [
+        {
+         "value": "0",
+         "label": "All processes"
+        },
+        {
+         "value": "101",
+         "label": "All processes, hierarchically"
+        },
+        {
+         "value": "102",
+         "label": "My processes"
+        },
+        {
+         "value": "103",
+         "label": "System processes"
+        }
+       ]
+      },
+      {
+       "id": "OSX_ACTIVITY_SORT",
+       "name": "Sort by CPU usage",
+       "info": "Sorts the Activity Monitor list by CPU usage so the busiest processes are at the top.",
+       "kind": "action"
+      }
+     ]
     },
     {
      "id": "Trackpad, mouse, keyboard, Bluetooth accessories, and input",
@@ -996,7 +1337,207 @@
      "selected": true,
      "icon": null,
      "symbol": "keyboard",
-     "bundleID": null
+     "bundleID": null,
+     "family": "Input",
+     "settings": [
+      {
+       "id": "OSX_NATURAL_SCROLL",
+       "name": "Natural scrolling",
+       "info": "Moves content the same way your fingers move, like on a phone. Turn it off for the classic mouse-wheel direction.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_KEYBOARD_ACCESS",
+       "name": "Keyboard access",
+       "info": "Lets you move between all controls, such as buttons and menus, with the Tab key. Otherwise Tab only reaches text boxes and lists.",
+       "kind": "choice",
+       "default": "3",
+       "options": [
+        {
+         "value": "3",
+         "label": "All controls"
+        },
+        {
+         "value": "0",
+         "label": "Text boxes and lists only"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SCROLL_ZOOM",
+       "name": "Ctrl + scroll to zoom",
+       "info": "Zooms the screen when you scroll while holding Ctrl, and makes the zoomed view follow keyboard focus.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_PRESS_AND_HOLD",
+       "name": "Holding a key",
+       "info": "Chooses what happens when you hold a letter key: repeat it, which is handy in editors, or show an accent popup.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "false",
+         "label": "Repeats the key"
+        },
+        {
+         "value": "true",
+         "label": "Shows accents"
+        }
+       ]
+      },
+      {
+       "id": "OSX_KEY_REPEAT",
+       "name": "Key repeat rate",
+       "info": "How quickly a held key repeats. Lower numbers are faster, and 1 is faster than System Settings allows.",
+       "kind": "number",
+       "default": "1",
+       "min": 1,
+       "max": 120,
+       "step": 1,
+       "integer": true,
+       "options": [
+        {
+         "value": "1",
+         "label": "Fastest"
+        },
+        {
+         "value": "2",
+         "label": "Fast"
+        },
+        {
+         "value": "6",
+         "label": "Medium"
+        },
+        {
+         "value": "12",
+         "label": "Slow"
+        },
+        {
+         "value": "30",
+         "label": "Slower"
+        },
+        {
+         "value": "120",
+         "label": "Slowest"
+        }
+       ]
+      },
+      {
+       "id": "OSX_KEY_REPEAT_DELAY",
+       "name": "Delay until repeat",
+       "info": "How long you hold a key before it starts repeating. Lower numbers mean a shorter wait.",
+       "kind": "number",
+       "default": "15",
+       "min": 10,
+       "max": 120,
+       "step": 1,
+       "integer": true,
+       "options": [
+        {
+         "value": "15",
+         "label": "Shortest"
+        },
+        {
+         "value": "25",
+         "label": "Short"
+        },
+        {
+         "value": "35",
+         "label": "Medium"
+        },
+        {
+         "value": "68",
+         "label": "Long"
+        },
+        {
+         "value": "94",
+         "label": "Longer"
+        },
+        {
+         "value": "120",
+         "label": "Longest"
+        }
+       ]
+      },
+      {
+       "id": "OSX_AUTOCORRECT",
+       "name": "Auto-correct spelling",
+       "info": "Fixes spelling mistakes as you type. Leave it off when you write code or commands, where it changes words you meant.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_LANGUAGE",
+       "name": "Language",
+       "info": "The system language code, for example en, en-GB or de.",
+       "kind": "text",
+       "default": "en"
+      },
+      {
+       "id": "OSX_LOCALE",
+       "name": "Region format",
+       "info": "The region used for dates, numbers and currency, for example en_US, en_GB or de_DE.",
+       "kind": "text",
+       "default": "en_US"
+      },
+      {
+       "id": "OSX_CURRENCY",
+       "name": "Currency",
+       "info": "The three-letter currency code that goes with the region, for example USD, EUR or GBP.",
+       "kind": "text",
+       "default": "USD"
+      },
+      {
+       "id": "OSX_UNITS",
+       "name": "Measurement units",
+       "info": "Chooses between inches and centimeters for rulers and sizes in apps.",
+       "kind": "choice",
+       "default": "Inches",
+       "options": [
+        {
+         "value": "Inches",
+         "label": "Inches"
+        },
+        {
+         "value": "Centimeters",
+         "label": "Centimeters"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "Screen",
@@ -1010,7 +1551,76 @@
      "selected": true,
      "icon": null,
      "symbol": "display",
-     "bundleID": null
+     "bundleID": null,
+     "family": "System",
+     "settings": [
+      {
+       "id": "OSX_ASK_PASSWORD",
+       "name": "Require password after sleep",
+       "info": "Asks for your password as soon as the Mac wakes or the screen saver stops, so nobody can walk up to an unlocked Mac.",
+       "kind": "toggle",
+       "default": "1",
+       "options": [
+        {
+         "value": "1",
+         "label": "On"
+        },
+        {
+         "value": "0",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SCREENSHOT_DIR",
+       "name": "Screenshot folder",
+       "info": "The folder where screenshots are saved. It is created if it does not exist, and a leading ~ means your home folder.",
+       "kind": "text",
+       "default": "~/Pictures/Screenshots"
+      },
+      {
+       "id": "OSX_SCREENSHOT_NO_SHADOW",
+       "name": "Remove window shadow from screenshots",
+       "info": "Takes window screenshots without the large drop shadow around them, so the images are smaller and cleaner.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_FONT_SMOOTHING",
+       "name": "Font smoothing",
+       "info": "Sets how heavily macOS smooths text on screen. Medium makes text look sharper on most external displays.",
+       "kind": "choice",
+       "default": "2",
+       "options": [
+        {
+         "value": "0",
+         "label": "Off"
+        },
+        {
+         "value": "1",
+         "label": "Light"
+        },
+        {
+         "value": "2",
+         "label": "Medium"
+        },
+        {
+         "value": "3",
+         "label": "Strong"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "Finder",
@@ -1024,7 +1634,360 @@
      "selected": true,
      "icon": null,
      "symbol": "folder",
-     "bundleID": null
+     "bundleID": null,
+     "family": "Desktop",
+     "settings": [
+      {
+       "id": "OSX_FINDER_QUIT",
+       "name": "Allow quitting Finder with Cmd+Q",
+       "info": "Adds Quit to the Finder menu. Quitting Finder also hides the desktop icons, which is handy for clean screenshots.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_FINDER_NEW_WINDOW",
+       "name": "New Finder windows open",
+       "info": "Chooses the folder a new Finder window starts in.",
+       "kind": "choice",
+       "default": "PfDe",
+       "options": [
+        {
+         "value": "PfDe",
+         "label": "Desktop"
+        },
+        {
+         "value": "PfHm",
+         "label": "Home"
+        },
+        {
+         "value": "PfDo",
+         "label": "Documents"
+        }
+       ]
+      },
+      {
+       "id": "OSX_DESKTOP_DRIVES",
+       "name": "Drives on the desktop",
+       "info": "Shows icons on the desktop for hard drives, servers and removable disks.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Show"
+        },
+        {
+         "value": "false",
+         "label": "Hide"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SHOW_HIDDEN_FILES",
+       "name": "Hidden files",
+       "info": "Shows files and folders whose names start with a dot, such as .git and .zshrc, in every Finder window.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Show"
+        },
+        {
+         "value": "false",
+         "label": "Hide"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SHOW_EXTENSIONS",
+       "name": "File extensions",
+       "info": "Shows the full file name with its extension, like .txt or .png, everywhere.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Show"
+        },
+        {
+         "value": "false",
+         "label": "Hide"
+        }
+       ]
+      },
+      {
+       "id": "OSX_FINDER_STATUS_BAR",
+       "name": "Status bar",
+       "info": "Shows the item count and free disk space at the bottom of Finder windows.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Show"
+        },
+        {
+         "value": "false",
+         "label": "Hide"
+        }
+       ]
+      },
+      {
+       "id": "OSX_FINDER_PATH_BAR",
+       "name": "Path bar",
+       "info": "Shows the folder path at the bottom of Finder windows so you can see where you are and click back up.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Show"
+        },
+        {
+         "value": "false",
+         "label": "Hide"
+        }
+       ]
+      },
+      {
+       "id": "OSX_FINDER_POSIX_TITLE",
+       "name": "Full path in window title",
+       "info": "Shows the complete folder path, like /Users/you/Documents, in the title of each Finder window.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Show"
+        },
+        {
+         "value": "false",
+         "label": "Hide"
+        }
+       ]
+      },
+      {
+       "id": "OSX_FINDER_SEARCH_SCOPE",
+       "name": "Search in",
+       "info": "Chooses where a Finder search looks by default. The current folder keeps results focused.",
+       "kind": "choice",
+       "default": "SCcf",
+       "options": [
+        {
+         "value": "SCcf",
+         "label": "Current folder"
+        },
+        {
+         "value": "SCev",
+         "label": "This Mac"
+        },
+        {
+         "value": "SCsp",
+         "label": "Previous search scope"
+        }
+       ]
+      },
+      {
+       "id": "OSX_EXTENSION_WARNING",
+       "name": "Warn when changing a file extension",
+       "info": "Asks for confirmation before you rename a file with a different extension. Off removes that extra prompt.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SPRING_LOADING",
+       "name": "Spring-loaded folders",
+       "info": "Opens a folder when you hold a dragged item over it, with a short half-second delay.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_NO_NETWORK_DS_STORE",
+       "name": "No .DS_Store files on network drives",
+       "info": "Stops Finder from leaving hidden .DS_Store files on network shares, which keeps shared folders tidy.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_OPEN_ON_MOUNT",
+       "name": "Open a window when a disk mounts",
+       "info": "Opens a Finder window by itself when you plug in a drive or mount a disk image.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_FINDER_ICON_VIEW",
+       "name": "Tidy icon views",
+       "info": "Shows item info, puts labels at the bottom of icons on the desktop and snaps icons to a grid.",
+       "kind": "action"
+      },
+      {
+       "id": "OSX_FINDER_GRID_SPACING",
+       "name": "Icon grid spacing",
+       "info": "The gap between icons on the desktop and in icon views. Larger numbers space the icons further apart.",
+       "kind": "number",
+       "default": "50",
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "integer": true
+      },
+      {
+       "id": "OSX_FINDER_ICON_SIZE",
+       "name": "Icon size",
+       "info": "The size of icons on the desktop and in icon views, in pixels.",
+       "kind": "number",
+       "default": "24",
+       "min": 16,
+       "max": 128,
+       "step": 1,
+       "integer": true
+      },
+      {
+       "id": "OSX_FINDER_VIEW",
+       "name": "Default view",
+       "info": "Chooses the view every Finder window opens in unless you change it for a folder.",
+       "kind": "choice",
+       "default": "Nlsv",
+       "options": [
+        {
+         "value": "Nlsv",
+         "label": "List"
+        },
+        {
+         "value": "icnv",
+         "label": "Icons"
+        },
+        {
+         "value": "clmv",
+         "label": "Columns"
+        },
+        {
+         "value": "glyv",
+         "label": "Gallery"
+        }
+       ]
+      },
+      {
+       "id": "OSX_TRASH_WARNING",
+       "name": "Warn before emptying the Trash",
+       "info": "Asks for confirmation before the Trash is emptied. Off empties it straight away.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_AIRDROP_ALL_INTERFACES",
+       "name": "AirDrop over every connection",
+       "info": "Lets AirDrop work over Ethernet and on older Macs, not only over Wi-Fi.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_SHOW_LIBRARY",
+       "name": "Library folder",
+       "info": "Shows the Library folder in your home folder, where apps keep their settings.",
+       "kind": "toggle",
+       "default": "nohidden",
+       "options": [
+        {
+         "value": "nohidden",
+         "label": "Show"
+        },
+        {
+         "value": "hidden",
+         "label": "Hide"
+        }
+       ]
+      },
+      {
+       "id": "OSX_INFO_PANES",
+       "name": "Expand File Info panes",
+       "info": "Opens the General, Open With and Privileges sections in every Get Info window.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "Dock, Dashboard, and hot corners",
@@ -1038,7 +2001,95 @@
      "selected": true,
      "icon": null,
      "symbol": "dock.rectangle",
-     "bundleID": null
+     "bundleID": null,
+     "family": "Desktop",
+     "settings": [
+      {
+       "id": "OSX_DOCK_SPRING_LOAD",
+       "name": "Spring-loaded Dock items",
+       "info": "Opens an app or folder in the Dock when you hold a dragged file over it.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_DOCK_INDICATORS",
+       "name": "Dots under open apps",
+       "info": "Shows a small dot under each running app in the Dock.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Show"
+        },
+        {
+         "value": "false",
+         "label": "Hide"
+        }
+       ]
+      },
+      {
+       "id": "OSX_MISSION_CONTROL_GROUP",
+       "name": "Group windows by app in Mission Control",
+       "info": "Groups the windows of each app together in Mission Control. Off lays every window out separately.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_DOCK_MRU_SPACES",
+       "name": "Rearrange Spaces by recent use",
+       "info": "Lets macOS reorder your Spaces by how recently you used them. Off keeps them in a fixed order.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_DOCK_AUTOHIDE",
+       "name": "Auto-hide the Dock",
+       "info": "Hides the Dock until you move the pointer to its edge, which gives apps more room.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "Terminal & Ghostty",
@@ -1052,7 +2103,45 @@
      "selected": true,
      "icon": null,
      "symbol": "terminal",
-     "bundleID": null
+     "bundleID": null,
+     "family": "Apps",
+     "settings": [
+      {
+       "id": "OSX_TERMINAL_UTF_ONLY",
+       "name": "UTF-8 only in Terminal",
+       "info": "Makes Terminal use only UTF-8 text, the encoding that handles accents and symbols correctly.",
+       "kind": "action"
+      },
+      {
+       "id": "OSX_TERMINAL_DRACULA",
+       "name": "Dracula profile in Terminal",
+       "info": "Imports the Dracula colour profile into Terminal and makes it the default.",
+       "kind": "action"
+      },
+      {
+       "id": "OSX_GHOSTTY_DRACULA",
+       "name": "Dracula theme in Ghostty",
+       "info": "Gives Ghostty its built-in Dracula theme and the coding font that is installed.",
+       "kind": "action"
+      },
+      {
+       "id": "OSX_GHOSTTY_CONFIRM_CLOSE",
+       "name": "Confirm before closing a Ghostty window",
+       "info": "Asks before closing a Ghostty window that still has something running. Off closes it without asking.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "Editors",
@@ -1066,7 +2155,22 @@
      "selected": true,
      "icon": null,
      "symbol": "paintpalette",
-     "bundleID": null
+     "bundleID": null,
+     "family": "Apps",
+     "settings": [
+      {
+       "id": "OSX_EDITOR_VSCODE",
+       "name": "VS Code theme and font",
+       "info": "Installs the Dracula extension in VS Code and sets the theme and coding font in the editor and terminal.",
+       "kind": "action"
+      },
+      {
+       "id": "OSX_EDITOR_VIM",
+       "name": "Vim Dracula theme",
+       "info": "Adds Dracula to Vim as a native package. The repo's .vimrc then turns it on.",
+       "kind": "action"
+      }
+     ]
     },
     {
      "id": "Google Chrome",
@@ -1080,7 +2184,67 @@
      "selected": false,
      "icon": "googlechrome",
      "symbol": "shippingbox",
-     "bundleID": null
+     "bundleID": null,
+     "family": "Apps",
+     "settings": [
+      {
+       "id": "OSX_CHROME_USER_SCRIPTS",
+       "name": "Install user scripts from Gist",
+       "info": "Lets Chrome install user scripts from GitHub Gist and Userscripts.org.",
+       "kind": "action"
+      },
+      {
+       "id": "OSX_CHROME_SWIPE_BACK",
+       "name": "Swipe to go back",
+       "info": "Lets a two-finger swipe on a trackpad or Magic Mouse go back a page. Off stops accidental page changes.",
+       "kind": "toggle",
+       "default": "false",
+       "options": [
+        {
+         "value": "true",
+         "label": "On"
+        },
+        {
+         "value": "false",
+         "label": "Off"
+        }
+       ]
+      },
+      {
+       "id": "OSX_CHROME_SYSTEM_PRINT",
+       "name": "System print dialog",
+       "info": "Uses the normal macOS print dialog in Chrome instead of Chrome's own print preview.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      },
+      {
+       "id": "OSX_CHROME_PRINT_EXPANDED",
+       "name": "Expanded print dialog",
+       "info": "Opens Chrome's print dialog with all options visible.",
+       "kind": "toggle",
+       "default": "true",
+       "options": [
+        {
+         "value": "true",
+         "label": "Enabled"
+        },
+        {
+         "value": "false",
+         "label": "Disabled"
+        }
+       ]
+      }
+     ]
     }
    ],
    "hint": "These are opinionated, so read the commands first."

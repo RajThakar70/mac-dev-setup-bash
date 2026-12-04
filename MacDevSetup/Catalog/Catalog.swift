@@ -37,6 +37,28 @@ public struct Catalog: Decodable, Sendable {
         public let symbol: String
         /// Set for apps, so the installed app's own icon can be used.
         public let bundleID: String?
+        /// macOS only: "System", "Input", "Desktop" or "Apps".
+        public let family: String?
+        /// macOS only: the OSX_* settings the section offers.
+        public let settings: [Setting]?
+    }
+
+    /// One macOS.sh setting, sent to the script as the env var named by `id`.
+    public struct Setting: Decodable, Identifiable, Sendable {
+        public enum Kind: String, Decodable, Sendable { case toggle, choice, number, text, action }
+        public struct Option: Decodable, Sendable { public let value: String; public let label: String }
+        public let id: String
+        public let name: String
+        public let info: String
+        public let kind: Kind
+        /// The literal the script falls back to; nil only for an action.
+        public let `default`: String?
+        /// Toggle: exactly 2; choice: 2 or more; number: optional named stops.
+        public let options: [Option]?
+        /// Number only.
+        public let min: Double?, max: Double?, step: Double?
+        /// Number: true when the script writes an integer.
+        public let integer: Bool?
     }
 
     public let steps: [Step]

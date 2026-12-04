@@ -8,6 +8,7 @@
 - Prepare page order: Copy dotfiles, Command Line Tools, macOS updates (unticked by default).
 - Build and run: `scripts/build-app --open`. Screen images: prefix the test command with `TEST_RUNNER_SCREENS_DIR=<folder>` (offscreen renders; check window behaviour in the real app).
 - `Catalog/catalog.json` is the list of everything the app offers; tests check it against the scripts. The mockup has its own copy of the data.
+- Each macOS item in `catalog.json` has a `family` (System, Input, Desktop, Apps) and its `settings`: one per `OSX_*` var in `scripts/macos.sh` (toggle, choice, number, text or action). A setting `default` is the script's own fallback literal; tests check ids and defaults against the script.
 - Screen, Spotlight, Time Machine and Activity Monitor are selected by default on the macOS page. See [the numbered settings](macos-settings.md) for the full selection.
 - Icons: installed app, else `ProductIcons.xcassets` (see CREDITS.md), else SF Symbol. Oh My Zsh's mark renders as a block, so it uses a symbol.
 - `design/tokens.json` is the local copy of the design system. After changing it run `scripts/sync-design-tokens`; `Theme.swift` and `Colors.xcassets` are generated, don't edit them.
