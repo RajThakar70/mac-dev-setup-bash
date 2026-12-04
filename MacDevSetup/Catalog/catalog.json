@@ -19,14 +19,27 @@
      "bundleID": null
     },
     {
+     "id": "xcode",
+     "name": "Command Line Tools",
+     "summary": "Needed by Homebrew",
+     "group": null,
+     "packages": [
+      "xcode"
+     ],
+     "selected": true,
+     "icon": "xcode",
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
      "id": "updates",
      "name": "macOS updates",
-     "summary": "softwareupdate, all available",
+     "summary": "Same major macOS only; big download, may restart",
      "group": null,
      "packages": [
       "updates"
      ],
-     "selected": true,
+     "selected": false,
      "icon": "apple",
      "symbol": "shippingbox",
      "bundleID": null
@@ -42,19 +55,6 @@
      "selected": true,
      "icon": null,
      "symbol": "cpu",
-     "bundleID": null
-    },
-    {
-     "id": "xcode",
-     "name": "Command Line Tools",
-     "summary": "Needed by Homebrew",
-     "group": null,
-     "packages": [
-      "xcode"
-     ],
-     "selected": true,
-     "icon": "xcode",
-     "symbol": "shippingbox",
      "bundleID": null
     }
    ],

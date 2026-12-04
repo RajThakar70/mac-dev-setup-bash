@@ -142,18 +142,48 @@ check "sudo -n is left alone" test "$(asked 'sudo -n true')" = "-n true"
 check "no password asked up front" test -z "$(asked sudo_keepalive)"
 check "a failed macOS update is reported" env PATH="${TMP}/ask:${PATH}" SUDO_ASKPASS=/bin/false FAIL_SUDO=1 ONLY=updates bash -c '! scripts/install.sh osxprep'
 
-echo "not enough space for Apple updates (fake softwareupdate, real one never runs)"
-# What softwareupdate prints when space is short; it still exits 0 (seen in a VM, macOS 26/27).
+echo "Apple updates (fake softwareupdate, real one never runs)"
 mkdir -p "${TMP}/full"
+# --list output as seen in a macOS 26.6 VM, plus Command Line Tools.
+printf '%s\n' 'Software Update Tool' '' 'Software Update found the following new or updated software:' \
+    '* Label: Safari27.2TahoeAuto-27.2' '	Title: Safari, Version: 27.2, Size: 250130KiB, Recommended: YES, ' \
+    '* Label: macOS Tahoe 26.7.3-25G342' '	Title: macOS Tahoe 26.7.3, Version: 26.7.3, Size: 3107325KiB, Recommended: YES, Action: restart, ' \
+    '* Label: macOS 27.2.1-26B131' '	Title: macOS 27.2.1, Version: 27.2.1, Size: 11188513KiB, Recommended: YES, Action: restart, ' \
+    '* Label: Command Line Tools for Xcode 27.2-27.2' '	Title: Command Line Tools for Xcode 27.2, Version: 27.2, Size: 521120KiB, Recommended: YES, ' \
+    > "${TMP}/su-list"
 printf '#!/bin/sh\ncase "$1" in -n|-v) exit 0 ;; -A) shift ;; esac\nexec "$@"\n' > "${TMP}/full/sudo"
-printf '#!/bin/sh\necho "Not enough free disk space: a total of 21.71 GB is required." >&2\necho "Software Update Tool"\n' > "${TMP}/full/softwareupdate"
+# With LOW set, the install says what softwareupdate prints when space is short; it still exits 0.
+printf '#!/bin/sh\n[ "$1" = --list ] && exec cat "%s/su-list"\nprintf "%%s|" "$@" >> "%s/su-args"; echo >> "%s/su-args"\n[ -n "$LOW" ] && echo "Not enough free disk space: a total of 21.71 GB is required." >&2\necho "Software Update Tool"\n' \
+    "${TMP}" "${TMP}" "${TMP}" > "${TMP}/full/softwareupdate"
 printf '#!/bin/sh\necho "$ANSWER"\n' > "${TMP}/full/osascript"
+printf '#!/bin/sh\necho 26.6.2\n' > "${TMP}/full/sw_vers"
+printf '#!/bin/sh\nexit 0\n' > "${TMP}/full/xcode-select"
 chmod +x "${TMP}/full/"*
+check "update labels: Command Line Tools" test "$(update_labels clt 26 < "${TMP}/su-list")" = 'Command Line Tools for Xcode 27.2-27.2'
+check "update labels: macOS skips the major upgrade" test "$(update_labels macos 26 < "${TMP}/su-list" | tr '\n' ';')" = 'Safari27.2TahoeAuto-27.2;macOS Tahoe 26.7.3-25G342;'
 # Output goes through a file: sudo_keepalive's background loop would hold a pipe open.
+# PICK is the --only item (default updates; empty means none).
 full() {
-    env PATH="${TMP}/full:${PATH}" ONLY=updates scripts/install.sh osxprep > "${TMP}/full.out" 2>&1
-    echo "exit=$?"; cat "${TMP}/full.out"
+    : > "${TMP}/su-args"
+    env PATH="${TMP}/full:${PATH}" ONLY="${PICK-updates}" scripts/install.sh osxprep > "${TMP}/full.out" 2>&1
+    echo "exit=$?"; cat "${TMP}/full.out" "${TMP}/su-args"
 }
+out="$(full < /dev/null)"
+check "macOS updates install by label" has "${out}" '--install|Safari27.2TahoeAuto-27.2|macOS Tahoe 26.7.3-25G342|'
+check "macOS updates skip the next major macOS" lacks "${out}" 'macOS 27.2.1'
+check "macOS updates leave out Command Line Tools" lacks "${out}" 'Command Line Tools for Xcode'
+out="$(PICK=xcode full < /dev/null)"
+check "installed Command Line Tools get updated" has "${out}" '--install|Command Line Tools for Xcode 27.2-27.2|'
+check "Command Line Tools alone install no macOS update" lacks "${out}" 'macOS Tahoe'
+out="$(PICK= ASSUME_YES=1 full < /dev/null)"
+check "osxprep --yes updates Command Line Tools" has "${out}" 'Command Line Tools for Xcode 27.2-27.2'
+check "osxprep --yes leaves macOS alone" lacks "${out}" 'macOS Tahoe'
+check "osxprep asks about macOS updates" has "$(echo n | PICK= full)" 'Install macOS updates too'
+check "osxprep: no means no macOS updates" lacks "$(echo n | PICK= full)" 'macOS Tahoe'
+check "osxprep: yes adds macOS updates" has "$(echo y | PICK= full)" 'macOS Tahoe'
+check "Command Line Tools update before macOS" test "$(echo y | PICK= full | grep -o -e 'Command Line Tools for Xcode 27.2-27.2|' -e 'macOS Tahoe 26.7.3-25G342|' | head -1)" = 'Command Line Tools for Xcode 27.2-27.2|'
+check "dry run prints the install" has "$(dry osxprep)" 'softwareupdate --install'
+export LOW=1
 out="$(ASSUME_YES=1 full < /dev/null)"
 check "low space: says how much is needed" has "${out}" '21.71 GB needed'
 check "low space: says how much is free" has "${out}" 'available'
@@ -164,7 +194,7 @@ check "low space: Enter skips" has "$(echo | full)" 'exit=0'
 check "low space: n marks it failed" has "$(echo n | full)" 'exit=1'
 check "app: dialog Skip carries on" has "$(SUDO_ASKPASS=/bin/false ASSUME_YES=1 ANSWER='Skip and Continue' full < /dev/null)" 'exit=0'
 check "app: dialog Don't Skip marks it failed" has "$(SUDO_ASKPASS=/bin/false ASSUME_YES=1 ANSWER="Don't Skip" full < /dev/null)" 'exit=1'
-printf '#!/bin/sh\necho "Software Update Tool"\n' > "${TMP}/full/softwareupdate"
+unset LOW
 check "enough space: no question" lacks "$(echo n | full)" 'Skip Apple updates'
 check "enough space: success" has "$(echo n | full)" 'exit=0'
 check "brew update can be skipped" lacks "$(SKIP_BREW_UPDATE=1 dry --only=git brew)" 'brew update'

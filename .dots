@@ -4,7 +4,7 @@
 #
 # Steps (run in the order given):
 #   bootstrap   copy the dotfiles in this repo into ~ (existing files are backed up)
-#   osxprep     install macOS updates and the Xcode Command Line Tools
+#   osxprep     install or update the Command Line Tools; macOS updates if you say so
 #   brew        install Homebrew and everything in Brewfile
 #   bash        Bash 5 + bash-completion@2
 #   zsh         Oh My Zsh + zsh plugins
@@ -129,7 +129,7 @@ run_steps() {
                 banner "Copying dotfiles into your home folder."
                 bootstrap ;;
             osxprep)
-                banner "Updating macOS and installing Xcode Command Line Tools."
+                banner "Command Line Tools and macOS updates."
                 ./scripts/install.sh osxprep ;;
             brew)
                 banner "Installing Homebrew and the Brewfile. This can take a while."

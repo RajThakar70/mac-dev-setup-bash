@@ -2,29 +2,51 @@
 # Installers. Usage: scripts/install.sh osxprep|brew|datastores
 # Set ONLY (one item per line; `.dots --only=` does this) to pick items.
 #
-#   osxprep     items: updates rosetta xcode
+#   osxprep     items: xcode updates rosetta (updates: same major macOS only)
 #   brew        items: any brew/cask name in Brewfile, commented-out ones included
 #   datastores  items: mysql postgresql@17 redis mongodb-community
 
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 
-# When space is short, softwareupdate prints the line below and still exits 0,
-# so its output is checked and the user picks: skip and go on, or fail.
-apple_updates() {
-    local log need rc
+# sw_update WHAT KIND ITEM: install the updates `update_labels KIND` picks, by label and
+# never with `--all`, so the next major macOS is left out. When space is short,
+# softwareupdate prints the line below and still exits 0, so its output is checked and the
+# user picks: skip and go on, or fail.
+sw_update() {
+    local what="$1" kind="$2" item="$3" list log need rc label labels=()
+    if [[ "${DRY_RUN}" == "1" ]]; then
+        echo "[dry-run] sudo softwareupdate --install <${what}> --verbose"
+        return 0
+    fi
+    list="$(softwareupdate --list 2>&1)" || { echo "${list}"; return 1; }
+    while IFS= read -r label; do labels+=("${label}"); done < <(
+        update_labels "${kind}" "$(sw_vers -productVersion | cut -d. -f1)" <<< "${list}")
+    [[ ${#labels[@]} -gt 0 ]] || { echo "No ${what} available."; return 0; }
+
     log="$(mktemp)"
-    run sudo softwareupdate --install --all --verbose 2>&1 | tee "${log}"
+    sudo softwareupdate --install "${labels[@]}" --verbose 2>&1 | tee "${log}"
     rc=${PIPESTATUS[0]}
     need="$(sed -n 's/.*Not enough free disk space: a total of \(.*\) is required.*/\1/p' "${log}" | head -1)"
     rm -f "${log}"
     [[ -n "${need}" ]] || return "${rc}"
 
     local detail
-    detail="Not enough free disk space for Apple updates: ${need} needed, $(df -k / | awk 'NR == 2 { printf "%.2f GB", $4 * 1024 / 1e9 }') available."
+    detail="Not enough free disk space for ${what}: ${need} needed, $(df -k / | awk 'NR == 2 { printf "%.2f GB", $4 * 1024 / 1e9 }') available."
     warn "${detail}"
-    ask_skip "Apple updates" "${detail}" || return 1
-    warn "Skipping Apple updates. Free up space, then run: ./.dots --only=updates osxprep"
+    ask_skip "${what}" "${detail}" || return 1
+    warn "Skipping ${what}. Free up space, then run: ./.dots --only=${item} osxprep"
+}
+
+# macOS updates are opt-in on a full osxprep run: big downloads and often a restart.
+want_macos_updates() {
+    local reply
+    [[ -n "${ONLY}" ]] && { selected updates; return; }
+    [[ "${DRY_RUN}" == "1" ]] && return 0
+    [[ "${ASSUME_YES:-0}" == "1" ]] && return 1
+    printf 'Install macOS updates too (big download, may need a restart)? [y/N] '
+    read -r reply || true
+    [[ "${reply}" =~ ^[Yy] ]]
 }
 
 osxprep() {
@@ -32,27 +54,30 @@ osxprep() {
     sudo_keepalive
     local status=0
 
-    if selected updates; then
-        info "Installing macOS updates. If a restart is needed, run this again afterwards."
-        apple_updates || status=1
+    # Command Line Tools first and on their own, so a blocked macOS update can't hold them back.
+    if selected xcode; then
+        if xcode-select -p > /dev/null 2>&1; then
+            info "Updating Xcode Command Line Tools"
+            sw_update "Command Line Tools updates" clt xcode || status=1
+        else
+            info "Installing Xcode Command Line Tools (a dialog will open)"
+            run xcode-select --install
+            if [[ "${DRY_RUN}" != "1" ]]; then
+                # Wait for the GUI installer so later steps (Homebrew) don't fail.
+                until xcode-select -p > /dev/null 2>&1; do sleep 10; done
+            fi
+        fi
+    fi
+
+    if want_macos_updates; then
+        info "Installing macOS updates (not the next major macOS). If a restart is needed, run this again afterwards."
+        sw_update "Apple updates" macos updates || status=1
     fi
 
     # Rosetta 2 lets Intel-only apps run on Apple Silicon.
     if selected rosetta && [[ "$(uname -m)" == "arm64" ]] && ! /usr/bin/pgrep -q oahd; then
         info "Installing Rosetta 2"
         run sudo softwareupdate --install-rosetta --agree-to-license || status=1
-    fi
-
-    selected xcode || return "${status}"
-    if xcode-select -p > /dev/null 2>&1; then
-        echo "Xcode Command Line Tools are already installed."
-    else
-        info "Installing Xcode Command Line Tools (a dialog will open)"
-        run xcode-select --install
-        if [[ "${DRY_RUN}" != "1" ]]; then
-            # Wait for the GUI installer so later steps (Homebrew) don't fail.
-            until xcode-select -p > /dev/null 2>&1; do sleep 10; done
-        fi
     fi
     return "${status}"
 }

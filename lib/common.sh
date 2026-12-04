@@ -63,6 +63,20 @@ sudo() {
     fi
 }
 
+# update_labels clt|macos MAJOR: labels from `softwareupdate --list` (stdin). clt: Command Line
+# Tools. macos: everything else, except a macOS whose major version isn't MAJOR (an upgrade).
+update_labels() {
+    awk -v kind="$1" -v major="$2" '
+        /^\* Label: / { label = substr($0, 10); next }
+        /^\tTitle: / && label != "" {
+            ver = $0; sub(/.*Version: /, "", ver); sub(/[.,].*/, "", ver)
+            clt = label ~ /^Command Line Tools/
+            upgrade = $0 ~ /^\tTitle: macOS / && ver != major
+            if (kind == "clt" ? clt : !clt && !upgrade) print label
+            label = ""
+        }'
+}
+
 # ask_skip WHAT DETAIL: "Skip WHAT and continue?", yes by default. The app gets a dialog,
 # --yes (ASSUME_YES=1) answers yes, otherwise it asks on the terminal.
 ask_skip() {
