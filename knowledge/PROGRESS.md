@@ -10,7 +10,11 @@ The user's macOS 27 review decisions are applied to `scripts/macos.sh`. Fonts (F
 
 Low disk space for Apple updates is now detected (softwareupdate exits 0 in that case). The CLI and the app ask whether to skip. Command Line Tools now update on their own, first; macOS updates are opt-in (unticked in the wizard) and never include the next major macOS. Checked with fake softwareupdate tests only.
 
+Rosetta 2, Sublime Text (and its Dracula setup and `s` function), Lua and Heroku CLI are removed from the scripts, Brewfile, app catalog and mockup. Removing them does not uninstall them from Macs that already have them. Lua had no dependants (Homebrew vim does not need it).
+
 ## Next step
+User fills the "Your decision" column in `notes/apps-review.md`; then apply the decisions (Brewfile, catalog, scripts, mockup, notes) and run smoke and Swift tests.
+
 User runs `tests/vm.sh --app` with `./.dots --yes osx` and the font casks to check the Dracula Terminal/iTerm2/editor setup, sleep 60 and language settings. Then the app cases in `tests/README.md`. Then plan step 6 (port scripts to Swift) or retry (step 7). VM cases 5, 8, 10 still unrun. In the VM app run, tick macOS updates: the base image has too little space, so the skip dialog should appear, and macOS 27 must not be offered.
 
 ## Open questions

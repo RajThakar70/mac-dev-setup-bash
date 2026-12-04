@@ -5,7 +5,7 @@
 - Only test installs in the VM: `tests/vm.sh --app`.
 - Limits: Stop can't end processes already running as root; the real dialog is untested by automation.
 - When there is not enough space for Apple updates, the script shows its own osascript dialog (Skip and Continue / Don't Skip); no Swift code is involved.
-- Prepare page order: Copy dotfiles, Command Line Tools, macOS updates (unticked by default), Rosetta 2.
+- Prepare page order: Copy dotfiles, Command Line Tools, macOS updates (unticked by default).
 - Build and run: `scripts/build-app --open`. Screen images: prefix the test command with `TEST_RUNNER_SCREENS_DIR=<folder>` (offscreen renders; check window behaviour in the real app).
 - `Catalog/catalog.json` is the list of everything the app offers; tests check it against the scripts. The mockup has its own copy of the data.
 - Screen, Spotlight, Time Machine and Activity Monitor are selected by default on the macOS page. See [the numbered settings](macos-settings.md) for the full selection.

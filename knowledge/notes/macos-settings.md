@@ -124,8 +124,7 @@ The section ID is `Editors`. The font is Fira Code if installed, else JetBrains 
 | No. | Change | Flags |
 | --- | --- | --- |
 | 12b.1 | VS Code (if installed): Dracula extension, `workbench.colorTheme`, `editor.fontFamily`, `terminal.integrated.fontFamily` | |
-| 12b.2 | Sublime Text (if installed): Dracula colour scheme in `Packages/User`, `color_scheme`, `font_face` | |
-| 12b.3 | Vim: clone or update Dracula in `~/.vim/pack/themes/start/dracula`; the repo `.vimrc` turns it on | |
+| 12b.2 | Vim: clone or update Dracula in `~/.vim/pack/themes/start/dracula`; the repo `.vimrc` turns it on | |
 
 ## 13. TextEdit (app: no)
 

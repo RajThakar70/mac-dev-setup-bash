@@ -29,4 +29,5 @@
 - [x] Ask to skip Apple updates when disk space is short (done 2026-12-04)
 - [x] Update CLT on its own first; macOS updates opt-in, no major upgrade (done 2026-12-04)
 - [ ] VM app run: tick macOS updates, check skip dialog and no macOS 27 (user)
-- [ ] Remove Rosetta 2, Sublime Text, Lua and Heroku CLI (separate session)
+- [x] Remove Rosetta 2, Sublime Text, Lua and Heroku CLI (done 2026-12-04)
+- [ ] Review the full list of installed apps and tools (knowledge/notes/apps-review.md) (user)
