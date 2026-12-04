@@ -67,9 +67,6 @@ banner() {
 
 # Copy dotfiles into ~. Scripts, docs and repo plumbing stay in the repo.
 # Anything that would be overwritten is moved to ~/.dotfiles-backup/<time>/.
-#
-# Credential templates (.aws/, .s3cfg, .mrjob.conf) are only copied when you
-# don't have one yet, so real keys are never overwritten by placeholders.
 bootstrap() {
     local backup_dir rel dest copied=0 backed_up=0 failed=0
     backup_dir="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
@@ -77,11 +74,6 @@ bootstrap() {
     while IFS= read -r -d '' rel; do
         rel="${rel#./}"
         dest="${HOME}/${rel}"
-
-        case "${rel}" in
-            .aws/*|.s3cfg|.mrjob.conf)
-                [[ -e "${dest}" ]] && continue ;;
-        esac
 
         # Already identical: nothing to do.
         if [[ -L "${rel}" ]]; then
@@ -105,11 +97,13 @@ bootstrap() {
     done < <(find . \
         \( -name .git -o -name lib -o -name init -o -name tests -o -name .github \
            -o -name scripts -o -name knowledge -o -name design -o -name .claude \
-           -o -name MacDevSetup \) -prune -o \
+           -o -name MacDevSetup -o -path ./.obsidian -o -path ./.aws \) -prune -o \
         \( -type f -o -type l \) \
         ! -name .dots ! -name '*.sh' ! -name 'Brewfile*' ! -name .DS_Store \
         ! -name README.md ! -name CREDITS.md ! -name LICENSE \
         ! -name AGENTS.md ! -name CLAUDE.md \
+        ! -path ./.gvimrc ! -path ./.gitignore ! -path ./.hgignore ! -path ./.curlrc \
+        ! -path ./.s3cfg ! -path ./.mrjob.conf ! -path ./bin/bash \
         -print0)
 
     echo "Copied ${copied} file(s) into ${HOME}."

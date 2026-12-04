@@ -24,7 +24,7 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 
 | Step | What it does |
 | --- | --- |
-| `bootstrap` | Copies the dotfiles into `~`. Replaced files are backed up to `~/.dotfiles-backup/<time>/`; existing `.aws/`, `.s3cfg`, `.mrjob.conf` are never overwritten. |
+| `bootstrap` | Copies the dotfiles into `~`. Replaced files are backed up to `~/.dotfiles-backup/<time>/`. Legacy files (`.aws/`, `.s3cfg`, `.mrjob.conf`, `.curlrc`, `.gvimrc`, `.hgignore`, `bin/bash`) and the repo's own `.gitignore` stay in the repo. |
 | `osxprep` | Xcode Command Line Tools, then macOS updates (opt-in). |
 | `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |

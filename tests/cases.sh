@@ -232,9 +232,11 @@ check "keeps other VMs" bash -c "! grep -qx other-vm '${TMP}/deleted'"
 echo "bootstrap copies only dotfiles"
 mkdir -p "${TMP}/home"
 HOME="${TMP}/home" ./.dots --yes bootstrap > /dev/null 2>&1
-for f in AGENTS.md CLAUDE.md knowledge design .claude scripts MacDevSetup; do
-    check "does not copy $f" test ! -e "${TMP}/home/$f"
+for f in AGENTS.md CLAUDE.md knowledge design .claude scripts MacDevSetup \
+    .gvimrc .gitignore .hgignore .curlrc .aws .s3cfg .mrjob.conf bin/bash .obsidian; do
+    check "does not copy $f" bash -c "[[ ! -e \"${TMP}/home/$f\" && ! -L \"${TMP}/home/$f\" ]]"
 done
+check "still creates the Vim backup folder" test -e "${TMP}/home/.vim/backups/.gitignore"
 
 [[ ${failures} -eq 0 ]] || { echo "${failures} case(s) failed."; exit 1; }
 echo "All cases passed."
