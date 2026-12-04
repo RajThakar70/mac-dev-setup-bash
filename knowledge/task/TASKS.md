@@ -26,3 +26,7 @@
 ## 2026-12-04
 - [x] Apply the macOS 27 review decisions to macos.sh (done 2026-12-04)
 - [ ] VM run of the Dracula and font setup (user)
+- [x] Ask to skip Apple updates when disk space is short (done 2026-12-04)
+- [x] Update CLT on its own first; macOS updates opt-in, no major upgrade (done 2026-12-04)
+- [ ] VM app run: tick macOS updates, check skip dialog and no macOS 27 (user)
+- [ ] Remove Rosetta 2, Sublime Text, Lua and Heroku CLI (separate session)
