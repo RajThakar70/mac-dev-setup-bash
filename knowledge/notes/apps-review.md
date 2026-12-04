@@ -33,13 +33,13 @@ Everything the setup installs or copies, except macOS settings (see [macos-revie
 
 ## 3. Languages and runtimes
 
-| Item | What it is | Installed by | In app? | Notes | Your decision |
-| --- | --- | --- | --- | --- | --- |
-| python | Latest Python 3 (now 3.15). | `Brewfile` | on | macOS also ships `python3` with the Command Line Tools (older). | |
-| node | JavaScript runtime. | `Brewfile` (commented out) | off | | |
-| rbenv | Ruby version manager. | `Brewfile` (commented out) | no | | |
-| ruby-build | Builds Ruby versions for rbenv. | `Brewfile` (commented out) | no | Only useful with rbenv. | |
-| php | PHP interpreter. | `Brewfile` (commented out) | no | **Remove?** Unused by anything here. | |
+| Item       | What it is                      | Installed by               | In app? | Notes                                                           | Your decision |
+| ---------- | ------------------------------- | -------------------------- | ------- | --------------------------------------------------------------- | ------------- |
+| python     | Latest Python 3 (now 3.15).     | `Brewfile`                 | on      | macOS also ships `python3` with the Command Line Tools (older). |               |
+| node       | JavaScript runtime.             | `Brewfile` (commented out) | off     |                                                                 |               |
+| rbenv      | Ruby version manager.           | `Brewfile` (commented out) | no      |                                                                 |               |
+| ruby-build | Builds Ruby versions for rbenv. | `Brewfile` (commented out) | no      | Only useful with rbenv.                                         |               |
+| php        | PHP interpreter.                | `Brewfile` (commented out) | no      | **Remove?** Unused by anything here.                            | Remove        |
 
 ## 4. Dev tools and CLIs
 
@@ -121,41 +121,41 @@ Everything the setup installs or copies, except macOS settings (see [macos-revie
 
 ### Commented out in the Brewfile (installed only if picked with `--only=`)
 
-| Item | What it is | Installed by | In app? | Notes | Your decision |
-| --- | --- | --- | --- | --- | --- |
-| sfnt2woff, sfnt2woff-zopfli, woff2 | Web font converters (with `tap "bramstein/webfonttools"`). | `Brewfile` | no | **Remove?** The sfnt2woff ones need the tap (not checked); woff2 is in core. | |
-| aircrack-ng | Wi-Fi security tools. | `Brewfile` | no | | |
-| bfg | Removes big files or secrets from Git history. | `Brewfile` | no | `git filter-repo` is the newer choice. | |
-| exiv2 | Reads and edits photo metadata. | `Brewfile` | no | | |
-| pv | Shows progress of data through a pipe. | `Brewfile` | no | | |
-| rename | Perl rename tool. | `Brewfile` | no | | |
-| rhino | JavaScript engine in Java. | `Brewfile` | no | **Remove?** Obsolete; Node covers it. | |
-| speedtest-cli | Internet speed test. | `Brewfile` | no | **Remove?** Deprecated in Homebrew (unmaintained). macOS has `networkQuality`. | |
-| tree | Shows folders as a tree. | `Brewfile` | no | The `tre` function in `.functions` needs it, but it's off, so `tre` fails out of the box. | |
-| zopfli | Better gzip compression. | `Brewfile` | no | | |
-| pkg-config | Build tool helper. | `Brewfile` | no | Now an alias of `pkgconf`; rename the line. | |
-| libffi | Foreign function library. | `Brewfile` | no | **Remove?** Keg-only; pulled in when needed. | |
-| pandoc | Converts between document formats. | `Brewfile` | no | | |
+| Item                               | What it is                                                 | Installed by | In app? | Notes                                                                                     | Your decision                         |
+| ---------------------------------- | ---------------------------------------------------------- | ------------ | ------- | ----------------------------------------------------------------------------------------- | ------------------------------------- |
+| sfnt2woff, sfnt2woff-zopfli, woff2 | Web font converters (with `tap "bramstein/webfonttools"`). | `Brewfile`   | no      | **Remove?** The sfnt2woff ones need the tap (not checked); woff2 is in core.              | Remove                                |
+| aircrack-ng                        | Wi-Fi security tools.                                      | `Brewfile`   | no      |                                                                                           |                                       |
+| bfg                                | Removes big files or secrets from Git history.             | `Brewfile`   | no      | `git filter-repo` is the newer choice.                                                    |                                       |
+| exiv2                              | Reads and edits photo metadata.                            | `Brewfile`   | no      |                                                                                           | Remove                                |
+| pv                                 | Shows progress of data through a pipe.                     | `Brewfile`   | no      |                                                                                           |                                       |
+| rename                             | Perl rename tool.                                          | `Brewfile`   | no      |                                                                                           | Remove                                |
+| rhino                              | JavaScript engine in Java.                                 | `Brewfile`   | no      | **Remove?** Obsolete; Node covers it.                                                     | Remove                                |
+| speedtest-cli                      | Internet speed test.                                       | `Brewfile`   | no      | **Remove?** Deprecated in Homebrew (unmaintained). macOS has `networkQuality`.            | Remove                                |
+| tree                               | Shows folders as a tree.                                   | `Brewfile`   | no      | The `tre` function in `.functions` needs it, but it's off, so `tre` fails out of the box. |                                       |
+| zopfli                             | Better gzip compression.                                   | `Brewfile`   | no      |                                                                                           |                                       |
+| pkg-config                         | Build tool helper.                                         | `Brewfile`   | no      | Now an alias of `pkgconf`; rename the line.                                               | okay                                  |
+| libffi                             | Foreign function library.                                  | `Brewfile`   | no      | **Remove?** Keg-only; pulled in when needed.                                              | Remove                                |
+| pandoc                             | Converts between document formats.                         | `Brewfile`   | no      |                                                                                           | Remove or replace with latest command |
 
 ## 5. Apps (casks)
 
-| Item | What it is | Installed by | In app? | Notes | Your decision |
-| --- | --- | --- | --- | --- | --- |
-| iterm2 | Terminal app. | `Brewfile` | on | Dracula target. Overlaps Terminal. Updates itself. | |
-| visual-studio-code | Code editor. | `Brewfile` | on | Dracula target. Updates itself. | |
-| syntax-highlight | Quick Look previews for source code. | `Brewfile` | on (Quick Look plugins) | | |
-| suspicious-package | Inspects `.pkg` installers. | `Brewfile` | on (Quick Look plugins) | | |
-| docker-desktop | Docker's desktop app and runtime. | `Brewfile` (commented out) | off | Paid for companies over 250 people or $10M revenue. Overlaps Colima. | |
-| orbstack | Fast Docker and Linux VM app. | `Brewfile` (commented out) | no | Paid for commercial use. Overlaps Colima. | |
-| utm | VM app for Apple Silicon. | `Brewfile` (commented out) | no | | |
-| virtualbox | VM app. | `Brewfile` (commented out) | no | **Remove?** Limited on Apple Silicon; UTM is the usual choice. | |
-| vagrant | Scripted dev VMs. | `Brewfile` (commented out) | no | **Remove?** Mostly used with VirtualBox. | |
-| xquartz | X11 window system. | `Brewfile` (commented out) | no | **Remove?** Only for old X11 apps. | |
-| google-chrome | Web browser. | `Brewfile` (commented out) | off | Its macOS settings are a separate (off) section. | |
-| slack | Team chat. | `Brewfile` (commented out) | no | | |
-| dropbox | Cloud file sync. | `Brewfile` (commented out) | no | | |
-| 1password | Password manager. | `Brewfile` (commented out) | no | Paid. | |
-| mactex | Full TeX distribution. | `Brewfile` (commented out) | no | About 6 GB. | |
+| Item               | What it is                           | Installed by               | In app?                 | Notes                                                                | Your decision                                            |
+| ------------------ | ------------------------------------ | -------------------------- | ----------------------- | -------------------------------------------------------------------- | -------------------------------------------------------- |
+| iterm2             | Terminal app.                        | `Brewfile`                 | on                      | Dracula target. Overlaps Terminal. Updates itself.                   |                                                          |
+| visual-studio-code | Code editor.                         | `Brewfile`                 | on                      | Dracula target. Updates itself.                                      |                                                          |
+| syntax-highlight   | Quick Look previews for source code. | `Brewfile`                 | on (Quick Look plugins) |                                                                      | which othere plugin are available, shall we install all? |
+| suspicious-package | Inspects `.pkg` installers.          | `Brewfile`                 | on (Quick Look plugins) |                                                                      | Remove                                                   |
+| docker-desktop     | Docker's desktop app and runtime.    | `Brewfile` (commented out) | off                     | Paid for companies over 250 people or $10M revenue. Overlaps Colima. |                                                          |
+| orbstack           | Fast Docker and Linux VM app.        | `Brewfile` (commented out) | no                      | Paid for commercial use. Overlaps Colima.                            | Remove                                                   |
+| utm                | VM app for Apple Silicon.            | `Brewfile` (commented out) | no                      |                                                                      | Remove and use tart I guess or UTM is better?            |
+| virtualbox         | VM app.                              | `Brewfile` (commented out) | no                      | **Remove?** Limited on Apple Silicon; UTM is the usual choice.       | Remove                                                   |
+| vagrant            | Scripted dev VMs.                    | `Brewfile` (commented out) | no                      | **Remove?** Mostly used with VirtualBox.                             | Remove                                                   |
+| xquartz            | X11 window system.                   | `Brewfile` (commented out) | no                      | **Remove?** Only for old X11 apps.                                   | Remove                                                   |
+| google-chrome      | Web browser.                         | `Brewfile` (commented out) | off                     | Its macOS settings are a separate (off) section.                     |                                                          |
+| slack              | Team chat.                           | `Brewfile` (commented out) | no                      |                                                                      |                                                          |
+| dropbox            | Cloud file sync.                     | `Brewfile` (commented out) | no                      |                                                                      | Remove                                                   |
+| 1password          | Password manager.                    | `Brewfile` (commented out) | no                      | Paid.                                                                |                                                          |
+| mactex             | Full TeX distribution.               | `Brewfile` (commented out) | no                      | About 6 GB.                                                          | Remove                                                   |
 
 ## 6. Fonts and theme
 
@@ -181,23 +181,23 @@ Everything the setup installs or copies, except macOS settings (see [macos-revie
 
 ## 8. Dotfiles (copied by `.dots bootstrap`)
 
-| Item | What it is | Installed by | In app? | Notes | Your decision |
-| --- | --- | --- | --- | --- | --- |
-| `.bash_profile`, `.bashrc`, `.bash_prompt` | Bash startup files and prompt. | `.dots` bootstrap | on (Copy dotfiles) | | |
-| `.zshrc`, `.zprofile`, `.zsh_prompt` | Zsh startup files and prompt. | `.dots` bootstrap | on | | |
-| `.aliases`, `.functions`, `.exports` | Shared aliases, functions, environment. | `.dots` bootstrap | on | | |
-| `.inputrc` | Readline settings (case-insensitive completion). | `.dots` bootstrap | on | | |
-| `.vimrc`, `.gvimrc`, `.vim/` | Vim settings, JSON syntax file, backup/swap/undo folders. | `.dots` bootstrap | on | `.gvimrc` is for MacVim, which isn't installed. | |
-| `.gitconfig`, `.gitattributes` | Git settings. | `.dots` bootstrap | on | Not opened for this review. `.gitattributes` in `~` only works if `.gitconfig` points to it. | |
-| `.gitignore` | This repo's own ignore file. | `.dots` bootstrap | on | **Remove?** It lands in `~/.gitignore`; only useful if `.gitconfig` uses it as the global ignore file. | |
-| `.hgignore` | Mercurial ignore file. | `.dots` bootstrap | on | **Remove?** Mercurial isn't installed. | |
-| `.curlrc` | curl defaults. | `.dots` bootstrap | on | **Remove?** Makes curl pretend to be Internet Explorer 9; some sites block that. | |
-| `.wgetrc` | wget defaults. | `.dots` bootstrap | on | | |
-| `.screenrc` | GNU screen settings. | `.dots` bootstrap | on | Goes with `screen`. | |
-| `.editorconfig` | Editor indentation defaults (tabs). | `.dots` bootstrap | on | A file in `~` applies to every project without its own. | |
-| `.gdbinit` | gdb uses Intel syntax. | `.dots` bootstrap | on | **Remove?** gdb doesn't run on Apple Silicon; lldb is the debugger. | |
-| `.hushlogin` | Hides the "Last login" line. | `.dots` bootstrap | on | | |
-| `.aws/`, `.s3cfg`, `.mrjob.conf` | AWS, s3cmd and mrjob config templates. | `.dots` bootstrap (only if missing) | on | **Remove?** Templates with placeholder keys; s3cmd and mrjob aren't installed. Not opened. | |
-| `bin/httpcompression` | Script that checks a URL's HTTP compression. | `.dots` bootstrap | on | | |
-| `bin/bash` | Symlink to `/usr/local/opt/bash/bin/bash`. | `.dots` bootstrap | on | **Remove?** Intel Homebrew path; broken on Apple Silicon (`/opt/homebrew`). | |
-| `.obsidian/` | Obsidian vault settings (untracked). | `.dots` bootstrap | on | **Bug:** bootstrap copies every file not excluded, so this local folder lands in `~/.obsidian/`. Exclude it. | |
+| Item                                       | What it is                                                | Installed by                        | In app?            | Notes                                                                                                        | Your decision               |
+| ------------------------------------------ | --------------------------------------------------------- | ----------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| `.bash_profile`, `.bashrc`, `.bash_prompt` | Bash startup files and prompt.                            | `.dots` bootstrap                   | on (Copy dotfiles) |                                                                                                              |                             |
+| `.zshrc`, `.zprofile`, `.zsh_prompt`       | Zsh startup files and prompt.                             | `.dots` bootstrap                   | on                 |                                                                                                              |                             |
+| `.aliases`, `.functions`, `.exports`       | Shared aliases, functions, environment.                   | `.dots` bootstrap                   | on                 |                                                                                                              |                             |
+| `.inputrc`                                 | Readline settings (case-insensitive completion).          | `.dots` bootstrap                   | on                 |                                                                                                              |                             |
+| `.vimrc`, `.gvimrc`, `.vim/`               | Vim settings, JSON syntax file, backup/swap/undo folders. | `.dots` bootstrap                   | on                 | `.gvimrc` is for MacVim, which isn't installed.                                                              | Exclude it gvimrc           |
+| `.gitconfig`, `.gitattributes`             | Git settings.                                             | `.dots` bootstrap                   | on                 | Not opened for this review. `.gitattributes` in `~` only works if `.gitconfig` points to it.                 | Ideally we should keep it.  |
+| `.gitignore`                               | This repo's own ignore file.                              | `.dots` bootstrap                   | on                 | **Remove?** It lands in `~/.gitignore`; only useful if `.gitconfig` uses it as the global ignore file.       | Exclude it                  |
+| `.hgignore`                                | Mercurial ignore file.                                    | `.dots` bootstrap                   | on                 | **Remove?** Mercurial isn't installed.                                                                       | Exclude it                  |
+| `.curlrc`                                  | curl defaults.                                            | `.dots` bootstrap                   | on                 | **Remove?** Makes curl pretend to be Internet Explorer 9; some sites block that.                             | Exclude it                  |
+| `.wgetrc`                                  | wget defaults.                                            | `.dots` bootstrap                   | on                 |                                                                                                              |                             |
+| `.screenrc`                                | GNU screen settings.                                      | `.dots` bootstrap                   | on                 | Goes with `screen`.                                                                                          |                             |
+| `.editorconfig`                            | Editor indentation defaults (tabs).                       | `.dots` bootstrap                   | on                 | A file in `~` applies to every project without its own.                                                      |                             |
+| `.gdbinit`                                 | gdb uses Intel syntax.                                    | `.dots` bootstrap                   | on                 | **Remove?** gdb doesn't run on Apple Silicon; lldb is the debugger.                                          | what is it, do we need it ? |
+| `.hushlogin`                               | Hides the "Last login" line.                              | `.dots` bootstrap                   | on                 |                                                                                                              |                             |
+| `.aws/`, `.s3cfg`, `.mrjob.conf`           | AWS, s3cmd and mrjob config templates.                    | `.dots` bootstrap (only if missing) | on                 | **Remove?** Templates with placeholder keys; s3cmd and mrjob aren't installed. Not opened.                   | Exclude it                  |
+| `bin/httpcompression`                      | Script that checks a URL's HTTP compression.              | `.dots` bootstrap                   | on                 |                                                                                                              |                             |
+| `bin/bash`                                 | Symlink to `/usr/local/opt/bash/bin/bash`.                | `.dots` bootstrap                   | on                 | **Remove?** Intel Homebrew path; broken on Apple Silicon (`/opt/homebrew`).                                  | Exclude it                  |
+| `.obsidian/`                               | Obsidian vault settings (untracked).                      | `.dots` bootstrap                   | on                 | **Bug:** bootstrap copies every file not excluded, so this local folder lands in `~/.obsidian/`. Exclude it. | Exclude it                  |
