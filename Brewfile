@@ -123,14 +123,12 @@ brew "colima"        # lightweight Docker runtime; or use the docker-desktop / o
 ###############################################################################
 
 # Core
-# cask "alfred"
 cask "iterm2"
 # cask "xquartz"
 
 # Development tools
 cask "visual-studio-code"  # Atom was discontinued in 2022
 cask "sublime-text"
-cask "macdown-3000"        # maintained fork; the original macdown cask no longer passes Gatekeeper
 # cask "docker-desktop"
 # cask "orbstack"
 # cask "utm"               # VMs on Apple Silicon (VirtualBox support there is limited)
@@ -139,13 +137,15 @@ cask "macdown-3000"        # maintained fork; the original macdown cask no longe
 
 # Misc
 # cask "google-chrome"
-# cask "firefox"
 # cask "slack"
 # cask "dropbox"
 # cask "1password"
-# cask "gimp"
-# cask "inkscape"
 # cask "mactex"
+
+# Fonts: the Dracula Terminal, iTerm2 and editor setup (`.dots osx`) uses
+# Fira Code, or JetBrains Mono when Fira Code isn't installed.
+cask "font-fira-code"
+# cask "font-jetbrains-mono"
 
 # Quick Look: macOS 15 dropped the old .qlgenerator plugins (qlcolorcode,
 # qlstephen, qlmarkdown, quicklook-json, ...). These two use the new API:
