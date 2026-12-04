@@ -5,6 +5,7 @@
 - `scripts/macos.sh` handles dry run and section choice in a guard that must stay above the first `####` box.
 - `.dots` exits non-zero if any step failed.
 - Tests: `tests/README.md`. Tart comes from `openai/tools/tart`; its `softnet` dependency is left untrusted in Homebrew (user's choice), so upgrading Tart needs a trust again.
+- `tests/vm.sh` deletes stopped `dots-test-*` VMs at the start of every run (`--sweep` does only that), so killed or `KEEP=1` runs don't pile up. The OCI base image is never deleted.
 - VM shared folder: copy with `cp -RX` (symlinks fail on extended attributes). `tart exec` has no terminal.
 - With `SUDO_ASKPASS` set (the app), `sudo` is wrapped to add `-A` and nothing prompts up front. `SKIP_BREW_UPDATE=1` skips `brew update`.
 - Shells and zsh plugins are installed by `scripts/shell.sh` only, not listed in `Brewfile` (so `brew bundle cleanup` reports them as unlisted).

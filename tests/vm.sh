@@ -6,11 +6,13 @@
 #   tests/vm.sh './.dots --yes --only=git brew'       # any other command
 #   KEEP=1 tests/vm.sh                                # leave the VM running to look around
 #   tests/vm.sh --app                                 # try the app in a VM window
+#   tests/vm.sh --sweep                               # only delete leftover test VMs
 #
 # --app builds the app, opens it inside the VM and asks for a password like a normal Mac
 # (VM user and password: admin). Close it by shutting the VM down. HEADLESS=1 only checks it starts.
 #
-# The first run downloads the macOS image (tens of GB).
+# The first run downloads the macOS image (tens of GB). Every run first deletes
+# stopped dots-test-* VMs left by earlier runs (killed, or KEEP=1); the image stays.
 
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -20,8 +22,21 @@ CMD="${1:-tests/smoke.sh && ./.dots --yes bootstrap zsh}"
 
 command -v tart > /dev/null || { echo "Install Tart first: brew install openai/tools/tart" >&2; exit 1; }
 
+# ponytail: a run started in the seconds between another run's clone and its
+# start can delete that VM; fine for one person running tests.
+sweep() {
+    local vm
+    tart list --source local | awk '$2 ~ /^dots-test-/ && $NF == "stopped" { print $2 }' |
+        while IFS= read -r vm; do
+            echo "Deleting leftover test VM ${vm}"
+            tart delete "${vm}"
+        done
+}
+sweep
+[[ "${1:-}" == "--sweep" ]] && exit 0
+
 cleanup() {
-    [[ "${KEEP:-0}" == "1" ]] && { echo "VM kept: ${VM} (tart stop ${VM}; tart delete ${VM})"; return; }
+    [[ "${KEEP:-0}" == "1" ]] && { echo "VM kept: ${VM}. Once stopped, the next tests/vm.sh run deletes it."; return; }
     tart stop "${VM}" > /dev/null 2>&1 || true
     tart delete "${VM}" > /dev/null 2>&1 || true
 }

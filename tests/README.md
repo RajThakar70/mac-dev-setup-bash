@@ -6,6 +6,7 @@
 | Lint, shells, throwaway HOME (includes the cases) | `tests/smoke.sh` | No |
 | Smoke test + zsh setup in a disposable VM | `tests/vm.sh` | Only the VM |
 | Try the app in a VM window | `tests/vm.sh --app` | Only the VM |
+| Delete leftover test VMs (also done at the start of every VM run) | `tests/vm.sh --sweep` | Deletes stopped `dots-test-*` VMs; the macOS image stays |
 | Real installs, checked (VM cases 1-4, 6, 7, 9 and the password flow) | `tests/vm.sh tests/vm-cases.sh` | Only the VM |
 
 ## VM test cases

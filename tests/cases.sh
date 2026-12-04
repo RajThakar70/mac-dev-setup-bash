@@ -156,6 +156,24 @@ check "a failed download is reported" net '! remote_script https://example.inval
 printf '#!/bin/sh\necho '\''echo "got $1 $NONINTERACTIVE"'\''\n' > "${TMP}/net/curl"
 check "downloaded installer gets arguments and environment" test "$(net 'NONINTERACTIVE=1 remote_script u sh --flag')" = "got --flag 1"
 
+echo "VM sweep deletes only stopped test VMs"
+mkdir -p "${TMP}/tart"
+cat > "${TMP}/tart/tart" <<EOF
+#!/bin/sh
+case "\$1" in
+    list) printf '%s\n' 'Source Name Disk Size Accessed State' \
+        'local dots-test-1 50 38 5 days ago stopped' \
+        'local dots-test-2 50 32 1 minute ago running' \
+        'local other-vm 50 20 2 days ago stopped' ;;
+    delete) echo "\$2" >> "${TMP}/deleted" ;;
+esac
+EOF
+chmod +x "${TMP}/tart/tart"
+env PATH="${TMP}/tart:${PATH}" tests/vm.sh --sweep > /dev/null 2>&1
+check "deletes a stopped test VM" grep -qx dots-test-1 "${TMP}/deleted"
+check "keeps a running test VM" bash -c "! grep -qx dots-test-2 '${TMP}/deleted'"
+check "keeps other VMs" bash -c "! grep -qx other-vm '${TMP}/deleted'"
+
 echo "bootstrap copies only dotfiles"
 mkdir -p "${TMP}/home"
 HOME="${TMP}/home" ./.dots --yes bootstrap > /dev/null 2>&1
