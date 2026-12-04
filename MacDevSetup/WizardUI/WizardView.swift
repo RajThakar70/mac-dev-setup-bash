@@ -23,8 +23,9 @@ public struct WizardView: View {
     }
 
     public var body: some View {
-        HStack(spacing: 0) {
-            sidebar.disabled(installer != nil)
+        NavigationSplitView {
+            sidebar
+        } detail: {
             VStack(spacing: 0) {
                 if let installer {
                     InstallView(installer: installer)
@@ -44,9 +45,12 @@ public struct WizardView: View {
                 }
             }
             .background(Color.ds.bg)
+            .foregroundStyle(Color.ds.ink)
+            .font(.ds.body)
+            .navigationTitle("Mac Dev Setup")
+            .navigationSubtitle(installer == nil
+                ? "Step \(wizard.page.rawValue + 1) of \(Wizard.Page.allCases.count)" : "Installing")
         }
-        .foregroundStyle(Color.ds.ink)
-        .font(.ds.body)
         .frame(minWidth: 780, minHeight: 560)
         .confirmationDialog("Install on this Mac?", isPresented: $confirmInstall) {
             Button("Install \(InstallTask.list(for: wizard).count) items") { install() }
@@ -60,44 +64,30 @@ public struct WizardView: View {
         }
     }
 
+    /// The system sidebar: selection, arrow keys and vibrancy come from List.
     private var sidebar: some View {
-        VStack(alignment: .leading, spacing: Spacing.space1) {
-            HStack(spacing: Spacing.space2) {
-                Text("$").font(.ds.headline.monospaced()).foregroundStyle(Color.ds.signal)
-                    .padding(.horizontal, 6)
-                    .background(Color.ds.terminal, in: RoundedRectangle(cornerRadius: Radius.sm))
-                Text("Mac Dev Setup").font(.ds.headline)
+        List(selection: Binding(get: { wizard.page }, set: { if let page = $0 { wizard.go(to: page) } })) {
+            Section("Steps") {
+                ForEach(Wizard.Page.allCases, id: \.self) { page in sidebarRow(page).tag(page) }
             }
-            .padding(.bottom, Spacing.space4)
-            ForEach(Wizard.Page.allCases, id: \.self) { page in
-                Button { wizard.go(to: page) } label: { sidebarRow(page) }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(page == wizard.page ? .isSelected : [])
-            }
-            Spacer()
         }
-        .padding(Spacing.space4)
-        .frame(width: 220)
-        .background(Color.ds.surface)
+        .listStyle(.sidebar)
+        .disabled(installer != nil)
+        .toolbar(removing: .sidebarToggle)
+        .navigationSplitViewColumnWidth(min: 200, ideal: 220, max: 280)
     }
 
     private func sidebarRow(_ page: Wizard.Page) -> some View {
-        let current = page == wizard.page
-        let done = page.rawValue < wizard.page.rawValue
         let symbols = ["wrench.and.screwdriver", "terminal", "puzzlepiece.extension", "shippingbox",
                        "gearshape.2", "cylinder.split.1x2", "checkmark.seal"]
-        return HStack(spacing: Spacing.space2) {
-            Image(systemName: symbols[page.rawValue]).frame(width: 18)
-            Text(page.title).font(current ? .ds.headline : .ds.body)
+        return HStack {
+            Label(page.title, systemImage: symbols[page.rawValue])
             Spacer()
-            // Lime nearly vanishes on a light sidebar, so done uses `success` (lime in Dark).
-            Circle().fill(current ? Color.ds.accent : done ? Color.ds.success : .clear)
-                .frame(width: 8, height: 8)
-                .accessibilityLabel(done ? "Done" : "")
+            if page.rawValue < wizard.page.rawValue {
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.ds.success)
+                    .accessibilityLabel("Done")
+            }
         }
-        .foregroundStyle(current ? Color.ds.ink : Color.ds.inkMuted)
-        .padding(.vertical, Spacing.space1)
-        .contentShape(Rectangle())
     }
 
     @ViewBuilder private var stepContent: some View {
@@ -138,6 +128,10 @@ public struct WizardView: View {
                 Text(page.title).font(.ds.headline).frame(width: 130, alignment: .leading)
                 let names = wizard.pickedItems(on: page).map(\.name).joined(separator: ", ")
                 Text(names.isEmpty ? "Skipped" : names).foregroundStyle(Color.ds.inkMuted)
+                Spacer()
+                Button("Edit") { wizard.go(to: page) }
+                    .buttonStyle(.link)
+                    .accessibilityLabel("Edit \(page.title)")
             }
             Divider()
         }
@@ -168,6 +162,7 @@ public struct WizardView: View {
         }
         .padding(.horizontal, Spacing.space8)
         .padding(.vertical, Spacing.space4)
+        .background(.bar)
     }
 
     private var footer: some View {
@@ -175,7 +170,7 @@ public struct WizardView: View {
             ? Wizard.Page.allCases.dropLast().reduce(0) { $0 + wizard.pickedItems(on: $1).count }
             : wizard.pickedItems(on: wizard.page).count
         return HStack(spacing: Spacing.space2) {
-            Text("Step \(wizard.page.rawValue + 1) of \(Wizard.Page.allCases.count) · \(count) selected")
+            Text("\(count) selected")
                 .font(.ds.caption).foregroundStyle(Color.ds.inkMuted)
             Spacer()
             Button("Back") { wizard.back() }
@@ -190,6 +185,7 @@ public struct WizardView: View {
         }
         .padding(.horizontal, Spacing.space8)
         .padding(.vertical, Spacing.space4)
+        .background(.bar)
     }
 }
 
@@ -216,45 +212,37 @@ private struct ItemTile: View {
     @State private var showDetails = false
     @Environment(\.colorSchemeContrast) private var contrast
 
+    /// Click anywhere on the tile, or tab to its checkbox and press Space. The checkbox is
+    /// the accessible element, so VoiceOver reads "checkbox, checked".
     var body: some View {
-        Button(action: toggle) {
-            HStack(spacing: Spacing.space2) {
-                ProductIcon(bundleID: item.bundleID, asset: item.icon, fallback: item.symbol)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(item.name).font(.ds.headline)
-                    Text(item.summary).foregroundStyle(Color.ds.inkMuted)
-                    if let id = item.bundleID, NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) != nil {
-                        StatusLabel(.installed)
-                    }
-                }
-                Spacer(minLength: 0)
+        let installed = item.bundleID.map { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) != nil } ?? false
+        HStack(alignment: .top, spacing: Spacing.space2) {
+            ProductIcon(bundleID: item.bundleID, asset: item.icon, fallback: item.symbol)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.name).font(.ds.headline)
+                Text(item.summary).foregroundStyle(Color.ds.inkMuted)
+                if installed { StatusLabel(.installed) }
             }
-            .padding(Spacing.space4)
-            .padding(.bottom, item.packages.count > 1 ? Spacing.space4 : 0)
-            .frame(maxWidth: .infinity, minHeight: 88, maxHeight: .infinity)
-            .background(Color.ds.surface, in: RoundedRectangle(cornerRadius: Radius.lg))
-            .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(
-                isOn ? Color.ds.accentInk : contrast == .increased ? Color.ds.inkMuted : Color.ds.border,
-                lineWidth: isOn ? 2 : 1))
-            .contentShape(Rectangle())
+            .accessibilityHidden(true)
+            Spacer(minLength: 0)
+            Toggle(item.name, isOn: Binding(get: { isOn }, set: { _ in toggle() }))
+                .toggleStyle(.checkbox).labelsHidden()
+                .accessibilityHint(installed ? "\(item.summary). Installed" : item.summary)
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isOn ? .isSelected : [])
-        .overlay(alignment: .topTrailing) {
-            if isOn {
-                Image(systemName: "checkmark").font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(Color.ds.onAccent)
-                    .frame(width: 18, height: 18)
-                    .background(Color.ds.accent, in: Circle())
-                    .offset(x: 6, y: -6)
-                    .accessibilityHidden(true)
-            }
-        }
-        // Outside the tile button, so opening details doesn't tick the tile.
+        .padding(Spacing.space2 + Spacing.space1)
+        .padding(.bottom, item.packages.count > 1 ? Spacing.space4 : 0)
+        .frame(maxWidth: .infinity, minHeight: 64, maxHeight: .infinity, alignment: .topLeading)
+        .background(Color.ds.surface, in: RoundedRectangle(cornerRadius: Radius.lg))
+        .background(isOn ? Color.ds.accentInk.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: Radius.lg))
+        .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(
+            isOn ? Color.ds.accentInk : contrast == .increased ? Color.ds.inkMuted : Color.ds.border))
+        .contentShape(Rectangle())
+        .onTapGesture(perform: toggle)
+        // Outside the tap area's action, so opening details doesn't tick the tile.
         .overlay(alignment: .bottomTrailing) {
             if item.packages.count > 1 {
-                Button("Details") { showDetails = true }
-                    .buttonStyle(.plain).underline().foregroundStyle(Color.ds.accentInk).font(.ds.caption)
+                Button("Details…") { showDetails = true }
+                    .buttonStyle(.link).font(.ds.caption)
                     .padding(Spacing.space2)
                     .accessibilityLabel("Details: \(item.name)")
                     .popover(isPresented: $showDetails) { detailList }
