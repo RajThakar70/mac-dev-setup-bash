@@ -30,4 +30,5 @@
 - [x] Update CLT on its own first; macOS updates opt-in, no major upgrade (done 2026-12-04)
 - [ ] VM app run: tick macOS updates, check skip dialog and no macOS 27 (user)
 - [x] Remove Rosetta 2, Sublime Text, Lua and Heroku CLI (done 2026-12-04)
-- [ ] Review the full list of installed apps and tools (knowledge/notes/apps-review.md) (user)
+- [x] Review the full list of installed apps and tools (done 2026-12-04)
+- [ ] Decide on proposed AI tools and modern CLIs (apps-review.md sections 9-10) (user)
