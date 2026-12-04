@@ -932,7 +932,7 @@
      "id": "General UI/UX",
      "name": "General UI",
      "summary": "Panels, dialogs, smart quotes",
-     "info": "Changes system-wide interface defaults such as expanded save and print panels, smart-quote and auto-correct behaviour, and dialog options. They remove small annoyances that developers hit often. You can undo them in System Settings.",
+     "info": "Expands the save and print panels, turns off smart quotes, smart dashes and window restore, and sets the Mac to sleep after 60 minutes. Smart quotes break code you paste or type, so developers usually turn them off. It also needs your administrator password for a few settings.",
      "group": null,
      "packages": [
       "General UI/UX"
@@ -946,7 +946,7 @@
      "id": "Spotlight",
      "name": "Spotlight",
      "summary": "Search results and indexing",
-     "info": "Adjusts what Spotlight searches and indexes, and how results are ordered. It cuts noise in results and can stop indexing folders you don't need. Useful if Spotlight feels slow or cluttered.",
+     "info": "Changes the order of Spotlight results and turns off some result types, including web suggestions that would send your searches to Apple. It then rebuilds the search index, which can take a while and needs your administrator password. Pick it if you want quieter, more local search results.",
      "group": null,
      "packages": [
       "Spotlight"
@@ -960,7 +960,7 @@
      "id": "Time Machine",
      "name": "Time Machine",
      "summary": "Backup disk prompts",
-     "info": "Stops Time Machine from asking to use every new disk as a backup drive. It also tunes a few backup behaviours. Handy if you plug in external drives often.",
+     "info": "Stops macOS asking whether to use each new external drive as a Time Machine backup disk. Nothing else about your backups changes. Handy if you plug in drives often.",
      "group": null,
      "packages": [
       "Time Machine"
@@ -974,7 +974,7 @@
      "id": "Activity Monitor",
      "name": "Activity Monitor",
      "summary": "Process list and CPU Dock icon",
-     "info": "Makes Activity Monitor open on the main window, show all processes and display CPU use in its Dock icon. You spot a runaway process faster. Useful when you debug performance.",
+     "info": "Opens the main window at launch, lists all processes sorted by CPU use, and shows CPU load in the Dock icon. You can spot a runaway process quickly. Useful when you are chasing a performance problem.",
      "group": null,
      "packages": [
       "Activity Monitor"
@@ -988,7 +988,7 @@
      "id": "Trackpad, mouse, keyboard, Bluetooth accessories, and input",
      "name": "Input",
      "summary": "Natural scrolling, fast key repeat",
-     "info": "Sets input options such as natural scrolling, a faster key repeat rate, tap to click and full keyboard access. Fast key repeat especially helps when editing code. All of these can be changed back in System Settings.",
+     "info": "Turns on natural scrolling and full keyboard access, sets a very fast key repeat, and turns off press-and-hold and auto-correct. Fast key repeat helps when moving around in an editor. It also sets the language to English and units to inches.",
      "group": null,
      "packages": [
       "Trackpad, mouse, keyboard, Bluetooth accessories, and input"
@@ -1002,7 +1002,7 @@
      "id": "Screen",
      "name": "Screen",
      "summary": "Screenshots, password on wake",
-     "info": "Sets where screenshots are saved and their format, and asks for a password right after sleep or the screen saver. It keeps your Desktop tidy and your Mac locked when you step away. Good for a shared or travel Mac.",
+     "info": "Asks for your password as soon as the Mac sleeps or the screen saver starts. Screenshots go to ~/Pictures/Screenshots without a window shadow, and font smoothing is turned on. It keeps your Desktop tidy and your Mac locked when you walk away.",
      "group": null,
      "packages": [
       "Screen"
@@ -1016,7 +1016,7 @@
      "id": "Finder",
      "name": "Finder",
      "summary": "Hidden files, path bar",
-     "info": "Shows hidden files, the path bar, the status bar and all file extensions, and sets sensible defaults for new windows. Developers need to see dotfiles and full paths. Finder restarts to apply them.",
+     "info": "Shows hidden files, all file extensions, the path bar and the status bar, and uses list view in every window. New windows open on your Desktop and searches start in the current folder. Developers need to see dotfiles and full paths.",
      "group": null,
      "packages": [
       "Finder"
@@ -1030,7 +1030,7 @@
      "id": "Dock, Dashboard, and hot corners",
      "name": "Dock",
      "summary": "Auto-hide, indicators and Spaces",
-     "info": "Sets the Dock to auto-hide, shows indicators for running apps, and tunes Spaces and hot corners. It frees screen space and speeds up window switching. You can revert it in System Settings.",
+     "info": "Hides the Dock until you point at it, shows a dot under running apps, and stops Spaces from rearranging themselves. Mission Control also stops grouping windows by app. The result is more screen space and a more predictable window layout.",
      "group": null,
      "packages": [
       "Dock, Dashboard, and hot corners"
@@ -1044,7 +1044,7 @@
      "id": "Terminal & Ghostty",
      "name": "Terminal & Ghostty",
      "summary": "Dracula profiles and UTF-8",
-     "info": "Installs the Dracula colour profiles for Terminal and Ghostty and sets UTF-8 as the encoding. Your terminals share one theme and show characters correctly. Apply it if you use either app.",
+     "info": "Adds the Dracula colour profile to Terminal.app, sets Ghostty to its built-in Dracula theme, and uses Fira Code or JetBrains Mono if installed. Terminal.app also becomes UTF-8 only. Both terminals then share one look.",
      "group": null,
      "packages": [
       "Terminal & Ghostty"
@@ -1058,7 +1058,7 @@
      "id": "Editors",
      "name": "Editors",
      "summary": "Dracula in VS Code and Vim",
-     "info": "Applies the Dracula theme to VS Code and Vim, so both editors match your terminal. It changes only theme settings. Skip it if you prefer another colour scheme.",
+     "info": "Applies the Dracula theme and your coding font (Fira Code, else JetBrains Mono) in VS Code and Vim, for the editors that are installed. Only the theme and font settings change; the rest of your config stays. Skip it if you prefer another colour scheme.",
      "group": null,
      "packages": [
       "Editors"
@@ -1072,7 +1072,7 @@
      "id": "Google Chrome",
      "name": "Chrome",
      "summary": "Gestures and print dialog",
-     "info": "Sets Chrome options such as swipe gestures for back and forward and the system print dialog. Small tweaks that make everyday browsing smoother. Only matters if you use Chrome.",
+     "info": "Turns off the trackpad and Magic Mouse swipe-to-go-back gesture, which is easy to trigger by accident. It also uses the system print dialog, expanded, and allows installing user scripts from GitHub Gist. Only matters if you use Chrome.",
      "group": null,
      "packages": [
       "Google Chrome"

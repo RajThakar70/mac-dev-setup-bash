@@ -195,30 +195,32 @@ private struct ItemTile: View {
     let isOn: Bool
     let toggle: () -> Void
     @State private var showDetails = false
+    @FocusState private var focused: Bool
     @Environment(\.colorSchemeContrast) private var contrast
 
-    /// Click anywhere on the tile, or tab to its checkbox and press Space. The checkbox is
-    /// the accessible element, so VoiceOver reads "checkbox, checked".
+    /// Click anywhere on the tile, or tab to it and press Space. An invisible checkbox is the
+    /// focusable, accessible toggle (VoiceOver reads "checkbox, checked") and the tile draws
+    /// the focus ring; the ⓘ button is a separate accessible element.
     var body: some View {
         let installed = item.bundleID.map { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) != nil } ?? false
         HStack(alignment: .top, spacing: Spacing.space2) {
             ProductIcon(bundleID: item.bundleID, asset: item.icon, fallback: item.symbol)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: Spacing.space1) {
-                    Text(item.name).font(.ds.headline)
+                    Text(item.name).font(.ds.headline).accessibilityHidden(true)
                     // A Button, so clicking it doesn't reach the tile's tap gesture.
                     InfoButton(title: item.name, text: item.info)
                 }
-                Text(item.summary).foregroundStyle(Color.ds.inkMuted)
-                if installed { StatusLabel(.installed) }
+                Text(item.summary).foregroundStyle(Color.ds.inkMuted).accessibilityHidden(true)
+                if installed { StatusLabel(.installed).accessibilityHidden(true) }
             }
-            .accessibilityHidden(true)
             Spacer(minLength: 0)
             // RoundTick is the visible mark; the invisible checkbox stays the one accessible toggle.
             ZStack {
                 RoundTick(isOn: isOn).accessibilityHidden(true)
                 Toggle(item.name, isOn: Binding(get: { isOn }, set: { _ in toggle() }))
                     .toggleStyle(.checkbox).labelsHidden().opacity(0).allowsHitTesting(false)
+                    .focused($focused)
                     .accessibilityHint(installed ? "\(item.summary). Installed" : item.summary)
             }
         }
@@ -230,6 +232,7 @@ private struct ItemTile: View {
             let shape = RoundedRectangle(cornerRadius: Radius.lg)
             if isOn { shape.strokeBorder(LinearGradient.dsAccent, lineWidth: 2) }
             else { shape.strokeBorder(contrast == .increased ? Color.ds.inkMuted : Color.ds.border) }
+            if focused { shape.inset(by: -3).stroke(Color.accentColor, lineWidth: 2) }
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: toggle)
