@@ -19,3 +19,4 @@
 - Option tiles: the checkbox is the accessible element (VoiceOver reads one checkbox per tile); clicking the tile body also toggles. Selected tiles get an `accent-ink` 8% tint and 1pt border.
 - Offscreen screen renders (`TEST_RUNNER_SCREENS_DIR`) draw the sidebar selection black and controls inactive; check the sidebar in the real app.
 - `ui-ux-pro-max` skill is installed for this project in `.claude/skills/` (untracked). Its `--design-system` output is web-oriented; use `--stack swiftui` and `--domain ux` searches.
+- Tools page groups, in order: Apps, AI tools, Fonts, Languages, Command line, Security and CTF. Groups are drawn from consecutive items, so keep each group together in `catalog.json`. Bundle IDs come from the cask's zap/quit data (ChatGPT is `com.openai.codex`).

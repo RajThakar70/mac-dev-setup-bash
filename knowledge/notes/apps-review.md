@@ -2,7 +2,7 @@
 
 Everything the setup installs or copies, except macOS settings (see [macos-review.md](macos-review.md)). Rosetta 2, Sublime Text, Lua and Heroku CLI are already gone.
 
-**Status:** sections 1–8 were reviewed and applied on 2026-12-04, except the questions in section 9. Section 10 lists new tools to consider.
+**Status:** all sections reviewed and applied on 2026-12-04. Ghostty replaced iTerm2 (faster, plain-text config; iTerm2 only wins on tmux -CC and scripting).
 
 **How to review:** write keep, remove, or a change in the last column.
 

@@ -31,4 +31,5 @@
 - [ ] VM app run: tick macOS updates, check skip dialog and no macOS 27 (user)
 - [x] Remove Rosetta 2, Sublime Text, Lua and Heroku CLI (done 2026-12-04)
 - [x] Review the full list of installed apps and tools (done 2026-12-04)
-- [ ] Decide on proposed AI tools and modern CLIs (apps-review.md sections 9-10) (user)
+- [x] Decide on and add proposed AI tools and modern CLIs (done 2026-12-04)
+- [ ] VM run: new Brewfile items and the Ghostty Dracula setup (user)

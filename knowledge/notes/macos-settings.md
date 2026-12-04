@@ -108,14 +108,14 @@ Refer to a setting by its number when asking for a change. Update this file with
 | 9.9 | Spaces keep their order | |
 | 9.10 | Auto-hide the Dock | |
 
-## 12. Terminal and iTerm 2 (app: on)
+## 12. Terminal and Ghostty (app: on)
 
 | No. | Change | Flags |
 | --- | --- | --- |
 | 12.1 | Terminal uses UTF-8 only | |
 | 12.2 | Import the Dracula profile (`init/Dracula.terminal`) and make it the default; with a coding font installed, set it at 13 pt (AppleScript; opens and closes windows) | [review] asks for automation permission; [unverified] re-import when a Dracula profile already exists |
-| 12.3 | iTerm2: Dracula Dynamic Profile with the coding font (Menlo without one) and ligatures, made the default profile | [unverified] |
-| 12.4 | iTerm: no quit prompt | |
+| 12.3 | Ghostty: `theme = Dracula` (built-in theme) and `font-family` set to the coding font in `~/.config/ghostty/config`; other lines kept, old file saved as `.bak` | [unverified] |
+| 12.4 | Ghostty: no prompt when closing a window (`confirm-close-surface = false`) | |
 
 ## 12b. Editors (app: on)
 
