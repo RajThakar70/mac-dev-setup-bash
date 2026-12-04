@@ -32,4 +32,4 @@
 - [x] Remove Rosetta 2, Sublime Text, Lua and Heroku CLI (done 2026-12-04)
 - [x] Review the full list of installed apps and tools (done 2026-12-04)
 - [x] Decide on and add proposed AI tools and modern CLIs (done 2026-12-04)
-- [ ] VM run: new Brewfile items and the Ghostty Dracula setup (user)
+- [ ] VM run: new Brewfile items and the Ghostty Dracula setup, and the AI toolbox list (user)

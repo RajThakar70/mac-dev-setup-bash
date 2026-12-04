@@ -26,7 +26,7 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 | --- | --- |
 | `bootstrap` | Copies the dotfiles into `~`. Replaced files are backed up to `~/.dotfiles-backup/<time>/`. Legacy files (`.aws/`, `.s3cfg`, `.mrjob.conf`, `.curlrc`, `.gvimrc`, `.hgignore`, `bin/bash`) and the repo's own `.gitignore` stay in the repo. |
 | `osxprep` | Xcode Command Line Tools, then macOS updates (opt-in). |
-| `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. |
+| `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. Then runs [`bin/toolbox`](bin/toolbox), which lists what Homebrew installed for AI tools (Claude Code, Codex, Copilot CLI); run `toolbox` again after installing things by hand. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
 | `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
 | `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock, plus the Dracula theme with Fira Code (or JetBrains Mono) in Terminal, Ghostty, VS Code and Vim. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
