@@ -29,7 +29,7 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 | `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
 | `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
-| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
+| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock, plus the Dracula theme with Fira Code (or JetBrains Mono) in Terminal, iTerm2, VS Code, Sublime Text and Vim. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
 | `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). With `--only`, old versions aren't cleaned up. |
 
 Item names for `--only` are listed at the top of the files in [`scripts/`](scripts). `--only` takes one step at a time; with `bash` or `zsh` it still sets the `DEFAULT_SHELL` login shell.
@@ -38,7 +38,7 @@ Item names for `--only` are listed at the top of the files in [`scripts/`](scrip
 
 Shell files: `.exports`, `.aliases` and `.functions` are shared by both shells.
 Bash uses `.bash_profile` / `.bashrc` / `.bash_prompt`; zsh uses `.zprofile` /
-`.zshrc` / `.zsh_prompt` (the same Solarized prompt). Put machine-specific
+`.zshrc` / `.zsh_prompt` (the same Dracula prompt). Put machine-specific
 settings in `~/.extra` (both shells) or `~/.zshrc.local`.
 
 Testing: `tests/smoke.sh` runs locally on macOS or Linux. The GitHub Actions
@@ -367,7 +367,7 @@ Once you reach the downloads page, search for "command line tools", and download
 
 When setting up a new Mac, you may want to install [Homebrew](http://brew.sh/), a package manager that simplifies installing and updating applications or libraries.
 
-Some of the apps installed by the `brew.sh` script include: Chrome, Firefox, Sublime Text, Atom, Dropbox, Evernote, Skype, Slack, Alfred, VirtualBox, Vagrant, Docker, etc.  **For a full listing of installed formulae and apps, refer to the commented [brew.sh source file](https://github.com/donnemartin/dev-setup/blob/master/brew.sh) directly and tweak it to suit your needs.**
+Some of the apps installed by the `brew.sh` script include: Chrome, Sublime Text, Atom, Dropbox, Evernote, Skype, Slack, VirtualBox, Vagrant, Docker, etc.  **For a full listing of installed formulae and apps, refer to the commented [brew.sh source file](https://github.com/donnemartin/dev-setup/blob/master/brew.sh) directly and tweak it to suit your needs.**
 
 Run the `brew.sh` script:
 

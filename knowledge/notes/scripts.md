@@ -10,5 +10,6 @@
 - Shells and zsh plugins are installed by `scripts/shell.sh` only, not listed in `Brewfile` (so `brew bundle cleanup` reports them as unlisted).
 - `brew` and `datastores` share `brew_update` (honours `SKIP_BREW_UPDATE`) and `brew_cleanup` (skipped when `ONLY` is set).
 - Run downloaded installers with `remote_script` (never `run ... "$(curl ...)"`, which downloads even in a dry run).
-- `scripts/macos.sh` sections are ordered by family (listed in its header). They share no settings keys or variables, so order only affects reading.
+- `scripts/macos.sh` sections are ordered by family (listed in its header). They share no settings keys or variables, so order only affects reading. A section that needs the coding font calls `theme_font` itself, because a section can run alone.
+- Dracula: theme files live in `init/` (`Dracula.terminal`, `Dracula.iterm.json` with a `__FONT__` placeholder, `Dracula.sublime-color-scheme`). Editor settings are merged with `json_set` (needs python3). `init/Solarized*` and `.vim/colors/solarized.vim` are no longer used.
 - Use [the macOS settings inventory](macos-settings.md) for section choices and [the macOS 27 review](macos-review.md) for compatibility.

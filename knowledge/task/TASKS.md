@@ -21,4 +21,8 @@
 - [x] Finish the refactor: shared step mapping in the app, macos.sh sections by family (done 2026-11-29)
 - [x] Detailed overview of what macos.sh changes (done 2026-11-29)
 - [x] Review and update the macOS settings for macOS 27, with a font and Dracula design (done 2026-11-29)
-- [ ] Fira Code / JetBrains Mono option and Dracula theme (approve design, then build)
+- [x] Fira Code / JetBrains Mono option and Dracula theme (approve design, then build) (done 2026-12-04)
+
+## 2026-12-04
+- [x] Apply the macOS 27 review decisions to macos.sh (done 2026-12-04)
+- [ ] VM run of the Dracula and font setup (user)

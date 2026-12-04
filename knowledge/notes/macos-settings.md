@@ -113,9 +113,19 @@ Refer to a setting by its number when asking for a change. Update this file with
 | No. | Change | Flags |
 | --- | --- | --- |
 | 12.1 | Terminal uses UTF-8 only | |
-| 12.2 | Import "Solarized Dark xterm-256color" and make it the default (AppleScript; opens and closes windows) | [review] asks for automation permission |
-| 12.3 | Open iTerm if installed and import Solarized Dark colours (not made default) | [review] |
+| 12.2 | Import the Dracula profile (`init/Dracula.terminal`) and make it the default; with a coding font installed, set it at 13 pt (AppleScript; opens and closes windows) | [review] asks for automation permission; [unverified] re-import when a Dracula profile already exists |
+| 12.3 | iTerm2: Dracula Dynamic Profile with the coding font (Menlo without one) and ligatures, made the default profile | [unverified] |
 | 12.4 | iTerm: no quit prompt | |
+
+## 12b. Editors (app: on)
+
+The section ID is `Editors`. The font is Fira Code if installed, else JetBrains Mono, else unchanged. Only the keys listed change; a settings file it can't parse is left alone, and the old file is kept as `.bak`.
+
+| No. | Change | Flags |
+| --- | --- | --- |
+| 12b.1 | VS Code (if installed): Dracula extension, `workbench.colorTheme`, `editor.fontFamily`, `terminal.integrated.fontFamily` | |
+| 12b.2 | Sublime Text (if installed): Dracula colour scheme in `Packages/User`, `color_scheme`, `font_face` | |
+| 12b.3 | Vim: clone or update Dracula in `~/.vim/pack/themes/start/dracula`; the repo `.vimrc` turns it on | |
 
 ## 13. TextEdit (app: no)
 
