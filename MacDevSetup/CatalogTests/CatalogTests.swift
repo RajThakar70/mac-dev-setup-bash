@@ -20,6 +20,14 @@ final class CatalogTests: XCTestCase {
         }
     }
 
+    func testEveryItemHasInfo() throws {
+        for item in try Catalog.load().steps.flatMap(\.items) {
+            XCTAssertGreaterThanOrEqual(item.info.count, 60, item.id)
+            XCTAssertTrue(item.info.hasSuffix("."), item.id)
+            XCTAssertNotEqual(item.info, item.summary, item.id)
+        }
+    }
+
     func testPackagesAreAcceptedByTheScripts() throws {
         let brewfile = try text("Brewfile"), shell = try text("scripts/shell.sh")
         let install = try text("scripts/install.sh"), macos = try text("scripts/macos.sh")

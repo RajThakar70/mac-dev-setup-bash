@@ -204,23 +204,33 @@ private struct ItemTile: View {
         HStack(alignment: .top, spacing: Spacing.space2) {
             ProductIcon(bundleID: item.bundleID, asset: item.icon, fallback: item.symbol)
             VStack(alignment: .leading, spacing: 2) {
-                Text(item.name).font(.ds.headline)
+                HStack(spacing: Spacing.space1) {
+                    Text(item.name).font(.ds.headline)
+                    // A Button, so clicking it doesn't reach the tile's tap gesture.
+                    InfoButton(title: item.name, text: item.info)
+                }
                 Text(item.summary).foregroundStyle(Color.ds.inkMuted)
                 if installed { StatusLabel(.installed) }
             }
             .accessibilityHidden(true)
             Spacer(minLength: 0)
-            Toggle(item.name, isOn: Binding(get: { isOn }, set: { _ in toggle() }))
-                .toggleStyle(.checkbox).labelsHidden()
-                .accessibilityHint(installed ? "\(item.summary). Installed" : item.summary)
+            // RoundTick is the visible mark; the invisible checkbox stays the one accessible toggle.
+            ZStack {
+                RoundTick(isOn: isOn).accessibilityHidden(true)
+                Toggle(item.name, isOn: Binding(get: { isOn }, set: { _ in toggle() }))
+                    .toggleStyle(.checkbox).labelsHidden().opacity(0).allowsHitTesting(false)
+                    .accessibilityHint(installed ? "\(item.summary). Installed" : item.summary)
+            }
         }
         .padding(Spacing.space2 + Spacing.space1)
         .padding(.bottom, item.packages.count > 1 ? Spacing.space4 : 0)
         .frame(maxWidth: .infinity, minHeight: 64, maxHeight: .infinity, alignment: .topLeading)
         .background(Color.ds.surface, in: RoundedRectangle(cornerRadius: Radius.lg))
-        .background(isOn ? Color.ds.accentInk.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: Radius.lg))
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(
-            isOn ? Color.ds.accentInk : contrast == .increased ? Color.ds.inkMuted : Color.ds.border))
+        .overlay {
+            let shape = RoundedRectangle(cornerRadius: Radius.lg)
+            if isOn { shape.strokeBorder(LinearGradient.dsAccent, lineWidth: 2) }
+            else { shape.strokeBorder(contrast == .increased ? Color.ds.inkMuted : Color.ds.border) }
+        }
         .contentShape(Rectangle())
         .onTapGesture(perform: toggle)
         // Outside the tap area's action, so opening details doesn't tick the tile.

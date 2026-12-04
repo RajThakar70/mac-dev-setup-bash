@@ -9,6 +9,7 @@
      "id": "bootstrap",
      "name": "Copy dotfiles",
      "summary": "Replaced files are backed up to ~/.dotfiles-backup/",
+     "info": "Copies this repo's dotfiles (shell config, git config, editor settings) into your home folder. Any file it replaces is first saved to ~/.dotfiles-backup/, so you can get it back. Do this first so the other tools find their config.",
      "group": null,
      "packages": [
       "bootstrap"
@@ -22,6 +23,7 @@
      "id": "xcode",
      "name": "Command Line Tools",
      "summary": "Needed by Homebrew",
+     "info": "Apple's Command Line Tools: git, clang, make and other build basics. Homebrew needs them to install anything, so keep this ticked unless they are already installed.",
      "group": null,
      "packages": [
       "xcode"
@@ -35,6 +37,7 @@
      "id": "updates",
      "name": "macOS updates",
      "summary": "Same major macOS only; big download, may restart",
+     "info": "Installs pending updates for the macOS version you already run; it never jumps to a new major release. The download is large and the Mac may restart, so tick it only when you have time.",
      "group": null,
      "packages": [
       "updates"
@@ -56,6 +59,7 @@
      "id": "zsh",
      "name": "zsh + Oh My Zsh",
      "summary": "Apple’s /bin/zsh with plugins",
+     "info": "Uses Apple's built-in zsh as your login shell and adds Oh My Zsh with a few plugins. It is the macOS default, so it works with no extra setup. Pick this if you want the usual Mac terminal experience with nicer prompts and completion.",
      "group": null,
      "packages": [
       "zsh"
@@ -69,6 +73,7 @@
      "id": "bash",
      "name": "Bash 5",
      "summary": "Homebrew’s Bash, not Apple’s 3.2",
+     "info": "Installs a current Bash from Homebrew and makes it your login shell. macOS ships Bash 3.2 from 2007, which lacks many modern features. Pick this if your scripts and habits are Bash-based.",
      "group": null,
      "packages": [
       "bash"
@@ -90,6 +95,7 @@
      "id": "oh-my-zsh",
      "name": "Oh My Zsh",
      "summary": "Framework and themes",
+     "info": "A framework that organises zsh config into plugins and themes. It gives you a git-aware prompt and handy aliases out of the box. The other zsh add-ons here build on it.",
      "group": null,
      "packages": [
       "oh-my-zsh"
@@ -103,6 +109,7 @@
      "id": "zsh-completions",
      "name": "Completions",
      "summary": "More tab completions",
+     "info": "Extra tab-completion definitions for many command-line tools. With them, pressing Tab completes flags and sub-commands for tools zsh doesn't know by default. Handy when you use lots of CLIs.",
      "group": null,
      "packages": [
       "zsh-completions"
@@ -116,6 +123,7 @@
      "id": "zsh-autosuggestions",
      "name": "Autosuggestions",
      "summary": "Suggests from history",
+     "info": "Shows a faded suggestion as you type, taken from your command history. Press the right arrow to accept it. It saves retyping long commands you ran before.",
      "group": null,
      "packages": [
       "zsh-autosuggestions"
@@ -129,6 +137,7 @@
      "id": "zsh-syntax-highlighting",
      "name": "Syntax highlighting",
      "summary": "Colours commands as you type",
+     "info": "Colours what you type: valid commands in one colour, typos and missing programs in another. You see a mistake before you press Enter. It adds a small delay on very long lines.",
      "group": null,
      "packages": [
       "zsh-syntax-highlighting"
@@ -150,6 +159,7 @@
      "id": "bash",
      "name": "Bash 5",
      "summary": "Added to /etc/shells",
+     "info": "Installs Homebrew's Bash 5 and adds it to /etc/shells so macOS accepts it as a login shell. Apple's own Bash is version 3.2 and cannot run newer scripts. You need this if you want to use Bash day to day.",
      "group": null,
      "packages": [
       "bash"
@@ -163,6 +173,7 @@
      "id": "bash-completion@2",
      "name": "bash-completion@2",
      "summary": "Tab completion",
+     "info": "Tab completion for commands, flags and file names in Bash. Without it Bash only completes file names. It makes tools like git, ssh and brew much quicker to use.",
      "group": null,
      "packages": [
       "bash-completion@2"
@@ -184,6 +195,7 @@
      "id": "ghostty",
      "name": "Ghostty",
      "summary": "Terminal",
+     "info": "A fast, GPU-accelerated terminal emulator with native macOS windows and tabs. It is configured with a plain text file. Pick it if you want a lightweight terminal that feels like a Mac app.",
      "group": "Apps",
      "packages": [
       "ghostty"
@@ -197,6 +209,7 @@
      "id": "warp",
      "name": "Warp",
      "summary": "Terminal with AI agents",
+     "info": "A terminal that groups each command with its output into blocks and has built-in AI help. You need an account to use it. Pick it if you like a more editor-like terminal.",
      "group": "Apps",
      "packages": [
       "warp"
@@ -210,6 +223,7 @@
      "id": "visual-studio-code",
      "name": "Visual Studio Code",
      "summary": "Editor",
+     "info": "Microsoft's free code editor, with a large extension library for almost every language. It runs on any project without setup. A solid default editor if you have no strong preference.",
      "group": "Apps",
      "packages": [
       "visual-studio-code"
@@ -223,6 +237,7 @@
      "id": "cursor",
      "name": "Cursor",
      "summary": "AI code editor",
+     "info": "A code editor based on VS Code with AI chat and edits built in. Your VS Code extensions and settings carry over. Pick it if you want AI help inside the editor.",
      "group": "Apps",
      "packages": [
       "cursor"
@@ -236,6 +251,7 @@
      "id": "kiro",
      "name": "Kiro",
      "summary": "Agent IDE by Amazon",
+     "info": "Amazon's IDE built around AI agents that work from written specs. It is based on VS Code, so it looks familiar. Try it if you want an agent to plan and carry out larger tasks.",
      "group": "Apps",
      "packages": [
       "kiro"
@@ -249,6 +265,7 @@
      "id": "antigravity",
      "name": "Antigravity",
      "summary": "Agent IDE by Google",
+     "info": "Google's agent-first IDE, where AI agents can edit code, run commands and test in a browser. It is based on VS Code. Try it if you want to hand multi-step tasks to an agent.",
      "group": "Apps",
      "packages": [
       "antigravity"
@@ -262,6 +279,7 @@
      "id": "claude",
      "name": "Claude",
      "summary": "Claude Desktop",
+     "info": "Anthropic's Claude desktop app for chat on your Mac. It can read files and use connected tools. Install it if you want an AI assistant outside the terminal.",
      "group": "Apps",
      "packages": [
       "claude"
@@ -275,6 +293,7 @@
      "id": "chatgpt",
      "name": "ChatGPT",
      "summary": "OpenAI's app, with Codex",
+     "info": "OpenAI's ChatGPT desktop app, which also includes Codex for coding tasks. You sign in with an OpenAI account. Install it if you use ChatGPT regularly.",
      "group": "Apps",
      "packages": [
       "chatgpt"
@@ -288,6 +307,7 @@
      "id": "obsidian",
      "name": "Obsidian",
      "summary": "Markdown notes",
+     "info": "A notes app that stores plain Markdown files in a folder on your disk. Notes link to each other, and you keep full ownership of the files. Good for documentation and personal knowledge notes.",
      "group": "Apps",
      "packages": [
       "obsidian"
@@ -301,6 +321,7 @@
      "id": "syntax-highlight",
      "name": "Quick Look plugins",
      "summary": "Preview code, Markdown, video, apps",
+     "info": "Quick Look plugins that let you press Space in Finder to preview source code, Markdown, more video formats and app bundles. Without them Finder shows plain text or nothing. Install them if you browse code in Finder.",
      "group": "Apps",
      "packages": [
       "syntax-highlight",
@@ -317,6 +338,7 @@
      "id": "docker-desktop",
      "name": "Docker Desktop",
      "summary": "Off in the Brewfile",
+     "info": "Docker's desktop app, which runs containers in a Linux VM with a GUI. It is commented out in the Brewfile because it is large and needs a licence for some companies. Tick it only if you want the official app instead of Colima.",
      "group": "Apps",
      "packages": [
       "docker-desktop"
@@ -330,6 +352,7 @@
      "id": "google-chrome",
      "name": "Google Chrome",
      "summary": "Off in the Brewfile",
+     "info": "Google's web browser, commented out in the Brewfile by default. Developers often keep it for DevTools and for testing sites. Tick it if Safari isn't enough for your work.",
      "group": "Apps",
      "packages": [
       "google-chrome"
@@ -343,6 +366,7 @@
      "id": "claude-code",
      "name": "Claude Code",
      "summary": "Anthropic's coding agent",
+     "info": "Anthropic's coding agent that runs in your terminal. It reads your project, edits files and runs commands while you review. Install it to get AI help directly in a repo.",
      "group": "AI tools",
      "packages": [
       "claude-code"
@@ -356,6 +380,7 @@
      "id": "codex",
      "name": "Codex CLI",
      "summary": "OpenAI's coding agent",
+     "info": "OpenAI's coding agent for the terminal. It works on a repo, edits files and runs commands with your approval. Install it if you want OpenAI's models for coding.",
      "group": "AI tools",
      "packages": [
       "codex"
@@ -369,6 +394,7 @@
      "id": "copilot-cli",
      "name": "Copilot CLI",
      "summary": "GitHub Copilot's coding agent",
+     "info": "GitHub Copilot in the terminal: it can explain commands, suggest them and work on a repo. It needs a Copilot subscription. Install it if you already use Copilot.",
      "group": "AI tools",
      "packages": [
       "copilot-cli"
@@ -382,6 +408,7 @@
      "id": "antigravity-cli",
      "name": "Antigravity CLI",
      "summary": "Google's agent CLI",
+     "info": "The command-line version of Google's Antigravity agent. It lets you run its agent from the terminal without the IDE. Install it if you use Antigravity or Gemini models.",
      "group": "AI tools",
      "packages": [
       "antigravity-cli"
@@ -395,6 +422,7 @@
      "id": "opencode",
      "name": "OpenCode",
      "summary": "Open-source coding agent",
+     "info": "An open-source coding agent for the terminal that works with many model providers. You bring your own API keys or local models. Pick it if you don't want to be tied to one vendor.",
      "group": "AI tools",
      "packages": [
       "opencode"
@@ -408,6 +436,7 @@
      "id": "qwen-code",
      "name": "Qwen Code",
      "summary": "Qwen's agent CLI",
+     "info": "A terminal coding agent made by the Qwen team at Alibaba, tuned for Qwen models. It can use hosted or local models. Try it if you want to use Qwen for coding.",
      "group": "AI tools",
      "packages": [
       "qwen-code"
@@ -421,6 +450,7 @@
      "id": "llm",
      "name": "llm",
      "summary": "One CLI for many models",
+     "info": "Simon Willison's command-line tool for talking to language models from many providers. It logs every prompt to a local database and works in shell pipes. Handy for scripts and quick experiments.",
      "group": "AI tools",
      "packages": [
       "llm"
@@ -434,6 +464,7 @@
      "id": "ollama-app",
      "name": "Ollama",
      "summary": "Run local models",
+     "info": "The Ollama app runs open-weight language models on your Mac and serves them on a local API. Pulling a model is a single command. Install it to try models offline without sending data out.",
      "group": "AI tools",
      "packages": [
       "ollama-app"
@@ -447,6 +478,7 @@
      "id": "llama.cpp",
      "name": "llama.cpp",
      "summary": "Local model engine",
+     "info": "A C++ engine that runs language models efficiently on your own machine, including Apple Silicon. Many other local-model tools are built on it. Pick it if you want direct control over local inference.",
      "group": "AI tools",
      "packages": [
       "llama.cpp"
@@ -460,6 +492,7 @@
      "id": "mlx-lm",
      "name": "MLX LM",
      "summary": "Run models with Apple's MLX",
+     "info": "Apple's MLX library for running and fine-tuning language models on Apple Silicon. It uses the Mac's unified memory well. Pick it if you want fast local models on an M-series Mac.",
      "group": "AI tools",
      "packages": [
       "mlx-lm"
@@ -473,6 +506,7 @@
      "id": "hf",
      "name": "Hugging Face CLI",
      "summary": "Download models and datasets",
+     "info": "The Hugging Face command-line tool. It downloads models and datasets, and uploads your own. You need it to fetch most open models from the Hub.",
      "group": "AI tools",
      "packages": [
       "hf"
@@ -486,6 +520,7 @@
      "id": "lm-studio",
      "name": "LM Studio",
      "summary": "Local models with a GUI",
+     "info": "A desktop app for finding, downloading and chatting with local models, with no terminal needed. It can also serve a local API. Pick it if you want a friendly way to try local models.",
      "group": "AI tools",
      "packages": [
       "lm-studio"
@@ -499,6 +534,7 @@
      "id": "font-fira-code",
      "name": "Fira Code",
      "summary": "Coding font with ligatures; Dracula preset",
+     "info": "A monospaced coding font that turns sequences like -> and != into single symbols. The terminal and editor presets here use it first. Install it for the intended look.",
      "group": "Fonts",
      "packages": [
       "font-fira-code"
@@ -512,6 +548,7 @@
      "id": "font-jetbrains-mono",
      "name": "JetBrains Mono",
      "summary": "Coding font; used when Fira Code isn't installed",
+     "info": "A monospaced coding font designed for long reading sessions, with clear letter shapes. The presets fall back to it when Fira Code isn't installed. Install it as a second option.",
      "group": "Fonts",
      "packages": [
       "font-jetbrains-mono"
@@ -525,6 +562,7 @@
      "id": "python",
      "name": "Python",
      "summary": "Latest Python 3",
+     "info": "The latest Python 3 from Homebrew. macOS no longer ships a usable Python for development. You need it for scripts and for most data and AI tooling.",
      "group": "Languages",
      "packages": [
       "python"
@@ -538,6 +576,7 @@
      "id": "node",
      "name": "Node.js",
      "summary": "JavaScript runtime",
+     "info": "The Node.js JavaScript runtime, with npm. It runs JavaScript outside a browser and is needed by most web tooling. Install it for web projects and many CLI tools.",
      "group": "Languages",
      "packages": [
       "node"
@@ -551,6 +590,7 @@
      "id": "uv",
      "name": "uv",
      "summary": "Python packages and tools",
+     "info": "A very fast Python package and project manager that replaces pip and virtualenv for most uses. It installs Python versions and command-line tools too. Pick it for quicker, cleaner Python setups.",
      "group": "Languages",
      "packages": [
       "uv"
@@ -564,6 +604,7 @@
      "id": "git",
      "name": "Git",
      "summary": "With git-lfs, git-extras, git-flow",
+     "info": "Git for version control, plus git-lfs for large files, git-extras for useful helper commands and git-flow-next for branching workflows. Homebrew's version is newer than Apple's. Install it for any code work.",
      "group": "Command line",
      "packages": [
       "git",
@@ -580,6 +621,7 @@
      "id": "gh",
      "name": "GitHub CLI",
      "summary": "gh",
+     "info": "GitHub's official command-line tool. It opens pull requests, checks issues and handles authentication from the terminal. Install it if you work with GitHub.",
      "group": "Command line",
      "packages": [
       "gh"
@@ -593,6 +635,7 @@
      "id": "docker",
      "name": "Docker CLI",
      "summary": "Container commands",
+     "info": "The Docker command-line client only, without the desktop app. It needs a runtime such as Colima to talk to. Install it with Colima for a light container setup.",
      "group": "Command line",
      "packages": [
       "docker"
@@ -606,6 +649,7 @@
      "id": "colima",
      "name": "Colima",
      "summary": "Lightweight Docker runtime",
+     "info": "A small tool that runs a Linux VM so Docker commands work on your Mac. It is lighter than Docker Desktop and has no licence limits. Pair it with the Docker CLI.",
      "group": "Command line",
      "packages": [
       "colima"
@@ -619,6 +663,7 @@
      "id": "vim",
      "name": "Vim",
      "summary": "Newer than macOS ships",
+     "info": "A newer Vim than the one macOS ships. It is a fast terminal editor, handy for quick edits over SSH. Install it if you use Vim or edit files in the terminal.",
      "group": "Command line",
      "packages": [
       "vim"
@@ -632,6 +677,7 @@
      "id": "coreutils",
      "name": "GNU tools",
      "summary": "coreutils, findutils, sed, grep, wget",
+     "info": "GNU versions of common tools: coreutils, findutils, sed, grep, plus wget and moreutils. The ones macOS ships are BSD versions with different flags. Install them so Linux-style scripts behave the same here.",
      "group": "Command line",
      "packages": [
       "coreutils",
@@ -650,6 +696,7 @@
      "id": "shellcheck",
      "name": "ShellCheck",
      "summary": "Lints shell scripts",
+     "info": "A linter that finds bugs and bad habits in shell scripts. It explains each warning and how to fix it. Install it if you write Bash or sh.",
      "group": "Command line",
      "packages": [
       "shellcheck"
@@ -663,6 +710,7 @@
      "id": "imagemagick",
      "name": "ImageMagick",
      "summary": "Image conversion",
+     "info": "A command-line toolkit for converting, resizing and editing images in many formats. It is useful in scripts and build steps. Install it if you handle images in bulk.",
      "group": "Command line",
      "packages": [
       "imagemagick"
@@ -676,6 +724,7 @@
      "id": "openssh",
      "name": "Utilities",
      "summary": "openssh, ack, p7zip, qpdf and 6 more",
+     "info": "A bundle of small utilities: a newer OpenSSH, ack, p7zip, qpdf, pigz, lynx and a few more. Each one covers a niche job such as archives, PDFs or text search. Install it if you want the extras on hand.",
      "group": "Command line",
      "packages": [
       "openssh",
@@ -698,6 +747,7 @@
      "id": "ripgrep",
      "name": "Modern basics",
      "summary": "ripgrep, fd, fzf, jq, tree",
+     "info": "Fast replacements for everyday tools: ripgrep and fd for searching, fzf for fuzzy picking, jq for JSON and tree for folder views. Many other tools and editors rely on them. Install this group first.",
      "group": "Command line",
      "packages": [
       "ripgrep",
@@ -715,6 +765,7 @@
      "id": "bat",
      "name": "bat",
      "summary": "cat with syntax highlighting",
+     "info": "A cat replacement with syntax highlighting, line numbers and git markers. It pages long files automatically. Install it for easier reading of files in the terminal.",
      "group": "Command line",
      "packages": [
       "bat"
@@ -728,6 +779,7 @@
      "id": "eza",
      "name": "eza",
      "summary": "Modern ls",
+     "info": "A modern ls with colours, icons, git status and tree view. It is easier to scan than the default listing. Install it if you list folders a lot.",
      "group": "Command line",
      "packages": [
       "eza"
@@ -741,6 +793,7 @@
      "id": "zoxide",
      "name": "zoxide",
      "summary": "Smarter cd",
+     "info": "A smarter cd that remembers the folders you visit. Type a few letters of a path and it jumps there. It saves typing long directory paths.",
      "group": "Command line",
      "packages": [
       "zoxide"
@@ -754,6 +807,7 @@
      "id": "tmux",
      "name": "tmux",
      "summary": "Terminal multiplexer",
+     "info": "A terminal multiplexer: it keeps several shell sessions in one window and lets them survive a closed terminal or dropped SSH connection. Install it for long-running work and remote servers.",
      "group": "Command line",
      "packages": [
       "tmux"
@@ -767,6 +821,7 @@
      "id": "git-delta",
      "name": "delta",
      "summary": "Nicer git diffs",
+     "info": "A viewer that makes git diffs easier to read, with syntax colours and side-by-side view. Git uses it automatically when it is set up in the dotfiles. Install it if you review diffs in the terminal.",
      "group": "Command line",
      "packages": [
       "git-delta"
@@ -780,6 +835,7 @@
      "id": "lazygit",
      "name": "lazygit",
      "summary": "Terminal UI for git",
+     "info": "A terminal interface for git where you stage, commit, rebase and resolve conflicts with keystrokes. It is faster than typing long commands. Install it if you like a visual git workflow.",
      "group": "Command line",
      "packages": [
       "lazygit"
@@ -793,6 +849,7 @@
      "id": "btop",
      "name": "btop",
      "summary": "Resource monitor",
+     "info": "A resource monitor for the terminal showing CPU, memory, disk, network and processes with graphs. It is a friendlier version of top. Install it to see what is slowing your Mac.",
      "group": "Command line",
      "packages": [
       "btop"
@@ -806,6 +863,7 @@
      "id": "sevenzip",
      "name": "7-Zip",
      "summary": "Official 7-Zip",
+     "info": "The official 7-Zip command-line tool for making and opening 7z, zip and many other archives. Install it if you handle archive formats macOS can't open natively.",
      "group": "Command line",
      "packages": [
       "sevenzip"
@@ -819,6 +877,7 @@
      "id": "tart",
      "name": "Tart",
      "summary": "macOS and Linux VMs",
+     "info": "Runs macOS and Linux virtual machines on Apple Silicon using Apple's own virtualisation. VMs start fast and are scriptable. Install it to test installs and setups safely, away from your real Mac.",
      "group": "Command line",
      "packages": [
       "tart"
@@ -832,6 +891,7 @@
      "id": "binutils",
      "name": "Security set",
      "summary": "nmap, sqlmap, john, hydra and 16 more",
+     "info": "A set of security and reverse-engineering tools, including nmap, sqlmap, john and hydra, plus binutils and related helpers. Use them only on systems you own or have permission to test. Install it for security learning or testing work.",
      "group": "Security and CTF",
      "packages": [
       "binutils",
@@ -872,6 +932,7 @@
      "id": "General UI/UX",
      "name": "General UI",
      "summary": "Panels, dialogs, smart quotes",
+     "info": "Changes system-wide interface defaults such as expanded save and print panels, smart-quote and auto-correct behaviour, and dialog options. They remove small annoyances that developers hit often. You can undo them in System Settings.",
      "group": null,
      "packages": [
       "General UI/UX"
@@ -885,6 +946,7 @@
      "id": "Spotlight",
      "name": "Spotlight",
      "summary": "Search results and indexing",
+     "info": "Adjusts what Spotlight searches and indexes, and how results are ordered. It cuts noise in results and can stop indexing folders you don't need. Useful if Spotlight feels slow or cluttered.",
      "group": null,
      "packages": [
       "Spotlight"
@@ -898,6 +960,7 @@
      "id": "Time Machine",
      "name": "Time Machine",
      "summary": "Backup disk prompts",
+     "info": "Stops Time Machine from asking to use every new disk as a backup drive. It also tunes a few backup behaviours. Handy if you plug in external drives often.",
      "group": null,
      "packages": [
       "Time Machine"
@@ -911,6 +974,7 @@
      "id": "Activity Monitor",
      "name": "Activity Monitor",
      "summary": "Process list and CPU Dock icon",
+     "info": "Makes Activity Monitor open on the main window, show all processes and display CPU use in its Dock icon. You spot a runaway process faster. Useful when you debug performance.",
      "group": null,
      "packages": [
       "Activity Monitor"
@@ -924,6 +988,7 @@
      "id": "Trackpad, mouse, keyboard, Bluetooth accessories, and input",
      "name": "Input",
      "summary": "Natural scrolling, fast key repeat",
+     "info": "Sets input options such as natural scrolling, a faster key repeat rate, tap to click and full keyboard access. Fast key repeat especially helps when editing code. All of these can be changed back in System Settings.",
      "group": null,
      "packages": [
       "Trackpad, mouse, keyboard, Bluetooth accessories, and input"
@@ -937,6 +1002,7 @@
      "id": "Screen",
      "name": "Screen",
      "summary": "Screenshots, password on wake",
+     "info": "Sets where screenshots are saved and their format, and asks for a password right after sleep or the screen saver. It keeps your Desktop tidy and your Mac locked when you step away. Good for a shared or travel Mac.",
      "group": null,
      "packages": [
       "Screen"
@@ -950,6 +1016,7 @@
      "id": "Finder",
      "name": "Finder",
      "summary": "Hidden files, path bar",
+     "info": "Shows hidden files, the path bar, the status bar and all file extensions, and sets sensible defaults for new windows. Developers need to see dotfiles and full paths. Finder restarts to apply them.",
      "group": null,
      "packages": [
       "Finder"
@@ -963,6 +1030,7 @@
      "id": "Dock, Dashboard, and hot corners",
      "name": "Dock",
      "summary": "Auto-hide, indicators and Spaces",
+     "info": "Sets the Dock to auto-hide, shows indicators for running apps, and tunes Spaces and hot corners. It frees screen space and speeds up window switching. You can revert it in System Settings.",
      "group": null,
      "packages": [
       "Dock, Dashboard, and hot corners"
@@ -976,6 +1044,7 @@
      "id": "Terminal & Ghostty",
      "name": "Terminal & Ghostty",
      "summary": "Dracula profiles and UTF-8",
+     "info": "Installs the Dracula colour profiles for Terminal and Ghostty and sets UTF-8 as the encoding. Your terminals share one theme and show characters correctly. Apply it if you use either app.",
      "group": null,
      "packages": [
       "Terminal & Ghostty"
@@ -989,6 +1058,7 @@
      "id": "Editors",
      "name": "Editors",
      "summary": "Dracula in VS Code and Vim",
+     "info": "Applies the Dracula theme to VS Code and Vim, so both editors match your terminal. It changes only theme settings. Skip it if you prefer another colour scheme.",
      "group": null,
      "packages": [
       "Editors"
@@ -1002,6 +1072,7 @@
      "id": "Google Chrome",
      "name": "Chrome",
      "summary": "Gestures and print dialog",
+     "info": "Sets Chrome options such as swipe gestures for back and forward and the system print dialog. Small tweaks that make everyday browsing smoother. Only matters if you use Chrome.",
      "group": null,
      "packages": [
       "Google Chrome"
@@ -1023,6 +1094,7 @@
      "id": "postgresql@17",
      "name": "PostgreSQL 17",
      "summary": "Relational",
+     "info": "PostgreSQL 17, a widely used open-source relational database. It supports advanced SQL and JSON, and many frameworks default to it. Install it for local app development.",
      "group": null,
      "packages": [
       "postgresql@17"
@@ -1036,6 +1108,7 @@
      "id": "mysql",
      "name": "MySQL",
      "summary": "With MySQL Workbench",
+     "info": "MySQL, a popular relational database, installed with MySQL Workbench for a visual client. Many older web apps and hosting stacks expect it. Install it if your projects use MySQL.",
      "group": null,
      "packages": [
       "mysql"
@@ -1049,6 +1122,7 @@
      "id": "redis",
      "name": "Redis",
      "summary": "Key-value store",
+     "info": "Redis, an in-memory key-value store used for caching, queues and sessions. It is very fast and simple to run locally. Install it if your apps need a cache or job queue.",
      "group": null,
      "packages": [
       "redis"
@@ -1062,6 +1136,7 @@
      "id": "mongodb-community",
      "name": "MongoDB",
      "summary": "From the mongodb/brew tap",
+     "info": "MongoDB Community Edition, a document database that stores JSON-like records. It comes from the official mongodb/brew tap, which is added for you. Install it if your projects use MongoDB.",
      "group": null,
      "packages": [
       "mongodb-community"

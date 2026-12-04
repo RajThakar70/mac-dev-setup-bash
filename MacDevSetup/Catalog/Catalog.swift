@@ -14,6 +14,8 @@ public struct Catalog: Decodable, Sendable {
         public let id: String
         public let name: String
         public let summary: String
+        /// Two or three plain sentences shown in the info popover.
+        public let info: String
         public let group: String?
         /// Brewfile names, script item names or macos.sh section names.
         public let packages: [String]
