@@ -131,3 +131,41 @@ brew_cleanup() {
     info "Cleaning up old versions"
     run brew cleanup
 }
+
+# Coding font for the Dracula profiles: Fira Code, else JetBrains Mono, else
+# nothing. FONT_DIRS (space-separated) overrides where fonts are looked for.
+theme_font() {
+    local dir
+    for dir in ${FONT_DIRS:-"${HOME}/Library/Fonts" /Library/Fonts}; do
+        compgen -G "${dir}/FiraCode*" > /dev/null && { echo "Fira Code"; return; }
+    done
+    for dir in ${FONT_DIRS:-"${HOME}/Library/Fonts" /Library/Fonts}; do
+        compgen -G "${dir}/JetBrainsMono*" > /dev/null && { echo "JetBrains Mono"; return; }
+    done
+}
+
+# json_set FILE KEY VALUE...: set string keys in a JSON settings file and keep
+# the rest. Whole-line // comments are dropped; the old file is kept as FILE.bak.
+# A file it can't parse is left alone.
+json_set() {
+    local file="$1"; shift
+    mkdir -p "$(dirname "${file}")"
+    python3 - "${file}" "$@" <<'PY'
+import json, os, shutil, sys
+path, pairs = sys.argv[1], sys.argv[2:]
+data = {}
+if os.path.exists(path):
+    lines = [l for l in open(path).read().splitlines() if not l.lstrip().startswith("//")]
+    try:
+        data = json.loads("\n".join(lines).strip() or "{}")
+    except ValueError:
+        sys.exit("Can't parse %s; left unchanged." % path)
+    if not isinstance(data, dict):
+        sys.exit("%s is not a JSON object; left unchanged." % path)
+    shutil.copy2(path, path + ".bak")
+data.update(zip(pairs[::2], pairs[1::2]))
+with open(path, "w") as f:
+    json.dump(data, f, indent=4)
+    f.write("\n")
+PY
+}

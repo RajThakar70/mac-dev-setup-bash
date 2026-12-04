@@ -233,19 +233,6 @@
      "bundleID": "com.sublimetext.4"
     },
     {
-     "id": "macdown-3000",
-     "name": "MacDown 3000",
-     "summary": "Markdown editor",
-     "group": "Apps",
-     "packages": [
-      "macdown-3000"
-     ],
-     "selected": true,
-     "icon": null,
-     "symbol": "square.and.pencil",
-     "bundleID": null
-    },
-    {
      "id": "syntax-highlight",
      "name": "Quick Look plugins",
      "summary": "Preview code and installers",
@@ -284,6 +271,32 @@
      "icon": "googlechrome",
      "symbol": "globe",
      "bundleID": "com.google.Chrome"
+    },
+    {
+     "id": "font-fira-code",
+     "name": "Fira Code",
+     "summary": "Coding font with ligatures; Dracula preset",
+     "group": "Fonts",
+     "packages": [
+      "font-fira-code"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "textformat",
+     "bundleID": null
+    },
+    {
+     "id": "font-jetbrains-mono",
+     "name": "JetBrains Mono",
+     "summary": "Coding font; used when Fira Code isn't installed",
+     "group": "Fonts",
+     "packages": [
+      "font-jetbrains-mono"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "textformat",
+     "bundleID": null
     },
     {
      "id": "python",
@@ -618,7 +631,7 @@
     {
      "id": "Terminal & iTerm 2",
      "name": "Terminal & iTerm2",
-     "summary": "Themes and encoding",
+     "summary": "Dracula profiles and UTF-8",
      "group": null,
      "packages": [
       "Terminal & iTerm 2"
@@ -626,6 +639,19 @@
      "selected": true,
      "icon": "iterm2",
      "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
+     "id": "Editors",
+     "name": "Editors",
+     "summary": "Dracula in VS Code, Sublime Text, Vim",
+     "group": null,
+     "packages": [
+      "Editors"
+     ],
+     "selected": true,
+     "icon": null,
+     "symbol": "paintpalette",
      "bundleID": null
     },
     {

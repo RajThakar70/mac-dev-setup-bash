@@ -9,7 +9,7 @@
 #   System        General UI/UX to Activity Monitor
 #   Input         Trackpad, mouse, keyboard
 #   Desktop       Finder, Dock
-#   Apps          Terminal, iTerm 2, editors, TextEdit, Chrome
+#   Apps          Terminal, iTerm 2, Editors, TextEdit, Chrome
 
 source "${DOTS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}/lib/common.sh"
 
@@ -333,7 +333,12 @@ defaults write com.apple.dock autohide -bool true
 # Only use UTF-8 in Terminal.app
 defaults write com.apple.terminal StringEncodings -array 4
 
-# Use a modified version of the Solarized Dark theme by default in Terminal.app
+# Coding font for the Dracula profiles: Fira Code, else JetBrains Mono.
+font="$(theme_font)"
+font_ps="${font// /}-Regular"
+
+# Import the Dracula profile into Terminal.app and make it the default. With a
+# coding font installed it uses that font at 13 pt; ligatures come with the font.
 osascript <<EOD
 
 tell application "Terminal"
@@ -341,7 +346,7 @@ tell application "Terminal"
     local allOpenedWindows
     local initialOpenedWindows
     local windowID
-    set themeName to "Solarized Dark xterm-256color"
+    set themeName to "Dracula"
 
     (* Store the IDs of all the open terminal windows. *)
     set initialOpenedWindows to id of every window
@@ -356,6 +361,10 @@ tell application "Terminal"
 
     (* Set the custom theme as the default terminal theme. *)
     set default settings to settings set themeName
+    if "${font}" is not "" then
+        set font name of settings set themeName to "${font_ps}"
+        set font size of settings set themeName to 13
+    end if
 
     (* Get the IDs of all the currently opened terminal windows. *)
     set allOpenedWindows to id of every window
@@ -380,24 +389,51 @@ end tell
 
 EOD
 
-start_if_needed() {
-  if ! pgrep -q "${1}"; then
-    if [ -e ~/Applications/"$1".app ]; then
-      open ~/Applications/"$1".app
-    elif [ -e /Applications/"$1".app ]; then
-      open /Applications/"$1".app
-    fi
-  fi
-
-  true
-}
-
-# Install the Solarized Dark theme for iTerm
-start_if_needed iTerm
-open "${INIT_DIR}/Solarized Dark.itermcolors"
+# iTerm2: a Dracula Dynamic Profile (Menlo when no coding font is installed),
+# made the default profile. iTerm2 picks it up without being opened.
+profiles="${HOME}/Library/Application Support/iTerm2/DynamicProfiles"
+mkdir -p "${profiles}"
+[[ -n "${font}" ]] || font_ps="Menlo-Regular"
+sed "s/__FONT__/${font_ps} 13/" "${INIT_DIR}/Dracula.iterm.json" > "${profiles}/Dracula.json"
+defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "dracula-mac-dev-setup"
 
 # Don’t display the annoying prompt when quitting iTerm
 defaults write com.googlecode.iterm2 PromptOnQuit -bool false
+
+###############################################################################
+# Editors                                                                     #
+###############################################################################
+
+# Dracula and the coding font (Fira Code, else JetBrains Mono) in the editors
+# that are installed. Only the keys named here change; other settings stay.
+font="$(theme_font)"
+
+# VS Code: the Dracula extension, its theme, and the font in the editor and terminal
+code_bin="$(command -v code || echo "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code")"
+if [[ -x "${code_bin}" ]]; then
+    "${code_bin}" --install-extension dracula-theme.theme-dracula > /dev/null || warn "Dracula for VS Code failed to install."
+    keys=(workbench.colorTheme "Dracula Theme")
+    [[ -n "${font}" ]] && keys+=(editor.fontFamily "${font}" terminal.integrated.fontFamily "${font}")
+    json_set "${HOME}/Library/Application Support/Code/User/settings.json" "${keys[@]}"
+fi
+
+# Sublime Text: the Dracula colour scheme and the font
+if [[ -d "/Applications/Sublime Text.app" ]]; then
+    subl_user="${HOME}/Library/Application Support/Sublime Text/Packages/User"
+    mkdir -p "${subl_user}"
+    cp "${INIT_DIR}/Dracula.sublime-color-scheme" "${subl_user}/"
+    keys=(color_scheme Dracula.sublime-color-scheme)
+    [[ -n "${font}" ]] && keys+=(font_face "${font}")
+    json_set "${subl_user}/Preferences.sublime-settings" "${keys[@]}"
+fi
+
+# Vim: Dracula as a native package; the repo's .vimrc turns it on
+vim_pack="${HOME}/.vim/pack/themes/start/dracula"
+if [[ -d "${vim_pack}/.git" ]]; then
+    git -C "${vim_pack}" pull -q || warn "Could not update Dracula for Vim."
+else
+    git clone -q --depth 1 https://github.com/dracula/vim.git "${vim_pack}" || warn "Could not download Dracula for Vim."
+fi
 
 ###############################################################################
 # TextEdit                                                                    #

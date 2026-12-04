@@ -43,6 +43,7 @@ check "brew keeps chosen cask" has "${out}" 'cask "iterm2"'
 check "brew drops the rest" lacks "${out}" 'brew "vim"'
 check "brew selection upgrades nothing else" lacks "${out}" 'brew upgrade'
 check "brew allows optional (commented) entries" has "$(dry --only=node brew)" 'brew "node"'
+check "brew offers both coding fonts" has "$(dry --only=font-fira-code --only=font-jetbrains-mono brew)" 'cask "font-jetbrains-mono"'
 out="$(dry --only=redis datastores)"
 check "datastores installs chosen" has "${out}" 'brew install redis'
 check "datastores skips the rest" lacks "${out}" 'mysql'
@@ -87,6 +88,35 @@ while IFS= read -r name; do
 done < <(section_names scripts/macos.sh 2>/dev/null)
 check "every section parses on its own${broken}" test -z "${broken}"
 check "the existing Dock id still works" has "$(filter_sections scripts/macos.sh 'Dock, Dashboard, and hot corners' 2>/dev/null)" 'autohide -bool true'
+
+check "osx can select Editors" has "$(dry --only=Editors osx)" 'would apply: Editors'
+
+echo "fonts and Dracula"
+font_in() { mkdir -p "${TMP}/fonts/$1"; shift; for f in "$@"; do touch "${TMP}/fonts/${f}"; done; }
+font_in none
+font_in jb jb/JetBrainsMono-Regular.ttf
+font_in both both/JetBrainsMono-Regular.ttf both/FiraCode-Regular.ttf
+check "no coding font" test -z "$(FONT_DIRS="${TMP}/fonts/none" theme_font)"
+check "JetBrains Mono alone" test "$(FONT_DIRS="${TMP}/fonts/jb" theme_font)" = "JetBrains Mono"
+check "Fira Code wins over JetBrains Mono" test "$(FONT_DIRS="${TMP}/fonts/both" theme_font)" = "Fira Code"
+json="${TMP}/json/settings.json"
+mkdir -p "${TMP}/json"
+printf '// user settings\n{\n    "a.b": 1,\n    "editor.fontFamily": "Menlo"\n}\n' > "${json}"
+json_set "${json}" editor.fontFamily "Fira Code" workbench.colorTheme "Dracula Theme" > /dev/null 2>&1
+got() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2]))' "${json}" "$1"; }
+check "json_set adds a key" test "$(got workbench.colorTheme)" = "Dracula Theme"
+check "json_set replaces a key" test "$(got editor.fontFamily)" = "Fira Code"
+check "json_set keeps other keys" test "$(got a.b)" = "1"
+check "json_set keeps a backup" test -s "${json}.bak"
+rm -f "${json}"
+json_set "${json}" color_scheme Dracula.sublime-color-scheme > /dev/null 2>&1
+check "json_set creates a missing file" test "$(got color_scheme)" = "Dracula.sublime-color-scheme"
+printf '{ "a": 1, }\n' > "${json}"
+check "json_set refuses unparsable JSON" bash -c "source lib/common.sh; ! json_set '${json}' k v"
+check "json_set leaves unparsable JSON alone" test "$(cat "${json}")" = '{ "a": 1, }'
+check "iTerm2 profile is valid JSON" bash -c "sed 's/__FONT__/FiraCode-Regular 13/' init/Dracula.iterm.json | python3 -m json.tool"
+check "Terminal profile is a plist" python3 -c 'import plistlib,sys; plistlib.load(open(sys.argv[1], "rb"))' init/Dracula.terminal
+check "Sublime scheme is valid JSON" python3 -m json.tool init/Dracula.sublime-color-scheme
 
 echo "a real selection runs only that section (fake sections, stubbed sudo)"
 { awk '/^##########/{exit} {print}' scripts/macos.sh
