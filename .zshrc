@@ -16,7 +16,7 @@ fi
 
 export ZSH="$HOME/.oh-my-zsh"
 
-# Empty theme = use the Solarized prompt from ~/.zsh_prompt (same look as the
+# Empty theme = use the Dracula prompt from ~/.zsh_prompt (same look as the
 # Bash prompt). Set a theme name here to use an Oh My Zsh theme instead.
 # Themes: https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME=""

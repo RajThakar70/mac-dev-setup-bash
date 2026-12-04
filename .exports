@@ -27,8 +27,8 @@ fi
 export LANG='en_US.UTF-8'
 export LC_ALL='en_US.UTF-8'
 
-# Highlight section titles in manual pages (Solarized yellow).
-LESS_TERMCAP_md="$(tput bold 2> /dev/null)$(tput setaf 136 2> /dev/null)"
+# Highlight section titles in manual pages (Dracula yellow).
+LESS_TERMCAP_md="$(tput bold 2> /dev/null)$(tput setaf 228 2> /dev/null)"
 export LESS_TERMCAP_md
 export LESS_TERMCAP_me="$(tput sgr0 2> /dev/null)"
 

@@ -15,4 +15,3 @@ User runs `tests/vm.sh --app` with `./.dots --yes osx` and the font casks to che
 - Script refactor (2026-11-29) is complete, checked by tests and dry runs only; no real install since.
 - Homebrew install on a Mac without it is untested (VM image already has it).
 - `tests/smoke.sh` printed "rm: Directory not empty" on cleanup in the VM; harmless, not investigated.
-- Unused Solarized files (`init/Solarized*`, `.vim/colors/solarized.vim`): delete? Waiting for the user.

@@ -1,6 +1,7 @@
-" Use the Solarized Dark theme
+" Use the Dracula theme (installed by `.dots osx`, section Editors)
 set background=dark
-colorscheme solarized
+silent! packadd! dracula
+silent! colorscheme dracula
 " Use 14pt Monaco
 set guifont=Monaco:h14
 " Don’t blink cursor in normal mode
