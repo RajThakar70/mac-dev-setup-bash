@@ -43,9 +43,9 @@ public struct ThemePreview: View {
             Divider()
             Components()
             HStack(spacing: Spacing.space2) {
-                ProductIcon(bundleID: "com.microsoft.VSCode", asset: "visualstudiocode", fallback: "chevron.left.forwardslash.chevron.right")
-                ProductIcon(bundleID: "com.google.Chrome", asset: "googlechrome", fallback: "globe")
-                ProductIcon(bundleID: "com.googlecode.iterm2", asset: "iterm2", fallback: "terminal")
+                ProductIcon(asset: "visualstudiocode", fallback: "chevron.left.forwardslash.chevron.right")
+                ProductIcon(asset: "googlechrome", fallback: "globe")
+                ProductIcon(asset: "iterm2", fallback: "terminal")
             }
             // Every bundled mark, as shown when the app isn't installed.
             ForEach(Array(stride(from: 0, to: Self.marks.count, by: 5)), id: \.self) { start in
