@@ -9,6 +9,24 @@
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 
+# When space is short, softwareupdate prints the line below and still exits 0,
+# so its output is checked and the user picks: skip and go on, or fail.
+apple_updates() {
+    local log need rc
+    log="$(mktemp)"
+    run sudo softwareupdate --install --all --verbose 2>&1 | tee "${log}"
+    rc=${PIPESTATUS[0]}
+    need="$(sed -n 's/.*Not enough free disk space: a total of \(.*\) is required.*/\1/p' "${log}" | head -1)"
+    rm -f "${log}"
+    [[ -n "${need}" ]] || return "${rc}"
+
+    local detail
+    detail="Not enough free disk space for Apple updates: ${need} needed, $(df -k / | awk 'NR == 2 { printf "%.2f GB", $4 * 1024 / 1e9 }') available."
+    warn "${detail}"
+    ask_skip "Apple updates" "${detail}" || return 1
+    warn "Skipping Apple updates. Free up space, then run: ./.dots --only=updates osxprep"
+}
+
 osxprep() {
     check_only "$(printf '%s\n' updates rosetta xcode)"
     sudo_keepalive
@@ -16,7 +34,7 @@ osxprep() {
 
     if selected updates; then
         info "Installing macOS updates. If a restart is needed, run this again afterwards."
-        run sudo softwareupdate --install --all --verbose || status=1
+        apple_updates || status=1
     fi
 
     # Rosetta 2 lets Intel-only apps run on Apple Silicon.

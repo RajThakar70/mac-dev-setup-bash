@@ -141,6 +141,32 @@ check "sudo uses the helper" test "$(asked 'sudo true')" = "-A true"
 check "sudo -n is left alone" test "$(asked 'sudo -n true')" = "-n true"
 check "no password asked up front" test -z "$(asked sudo_keepalive)"
 check "a failed macOS update is reported" env PATH="${TMP}/ask:${PATH}" SUDO_ASKPASS=/bin/false FAIL_SUDO=1 ONLY=updates bash -c '! scripts/install.sh osxprep'
+
+echo "not enough space for Apple updates (fake softwareupdate, real one never runs)"
+# What softwareupdate prints when space is short; it still exits 0 (seen in a VM, macOS 26/27).
+mkdir -p "${TMP}/full"
+printf '#!/bin/sh\ncase "$1" in -n|-v) exit 0 ;; -A) shift ;; esac\nexec "$@"\n' > "${TMP}/full/sudo"
+printf '#!/bin/sh\necho "Not enough free disk space: a total of 21.71 GB is required." >&2\necho "Software Update Tool"\n' > "${TMP}/full/softwareupdate"
+printf '#!/bin/sh\necho "$ANSWER"\n' > "${TMP}/full/osascript"
+chmod +x "${TMP}/full/"*
+# Output goes through a file: sudo_keepalive's background loop would hold a pipe open.
+full() {
+    env PATH="${TMP}/full:${PATH}" ONLY=updates scripts/install.sh osxprep > "${TMP}/full.out" 2>&1
+    echo "exit=$?"; cat "${TMP}/full.out"
+}
+out="$(ASSUME_YES=1 full < /dev/null)"
+check "low space: says how much is needed" has "${out}" '21.71 GB needed'
+check "low space: says how much is free" has "${out}" 'available'
+check "low space with --yes skips with a warning" has "${out}" 'Skipping Apple updates'
+check "low space with --yes carries on" has "${out}" 'exit=0'
+check "low space asks before skipping" has "$(echo y | full)" 'Skip Apple updates and continue? [Y/n]'
+check "low space: Enter skips" has "$(echo | full)" 'exit=0'
+check "low space: n marks it failed" has "$(echo n | full)" 'exit=1'
+check "app: dialog Skip carries on" has "$(SUDO_ASKPASS=/bin/false ASSUME_YES=1 ANSWER='Skip and Continue' full < /dev/null)" 'exit=0'
+check "app: dialog Don't Skip marks it failed" has "$(SUDO_ASKPASS=/bin/false ASSUME_YES=1 ANSWER="Don't Skip" full < /dev/null)" 'exit=1'
+printf '#!/bin/sh\necho "Software Update Tool"\n' > "${TMP}/full/softwareupdate"
+check "enough space: no question" lacks "$(echo n | full)" 'Skip Apple updates'
+check "enough space: success" has "$(echo n | full)" 'exit=0'
 check "brew update can be skipped" lacks "$(SKIP_BREW_UPDATE=1 dry --only=git brew)" 'brew update'
 
 echo "installer downloads"

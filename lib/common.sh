@@ -63,6 +63,22 @@ sudo() {
     fi
 }
 
+# ask_skip WHAT DETAIL: "Skip WHAT and continue?", yes by default. The app gets a dialog,
+# --yes (ASSUME_YES=1) answers yes, otherwise it asks on the terminal.
+ask_skip() {
+    local reply
+    if [[ -n "${SUDO_ASKPASS:-}" ]]; then
+        [[ "$(osascript -e 'on run argv' \
+            -e 'button returned of (display dialog (item 1 of argv) buttons {"Don'\''t Skip", "Skip and Continue"} default button 2 with title "Mac Dev Setup" with icon caution)' \
+            -e 'end run' "$2"$'\n\n'"Skip $1 and continue?")" == "Skip and Continue" ]]
+        return
+    fi
+    [[ "${ASSUME_YES:-0}" == "1" ]] && return 0
+    printf 'Skip %s and continue? [Y/n] ' "$1"
+    read -r reply || true
+    [[ ! "${reply}" =~ ^[Nn] ]]
+}
+
 # Ask for the administrator password once, then keep sudo alive until the
 # calling script exits.
 sudo_keepalive() {

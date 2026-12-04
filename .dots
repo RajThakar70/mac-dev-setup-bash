@@ -48,7 +48,7 @@ for arg in "$@"; do
         *) die "Unknown step: ${arg} (see ./.dots --help)" ;;
     esac
 done
-export DRY_RUN ONLY
+export DRY_RUN ONLY ASSUME_YES
 
 [[ ${#STEPS[@]} -gt 0 ]] || { usage; exit 1; }
 if [[ -n "${ONLY}" ]]; then
