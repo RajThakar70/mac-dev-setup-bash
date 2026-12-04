@@ -12,6 +12,7 @@
 - `brew` and `datastores` share `brew_update` (honours `SKIP_BREW_UPDATE`) and `brew_cleanup` (skipped when `ONLY` is set).
 - Run downloaded installers with `remote_script` (never `run ... "$(curl ...)"`, which downloads even in a dry run).
 - `scripts/macos.sh` sections are ordered by family (listed in its header). They share no settings keys or variables, so order only affects reading. A section that needs the coding font calls `theme_font` itself, because a section can run alone.
+- `scripts/macos.sh` settings read `OSX_*` vars (see the Var column in [macOS settings](macos-settings.md)): `osx_skip OSX_X || defaults write … "${OSX_X:-today}"`. With none set, the run is unchanged. `osx_path` expands a leading `~` (screenshot folder). Var names have no digits (the catalog test matches `OSX_[A-Z_]+`).
 - Dracula: theme files live in `init/` (`Dracula.terminal`); Ghostty uses its built-in Dracula theme, set with `conf_set` (key = value files). Editor settings are merged with `json_set` (needs python3).
 - Use [the macOS settings inventory](macos-settings.md) for section choices and [the macOS 27 review](macos-review.md) for compatibility.
 - osxprep runs `xcode` first: Command Line Tools are installed, or updated by their own label, so a big or blocked macOS update can't hold them back. `updates` installs by label from `softwareupdate --list` (`update_labels`), never `--all`, which would include the next major macOS. On a full osxprep run, macOS updates are opt-in (`[y/N]`; `--yes` means no). A failed `--list` counts as a failure.

@@ -54,6 +54,17 @@ filter_sections() {
         keep' "${file}"
 }
 
+# scripts/macos.sh settings read OSX_* vars (from the app), today's value as fallback.
+# osx_skip NAME: true when NAME is `skip`, which leaves that setting untouched.
+osx_skip() { [[ "${!1:-}" == "skip" ]]; }
+# osx_path VALUE: VALUE with a leading ~ expanded to $HOME.
+osx_path() {
+    case "$1" in
+        "~" | "~/"*) printf '%s\n' "${HOME}${1:1}" ;;
+        *) printf '%s\n' "$1" ;;
+    esac
+}
+
 # The app sets SUDO_ASKPASS to a dialog helper, as there is no terminal to type into.
 sudo() {
     if [[ -n "${SUDO_ASKPASS:-}" && "${1:-}" != "-n" ]]; then

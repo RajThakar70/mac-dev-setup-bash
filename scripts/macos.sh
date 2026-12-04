@@ -51,295 +51,334 @@ fi
 # General UI/UX                                                               #
 ###############################################################################
 
-# Set sidebar icon size to medium
-defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2
+# Each setting reads an OSX_* var (set by the app), with today's value as the
+# fallback; `skip` leaves it untouched. Numbers refer to
+# knowledge/notes/macos-settings.md.
 
-# Increase window resize speed for Cocoa applications
-defaults write NSGlobalDomain NSWindowResizeTime -float 0.001
+# 1.4 Set sidebar icon size to medium
+osx_skip OSX_SIDEBAR_ICON_SIZE || defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int "${OSX_SIDEBAR_ICON_SIZE:-2}"
 
-# Expand save panel by default
-defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
-defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
+# 1.5 Increase window resize speed for Cocoa applications
+osx_skip OSX_WINDOW_RESIZE_TIME || defaults write NSGlobalDomain NSWindowResizeTime -float "${OSX_WINDOW_RESIZE_TIME:-0.001}"
 
-# Expand print panel by default
-defaults write NSGlobalDomain PMPrintingExpandedStateForPrint -bool true
-defaults write NSGlobalDomain PMPrintingExpandedStateForPrint2 -bool true
+# 1.6 Expand save and print panels by default
+if ! osx_skip OSX_EXPAND_PANELS; then
+    defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool "${OSX_EXPAND_PANELS:-true}"
+    defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool "${OSX_EXPAND_PANELS:-true}"
+    defaults write NSGlobalDomain PMPrintingExpandedStateForPrint -bool "${OSX_EXPAND_PANELS:-true}"
+    defaults write NSGlobalDomain PMPrintingExpandedStateForPrint2 -bool "${OSX_EXPAND_PANELS:-true}"
+fi
 
-# Save to disk (not to iCloud) by default
-defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
+# 1.7 Save to disk (not to iCloud) by default
+osx_skip OSX_SAVE_TO_ICLOUD || defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool "${OSX_SAVE_TO_ICLOUD:-false}"
 
-# Automatically quit printer app once the print jobs complete
-defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
+# 1.8 Automatically quit printer app once the print jobs complete
+osx_skip OSX_PRINTER_QUIT_WHEN_DONE || defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool "${OSX_PRINTER_QUIT_WHEN_DONE:-true}"
 
-# Refresh app registrations used by the “Open With” menu without a database reset
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f -r -apps local,system,user
+# 1.9 Refresh app registrations used by the “Open With” menu without a database reset
+osx_skip OSX_REFRESH_OPEN_WITH || /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f -r -apps local,system,user
 
-# Display ASCII control characters using caret notation in standard text views
+# 1.10 Display ASCII control characters using caret notation in standard text views
 # Try e.g. `cd /tmp; unidecode "\x{0000}" > cc.txt; open -e cc.txt`
-defaults write NSGlobalDomain NSTextShowsControlCharacters -bool true
+osx_skip OSX_SHOW_CONTROL_CHARS || defaults write NSGlobalDomain NSTextShowsControlCharacters -bool "${OSX_SHOW_CONTROL_CHARS:-true}"
 
-# Don't reopen an app's windows after quitting it (Resume off)
-defaults write NSGlobalDomain NSQuitAlwaysKeepsWindows -bool false
+# 1.18 Don't reopen an app's windows after quitting it (Resume off)
+osx_skip OSX_RESUME_WINDOWS || defaults write NSGlobalDomain NSQuitAlwaysKeepsWindows -bool "${OSX_RESUME_WINDOWS:-false}"
 
-# Set Help Viewer windows to non-floating mode
-defaults write com.apple.helpviewer DevMode -bool true
+# 1.11 Set Help Viewer windows to non-floating mode
+osx_skip OSX_HELP_VIEWER_NONFLOATING || defaults write com.apple.helpviewer DevMode -bool "${OSX_HELP_VIEWER_NONFLOATING:-true}"
 
-# Reveal IP address, hostname, OS version, etc. when clicking the clock
+# 1.12 Reveal IP address, hostname, OS version, etc. when clicking the clock
 # in the login window
-sudo defaults write /Library/Preferences/com.apple.loginwindow AdminHostInfo HostName
+osx_skip OSX_LOGIN_CLOCK_INFO || sudo defaults write /Library/Preferences/com.apple.loginwindow AdminHostInfo "${OSX_LOGIN_CLOCK_INFO:-HostName}"
 
-# Restart automatically if the computer freezes
-sudo systemsetup -setrestartfreeze on
+# 1.13 Restart automatically if the computer freezes
+osx_skip OSX_RESTART_ON_FREEZE || sudo systemsetup -setrestartfreeze "${OSX_RESTART_ON_FREEZE:-on}"
 
-# Sleep after 60 minutes of inactivity, on battery and on power
-sudo pmset -a sleep 60
+# 1.14 Sleep after 60 minutes of inactivity, on battery and on power
+osx_skip OSX_SLEEP_MINUTES || sudo pmset -a sleep "${OSX_SLEEP_MINUTES:-60}"
 
-# Disable smart quotes as they’re annoying when typing code
-defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
+# 1.16 Disable smart quotes as they’re annoying when typing code
+osx_skip OSX_SMART_QUOTES || defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool "${OSX_SMART_QUOTES:-false}"
 
-# Disable smart dashes as they’re annoying when typing code
-defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
+# 1.17 Disable smart dashes as they’re annoying when typing code
+osx_skip OSX_SMART_DASHES || defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool "${OSX_SMART_DASHES:-false}"
 
 ###############################################################################
 # Screen                                                                      #
 ###############################################################################
 
-# Require password immediately after sleep or screen saver begins
-defaults write com.apple.screensaver askForPassword -int 1
-defaults write com.apple.screensaver askForPasswordDelay -int 0
+# 3.1 Require password immediately after sleep or screen saver begins
+if ! osx_skip OSX_ASK_PASSWORD; then
+    defaults write com.apple.screensaver askForPassword -int "${OSX_ASK_PASSWORD:-1}"
+    defaults write com.apple.screensaver askForPasswordDelay -int 0
+fi
 
-# Save screenshots to the Pictures/Screenshots
-mkdir -p "${HOME}/Pictures/Screenshots"
-defaults write com.apple.screencapture location-screenshot -string "${HOME}/Pictures/Screenshots"
+# 3.2 Save screenshots to the Pictures/Screenshots
+if ! osx_skip OSX_SCREENSHOT_DIR; then
+    shots="$(osx_path "${OSX_SCREENSHOT_DIR:-${HOME}/Pictures/Screenshots}")"
+    mkdir -p "${shots}"
+    defaults write com.apple.screencapture location-screenshot -string "${shots}"
+fi
 
-# Disable shadow in screenshots
-defaults write com.apple.screencapture disable-shadow -bool true
+# 3.4 Disable shadow in screenshots
+osx_skip OSX_SCREENSHOT_NO_SHADOW || defaults write com.apple.screencapture disable-shadow -bool "${OSX_SCREENSHOT_NO_SHADOW:-true}"
 
-# Turn on font smoothing for this Mac
-defaults -currentHost write NSGlobalDomain AppleFontSmoothing -int 2
+# 3.5 Turn on font smoothing for this Mac
+osx_skip OSX_FONT_SMOOTHING || defaults -currentHost write NSGlobalDomain AppleFontSmoothing -int "${OSX_FONT_SMOOTHING:-2}"
 
 ###############################################################################
 # Spotlight                                                                   #
 ###############################################################################
 
-# Change indexing order and disable some search results. macOS 27 converts this
+# 4.1 Change indexing order and disable some search results. macOS 27 converts this
 # list into DisabledUTTypes. MENU_SPOTLIGHT_SUGGESTIONS and MENU_WEBSEARCH send
 # search queries to Apple.
-defaults write com.apple.Spotlight orderedItems -array \
-    '{"enabled" = 1;"name" = "APPLICATIONS";}' \
-    '{"enabled" = 1;"name" = "SYSTEM_PREFS";}' \
-    '{"enabled" = 1;"name" = "DIRECTORIES";}' \
-    '{"enabled" = 1;"name" = "PDF";}' \
-    '{"enabled" = 1;"name" = "FONTS";}' \
-    '{"enabled" = 0;"name" = "DOCUMENTS";}' \
-    '{"enabled" = 0;"name" = "MESSAGES";}' \
-    '{"enabled" = 0;"name" = "CONTACT";}' \
-    '{"enabled" = 0;"name" = "EVENT_TODO";}' \
-    '{"enabled" = 0;"name" = "IMAGES";}' \
-    '{"enabled" = 0;"name" = "BOOKMARKS";}' \
-    '{"enabled" = 0;"name" = "MUSIC";}' \
-    '{"enabled" = 0;"name" = "MOVIES";}' \
-    '{"enabled" = 0;"name" = "PRESENTATIONS";}' \
-    '{"enabled" = 0;"name" = "SPREADSHEETS";}' \
-    '{"enabled" = 0;"name" = "SOURCE";}' \
-    '{"enabled" = 0;"name" = "MENU_DEFINITION";}' \
-    '{"enabled" = 0;"name" = "MENU_OTHER";}' \
-    '{"enabled" = 0;"name" = "MENU_CONVERSION";}' \
-    '{"enabled" = 0;"name" = "MENU_EXPRESSION";}' \
-    '{"enabled" = 0;"name" = "MENU_WEBSEARCH";}' \
-    '{"enabled" = 0;"name" = "MENU_SPOTLIGHT_SUGGESTIONS";}'
-# Load new settings before rebuilding the index
-killall mds > /dev/null 2>&1
-# Rebuild the index from scratch
-sudo mdutil -E / > /dev/null
+if ! osx_skip OSX_SPOTLIGHT_RESULTS; then
+    defaults write com.apple.Spotlight orderedItems -array \
+        '{"enabled" = 1;"name" = "APPLICATIONS";}' \
+        '{"enabled" = 1;"name" = "SYSTEM_PREFS";}' \
+        '{"enabled" = 1;"name" = "DIRECTORIES";}' \
+        '{"enabled" = 1;"name" = "PDF";}' \
+        '{"enabled" = 1;"name" = "FONTS";}' \
+        '{"enabled" = 0;"name" = "DOCUMENTS";}' \
+        '{"enabled" = 0;"name" = "MESSAGES";}' \
+        '{"enabled" = 0;"name" = "CONTACT";}' \
+        '{"enabled" = 0;"name" = "EVENT_TODO";}' \
+        '{"enabled" = 0;"name" = "IMAGES";}' \
+        '{"enabled" = 0;"name" = "BOOKMARKS";}' \
+        '{"enabled" = 0;"name" = "MUSIC";}' \
+        '{"enabled" = 0;"name" = "MOVIES";}' \
+        '{"enabled" = 0;"name" = "PRESENTATIONS";}' \
+        '{"enabled" = 0;"name" = "SPREADSHEETS";}' \
+        '{"enabled" = 0;"name" = "SOURCE";}' \
+        '{"enabled" = 0;"name" = "MENU_DEFINITION";}' \
+        '{"enabled" = 0;"name" = "MENU_OTHER";}' \
+        '{"enabled" = 0;"name" = "MENU_CONVERSION";}' \
+        '{"enabled" = 0;"name" = "MENU_EXPRESSION";}' \
+        '{"enabled" = 0;"name" = "MENU_WEBSEARCH";}' \
+        '{"enabled" = 0;"name" = "MENU_SPOTLIGHT_SUGGESTIONS";}'
+    # Load new settings before rebuilding the index
+    killall mds > /dev/null 2>&1
+fi
+# 4.3 Rebuild the index from scratch
+osx_skip OSX_SPOTLIGHT_REINDEX || sudo mdutil -E / > /dev/null
 
 ###############################################################################
 # Time Machine                                                                #
 ###############################################################################
 
-# Prevent Time Machine from prompting to use new hard drives as backup volume
-defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
+# 5.1 Prevent Time Machine from prompting to use new hard drives as backup volume
+osx_skip OSX_TIME_MACHINE_NO_NEW_DISKS || defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool "${OSX_TIME_MACHINE_NO_NEW_DISKS:-true}"
 
 ###############################################################################
 # Activity Monitor                                                            #
 ###############################################################################
 
-# Show the main window when launching Activity Monitor
-defaults write com.apple.ActivityMonitor OpenMainWindow -bool true
+# 6.1 Show the main window when launching Activity Monitor
+osx_skip OSX_ACTIVITY_MAIN_WINDOW || defaults write com.apple.ActivityMonitor OpenMainWindow -bool "${OSX_ACTIVITY_MAIN_WINDOW:-true}"
 
-# Visualize CPU usage in the Activity Monitor Dock icon
-defaults write com.apple.ActivityMonitor IconType -int 5
+# 6.2 Visualize CPU usage in the Activity Monitor Dock icon
+osx_skip OSX_ACTIVITY_DOCK_ICON || defaults write com.apple.ActivityMonitor IconType -int "${OSX_ACTIVITY_DOCK_ICON:-5}"
 
-# Show all processes in Activity Monitor
-defaults write com.apple.ActivityMonitor ShowCategory -int 0
+# 6.3 Show all processes in Activity Monitor
+osx_skip OSX_ACTIVITY_PROCESSES || defaults write com.apple.ActivityMonitor ShowCategory -int "${OSX_ACTIVITY_PROCESSES:-0}"
 
-# Sort Activity Monitor results by CPU usage
-defaults write com.apple.ActivityMonitor SortColumn -string "CPUUsage"
-defaults write com.apple.ActivityMonitor SortDirection -int 0
+# 6.4 Sort Activity Monitor results by CPU usage
+if ! osx_skip OSX_ACTIVITY_SORT; then
+    defaults write com.apple.ActivityMonitor SortColumn -string "${OSX_ACTIVITY_SORT:-CPUUsage}"
+    defaults write com.apple.ActivityMonitor SortDirection -int 0
+fi
 
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
 ###############################################################################
 
-# Enable natural scrolling
-defaults write NSGlobalDomain com.apple.swipescrolldirection -bool true
+# 7.3 Enable natural scrolling
+osx_skip OSX_NATURAL_SCROLL || defaults write NSGlobalDomain com.apple.swipescrolldirection -bool "${OSX_NATURAL_SCROLL:-true}"
 
-# Enable full keyboard access for all controls
+# 7.5 Enable full keyboard access for all controls
 # (e.g. enable Tab in modal dialogs)
-defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
+osx_skip OSX_KEYBOARD_ACCESS || defaults write NSGlobalDomain AppleKeyboardUIMode -int "${OSX_KEYBOARD_ACCESS:-3}"
 
-# Use scroll gesture with the Ctrl (^) modifier key to zoom
-defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true
-defaults write com.apple.universalaccess HIDScrollZoomModifierMask -int 262144
-# Follow the keyboard focus while zoomed in
-defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool true
+# 7.6 Use scroll gesture with the Ctrl (^) modifier key to zoom,
+# following the keyboard focus while zoomed in
+if ! osx_skip OSX_SCROLL_ZOOM; then
+    defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool "${OSX_SCROLL_ZOOM:-true}"
+    defaults write com.apple.universalaccess HIDScrollZoomModifierMask -int 262144
+    defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool "${OSX_SCROLL_ZOOM:-true}"
+fi
 
-# Disable press-and-hold for keys in favor of key repeat
-defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+# 7.7 Disable press-and-hold for keys in favor of key repeat
+osx_skip OSX_PRESS_AND_HOLD || defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool "${OSX_PRESS_AND_HOLD:-false}"
 
-# Set a blazingly fast keyboard repeat rate
-defaults write NSGlobalDomain KeyRepeat -int 1
-defaults write NSGlobalDomain InitialKeyRepeat -int 15
+# 7.8 Set a blazingly fast keyboard repeat rate
+osx_skip OSX_KEY_REPEAT || defaults write NSGlobalDomain KeyRepeat -int "${OSX_KEY_REPEAT:-1}"
+osx_skip OSX_KEY_REPEAT_DELAY || defaults write NSGlobalDomain InitialKeyRepeat -int "${OSX_KEY_REPEAT_DELAY:-15}"
 
-# Set language and text formats
-defaults write NSGlobalDomain AppleLanguages -array "en"
-defaults write NSGlobalDomain AppleLocale -string "en_US@currency=USD"
-defaults write NSGlobalDomain AppleMeasurementUnits -string "Inches"
-defaults write NSGlobalDomain AppleMetricUnits -bool false
+# 7.10 Set language and text formats. The currency is part of the locale.
+osx_skip OSX_LANGUAGE || defaults write NSGlobalDomain AppleLanguages -array "${OSX_LANGUAGE:-en}"
+currency="@currency=${OSX_CURRENCY:-USD}"
+osx_skip OSX_CURRENCY && currency=""
+osx_skip OSX_LOCALE || defaults write NSGlobalDomain AppleLocale -string "${OSX_LOCALE:-en_US}${currency}"
+if ! osx_skip OSX_UNITS; then
+    metric=false
+    [[ "${OSX_UNITS:-Inches}" == "Centimeters" ]] && metric=true
+    defaults write NSGlobalDomain AppleMeasurementUnits -string "${OSX_UNITS:-Inches}"
+    defaults write NSGlobalDomain AppleMetricUnits -bool "${metric}"
+fi
 
-# Disable auto-correct
-defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
+# 7.9 Disable auto-correct
+osx_skip OSX_AUTOCORRECT || defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool "${OSX_AUTOCORRECT:-false}"
 
 ###############################################################################
 # Finder                                                                      #
 ###############################################################################
 
-# Finder: allow quitting via ⌘ + Q; doing so will also hide desktop icons
-defaults write com.apple.finder QuitMenuItem -bool true
+# 8.1 Finder: allow quitting via ⌘ + Q; doing so will also hide desktop icons
+osx_skip OSX_FINDER_QUIT || defaults write com.apple.finder QuitMenuItem -bool "${OSX_FINDER_QUIT:-true}"
 
-# Set Desktop as the default location for new Finder windows
-# For other paths, use `PfLo` and `file:///full/path/here/`
-defaults write com.apple.finder NewWindowTarget -string "PfDe"
-defaults write com.apple.finder NewWindowTargetPath -string "file://${HOME}/Desktop/"
+# 8.3 Set Desktop as the default location for new Finder windows
+# Codes: PfDe Desktop, PfHm Home, PfDo Documents
+if ! osx_skip OSX_FINDER_NEW_WINDOW; then
+    case "${OSX_FINDER_NEW_WINDOW:-PfDe}" in
+        PfHm) target_path="file://${HOME}/" ;;
+        PfDo) target_path="file://${HOME}/Documents/" ;;
+        *) target_path="file://${HOME}/Desktop/" ;;
+    esac
+    defaults write com.apple.finder NewWindowTarget -string "${OSX_FINDER_NEW_WINDOW:-PfDe}"
+    defaults write com.apple.finder NewWindowTargetPath -string "${target_path}"
+fi
 
-# Show icons for hard drives, servers, and removable media on the desktop
-defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true
-defaults write com.apple.finder ShowHardDrivesOnDesktop -bool true
-defaults write com.apple.finder ShowMountedServersOnDesktop -bool true
-defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool true
+# 8.4 Show icons for hard drives, servers, and removable media on the desktop
+if ! osx_skip OSX_DESKTOP_DRIVES; then
+    defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool "${OSX_DESKTOP_DRIVES:-true}"
+    defaults write com.apple.finder ShowHardDrivesOnDesktop -bool "${OSX_DESKTOP_DRIVES:-true}"
+    defaults write com.apple.finder ShowMountedServersOnDesktop -bool "${OSX_DESKTOP_DRIVES:-true}"
+    defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool "${OSX_DESKTOP_DRIVES:-true}"
+fi
 
-# Finder: show hidden files by default
-defaults write com.apple.finder AppleShowAllFiles -bool true
+# 8.5 Finder: show hidden files by default
+osx_skip OSX_SHOW_HIDDEN_FILES || defaults write com.apple.finder AppleShowAllFiles -bool "${OSX_SHOW_HIDDEN_FILES:-true}"
 
-# Finder: show all filename extensions
-defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+# 8.6 Finder: show all filename extensions
+osx_skip OSX_SHOW_EXTENSIONS || defaults write NSGlobalDomain AppleShowAllExtensions -bool "${OSX_SHOW_EXTENSIONS:-true}"
 
-# Finder: show status bar
-defaults write com.apple.finder ShowStatusBar -bool true
+# 8.21 Finder: show status bar
+osx_skip OSX_FINDER_STATUS_BAR || defaults write com.apple.finder ShowStatusBar -bool "${OSX_FINDER_STATUS_BAR:-true}"
 
-# Finder: show path bar
-defaults write com.apple.finder ShowPathbar -bool true
+# 8.7 Finder: show path bar
+osx_skip OSX_FINDER_PATH_BAR || defaults write com.apple.finder ShowPathbar -bool "${OSX_FINDER_PATH_BAR:-true}"
 
-# Display full POSIX path as Finder window title
-defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
+# 8.9 Display full POSIX path as Finder window title
+osx_skip OSX_FINDER_POSIX_TITLE || defaults write com.apple.finder _FXShowPosixPathInTitle -bool "${OSX_FINDER_POSIX_TITLE:-true}"
 
-# When performing a search, search the current folder by default
-defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
+# 8.10 When performing a search, search the current folder by default
+osx_skip OSX_FINDER_SEARCH_SCOPE || defaults write com.apple.finder FXDefaultSearchScope -string "${OSX_FINDER_SEARCH_SCOPE:-SCcf}"
 
-# Disable the warning when changing a file extension
-defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
+# 8.11 Disable the warning when changing a file extension
+osx_skip OSX_EXTENSION_WARNING || defaults write com.apple.finder FXEnableExtensionChangeWarning -bool "${OSX_EXTENSION_WARNING:-false}"
 
-# Enable spring loading for directories
-defaults write NSGlobalDomain com.apple.springing.enabled -bool true
+# 8.12 Enable spring loading for directories, with a shorter delay
+if ! osx_skip OSX_SPRING_LOADING; then
+    defaults write NSGlobalDomain com.apple.springing.enabled -bool "${OSX_SPRING_LOADING:-true}"
+    defaults write NSGlobalDomain com.apple.springing.delay -float .5
+fi
 
-# Tweak the spring loading delay for directories
-defaults write NSGlobalDomain com.apple.springing.delay -float .5
+# 8.13 Avoid creating .DS_Store files on network volumes
+osx_skip OSX_NO_NETWORK_DS_STORE || defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool "${OSX_NO_NETWORK_DS_STORE:-true}"
 
-# Avoid creating .DS_Store files on network volumes
-defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+# 8.14 Automatically open a new Finder window when a volume is mounted
+if ! osx_skip OSX_OPEN_ON_MOUNT; then
+    defaults write com.apple.frameworks.diskimages auto-open-ro-root -bool "${OSX_OPEN_ON_MOUNT:-true}"
+    defaults write com.apple.frameworks.diskimages auto-open-rw-root -bool "${OSX_OPEN_ON_MOUNT:-true}"
+    defaults write com.apple.finder OpenWindowForNewRemovableDisk -bool "${OSX_OPEN_ON_MOUNT:-true}"
+fi
 
-# Automatically open a new Finder window when a volume is mounted
-defaults write com.apple.frameworks.diskimages auto-open-ro-root -bool true
-defaults write com.apple.frameworks.diskimages auto-open-rw-root -bool true
-defaults write com.apple.finder OpenWindowForNewRemovableDisk -bool true
+# 8.15 Icon views: item info, labels at the bottom (desktop) and snap to grid
+if ! osx_skip OSX_FINDER_ICON_VIEW; then
+    # Show item info near icons on the desktop and in other icon views
+    /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
+    /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
+    /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
 
-# Show item info near icons on the desktop and in other icon views
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
+    # Show item info at the bottom of the icons on the desktop
+    /usr/libexec/PlistBuddy -c "Set DesktopViewSettings:IconViewSettings:labelOnBottom true" ~/Library/Preferences/com.apple.finder.plist
 
-# Show item info at the bottom of the icons on the desktop
-/usr/libexec/PlistBuddy -c "Set DesktopViewSettings:IconViewSettings:labelOnBottom true" ~/Library/Preferences/com.apple.finder.plist
+    # Enable snap-to-grid for icons on the desktop and in other icon views
+    /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
+    /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
+    /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
+fi
 
-# Enable snap-to-grid for icons on the desktop and in other icon views
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
+# 8.15 Set grid spacing for icons on the desktop and in other icon views
+if ! osx_skip OSX_FINDER_GRID_SPACING; then
+    /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:gridSpacing ${OSX_FINDER_GRID_SPACING:-50}" ~/Library/Preferences/com.apple.finder.plist
+    /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:gridSpacing ${OSX_FINDER_GRID_SPACING:-50}" ~/Library/Preferences/com.apple.finder.plist
+    /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:gridSpacing ${OSX_FINDER_GRID_SPACING:-50}" ~/Library/Preferences/com.apple.finder.plist
+fi
 
-# Set grid spacing for icons on the desktop and in other icon views
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:gridSpacing 50" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:gridSpacing 50" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:gridSpacing 50" ~/Library/Preferences/com.apple.finder.plist
+# 8.15 Set the size of icons on the desktop and in other icon views
+if ! osx_skip OSX_FINDER_ICON_SIZE; then
+    /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:iconSize ${OSX_FINDER_ICON_SIZE:-24}" ~/Library/Preferences/com.apple.finder.plist
+    /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:iconSize ${OSX_FINDER_ICON_SIZE:-24}" ~/Library/Preferences/com.apple.finder.plist
+    /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:iconSize ${OSX_FINDER_ICON_SIZE:-24}" ~/Library/Preferences/com.apple.finder.plist
+fi
 
-# Set the size of icons on the desktop and in other icon views
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:iconSize 24" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:iconSize 24" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:iconSize 24" ~/Library/Preferences/com.apple.finder.plist
+# 8.16 Use list view in all Finder windows by default
+# Four-letter codes for the other view modes: `icnv`, `clmv`, `glyv`
+osx_skip OSX_FINDER_VIEW || defaults write com.apple.finder FXPreferredViewStyle -string "${OSX_FINDER_VIEW:-Nlsv}"
 
-# Use list view in all Finder windows by default
-# Four-letter codes for the other view modes: `icnv`, `clmv`, `Flwv`
-defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
+# 8.17 Disable the warning before emptying the Trash
+osx_skip OSX_TRASH_WARNING || defaults write com.apple.finder WarnOnEmptyTrash -bool "${OSX_TRASH_WARNING:-false}"
 
-# Disable the warning before emptying the Trash
-defaults write com.apple.finder WarnOnEmptyTrash -bool false
+# 8.18 Enable AirDrop over Ethernet and on unsupported Macs running Lion
+osx_skip OSX_AIRDROP_ALL_INTERFACES || defaults write com.apple.NetworkBrowser BrowseAllInterfaces -bool "${OSX_AIRDROP_ALL_INTERFACES:-true}"
 
-# Enable AirDrop over Ethernet and on unsupported Macs running Lion
-defaults write com.apple.NetworkBrowser BrowseAllInterfaces -bool true
+# 8.19 Show the ~/Library folder
+osx_skip OSX_SHOW_LIBRARY || chflags "${OSX_SHOW_LIBRARY:-nohidden}" ~/Library
 
-# Show the ~/Library folder
-chflags nohidden ~/Library
-
-# Expand the following File Info panes:
+# 8.20 Expand the following File Info panes:
 # “General”, “Open with”, and “Sharing & Permissions”
-defaults write com.apple.finder FXInfoPanesExpanded -dict \
-    General -bool true \
-    OpenWith -bool true \
-    Privileges -bool true
+osx_skip OSX_INFO_PANES || defaults write com.apple.finder FXInfoPanesExpanded -dict \
+    General -bool "${OSX_INFO_PANES:-true}" \
+    OpenWith -bool "${OSX_INFO_PANES:-true}" \
+    Privileges -bool "${OSX_INFO_PANES:-true}"
 
 ###############################################################################
 # Dock, Dashboard, and hot corners                                            #
 ###############################################################################
 
-# Enable spring loading for all Dock items
-defaults write com.apple.dock enable-spring-load-actions-on-all-items -bool true
+# 9.4 Enable spring loading for all Dock items
+osx_skip OSX_DOCK_SPRING_LOAD || defaults write com.apple.dock enable-spring-load-actions-on-all-items -bool "${OSX_DOCK_SPRING_LOAD:-true}"
 
-# Show indicator lights for open applications in the Dock
-defaults write com.apple.dock show-process-indicators -bool true
+# 9.5 Show indicator lights for open applications in the Dock
+osx_skip OSX_DOCK_INDICATORS || defaults write com.apple.dock show-process-indicators -bool "${OSX_DOCK_INDICATORS:-true}"
 
-# Don’t group windows by application in Mission Control
+# 9.8 Don’t group windows by application in Mission Control
 # (i.e. use the old Exposé behavior instead)
-defaults write com.apple.dock expose-group-by-app -bool false
+osx_skip OSX_MISSION_CONTROL_GROUP || defaults write com.apple.dock expose-group-by-app -bool "${OSX_MISSION_CONTROL_GROUP:-false}"
 
-# Don’t automatically rearrange Spaces based on most recent use
-defaults write com.apple.dock mru-spaces -bool false
+# 9.9 Don’t automatically rearrange Spaces based on most recent use
+osx_skip OSX_DOCK_MRU_SPACES || defaults write com.apple.dock mru-spaces -bool "${OSX_DOCK_MRU_SPACES:-false}"
 
-# Automatically hide and show the Dock
-defaults write com.apple.dock autohide -bool true
+# 9.10 Automatically hide and show the Dock
+osx_skip OSX_DOCK_AUTOHIDE || defaults write com.apple.dock autohide -bool "${OSX_DOCK_AUTOHIDE:-true}"
 
 ###############################################################################
 # Terminal & Ghostty                                                          #
 ###############################################################################
 
-# Only use UTF-8 in Terminal.app
-defaults write com.apple.terminal StringEncodings -array 4
+# 12.1 Only use UTF-8 in Terminal.app
+osx_skip OSX_TERMINAL_UTF_ONLY || defaults write com.apple.terminal StringEncodings -array 4
 
 # Coding font for the Dracula profiles: Fira Code, else JetBrains Mono.
 font="$(theme_font)"
 font_ps="${font// /}-Regular"
 
-# Import the Dracula profile into Terminal.app and make it the default. With a
+# 12.2 Import the Dracula profile into Terminal.app and make it the default. With a
 # coding font installed it uses that font at 13 pt; ligatures come with the font.
-osascript <<EOD
+osx_skip OSX_TERMINAL_DRACULA || osascript <<EOD
 
 tell application "Terminal"
 
@@ -389,11 +428,13 @@ end tell
 
 EOD
 
-# Ghostty: its built-in Dracula theme and the coding font, no prompt when
-# closing a window. Only these keys change; other lines stay.
-keys=(theme Dracula confirm-close-surface false)
-[[ -n "${font}" ]] && keys+=(font-family "${font}")
-conf_set "${HOME}/.config/ghostty/config" "${keys[@]}"
+# 12.3 Ghostty: its built-in Dracula theme and the coding font; 12.4 no prompt
+# when closing a window. Only these keys change; other lines stay.
+keys=()
+osx_skip OSX_GHOSTTY_DRACULA || keys+=(theme Dracula)
+osx_skip OSX_GHOSTTY_CONFIRM_CLOSE || keys+=(confirm-close-surface "${OSX_GHOSTTY_CONFIRM_CLOSE:-false}")
+[[ -n "${font}" ]] && ! osx_skip OSX_GHOSTTY_DRACULA && keys+=(font-family "${font}")
+[[ ${#keys[@]} -gt 0 ]] && conf_set "${HOME}/.config/ghostty/config" "${keys[@]}"
 
 ###############################################################################
 # Editors                                                                     #
@@ -403,18 +444,20 @@ conf_set "${HOME}/.config/ghostty/config" "${keys[@]}"
 # that are installed. Only the keys named here change; other settings stay.
 font="$(theme_font)"
 
-# VS Code: the Dracula extension, its theme, and the font in the editor and terminal
+# 12b.1 VS Code: the Dracula extension, its theme, and the font in the editor and terminal
 code_bin="$(command -v code || echo "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code")"
-if [[ -x "${code_bin}" ]]; then
+if [[ -x "${code_bin}" ]] && ! osx_skip OSX_EDITOR_VSCODE; then
     "${code_bin}" --install-extension dracula-theme.theme-dracula > /dev/null || warn "Dracula for VS Code failed to install."
     keys=(workbench.colorTheme "Dracula Theme")
     [[ -n "${font}" ]] && keys+=(editor.fontFamily "${font}" terminal.integrated.fontFamily "${font}")
     json_set "${HOME}/Library/Application Support/Code/User/settings.json" "${keys[@]}"
 fi
 
-# Vim: Dracula as a native package; the repo's .vimrc turns it on
+# 12b.2 Vim: Dracula as a native package; the repo's .vimrc turns it on
 vim_pack="${HOME}/.vim/pack/themes/start/dracula"
-if [[ -d "${vim_pack}/.git" ]]; then
+if osx_skip OSX_EDITOR_VIM; then
+    :
+elif [[ -d "${vim_pack}/.git" ]]; then
     git -C "${vim_pack}" pull -q || warn "Could not update Dracula for Vim."
 else
     git clone -q --depth 1 https://github.com/dracula/vim.git "${vim_pack}" || warn "Could not download Dracula for Vim."
@@ -436,20 +479,20 @@ defaults write com.apple.TextEdit "TabWidth" '4'
 # Google Chrome                                                               #
 ###############################################################################
 
-# Allow installing user scripts via GitHub Gist or Userscripts.org
-defaults write com.google.Chrome ExtensionInstallSources -array "https://gist.githubusercontent.com/" "http://userscripts.org/*"
+# 16.1 Allow installing user scripts via GitHub Gist or Userscripts.org
+osx_skip OSX_CHROME_USER_SCRIPTS || defaults write com.google.Chrome ExtensionInstallSources -array "https://gist.githubusercontent.com/" "http://userscripts.org/*"
 
-# Disable the all too sensitive backswipe on trackpads
-defaults write com.google.Chrome AppleEnableSwipeNavigateWithScrolls -bool false
+# 16.2 Disable the all too sensitive backswipe on trackpads and Magic Mouse
+if ! osx_skip OSX_CHROME_SWIPE_BACK; then
+    defaults write com.google.Chrome AppleEnableSwipeNavigateWithScrolls -bool "${OSX_CHROME_SWIPE_BACK:-false}"
+    defaults write com.google.Chrome AppleEnableMouseSwipeNavigateWithScrolls -bool "${OSX_CHROME_SWIPE_BACK:-false}"
+fi
 
-# Disable the all too sensitive backswipe on Magic Mouse
-defaults write com.google.Chrome AppleEnableMouseSwipeNavigateWithScrolls -bool false
+# 16.3 Use the system-native print preview dialog
+osx_skip OSX_CHROME_SYSTEM_PRINT || defaults write com.google.Chrome DisablePrintPreview -bool "${OSX_CHROME_SYSTEM_PRINT:-true}"
 
-# Use the system-native print preview dialog
-defaults write com.google.Chrome DisablePrintPreview -bool true
-
-# Expand the print dialog by default
-defaults write com.google.Chrome PMPrintingExpandedStateForPrint2 -bool true
+# 16.4 Expand the print dialog by default
+osx_skip OSX_CHROME_PRINT_EXPANDED || defaults write com.google.Chrome PMPrintingExpandedStateForPrint2 -bool "${OSX_CHROME_PRINT_EXPANDED:-true}"
 
 ###############################################################################
 # Kill affected applications                                                  #

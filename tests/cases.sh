@@ -87,7 +87,7 @@ while IFS= read -r name; do
     filter_sections scripts/macos.sh "${name}" | bash -n 2>/dev/null || broken="${broken} ${name};"
 done < <(section_names scripts/macos.sh 2>/dev/null)
 check "every section parses on its own${broken}" test -z "${broken}"
-check "the existing Dock id still works" has "$(filter_sections scripts/macos.sh 'Dock, Dashboard, and hot corners' 2>/dev/null)" 'autohide -bool true'
+check "the existing Dock id still works" has "$(filter_sections scripts/macos.sh 'Dock, Dashboard, and hot corners' 2>/dev/null)" 'com.apple.dock autohide'
 
 check "osx can select Editors" has "$(dry --only=Editors osx)" 'would apply: Editors'
 
@@ -280,6 +280,22 @@ check "Copilot left alone when not installed" test ! -e "${tb}/home/.copilot"
 printf '#!/bin/sh\n' > "${tb}/bin/copilot"; chmod +x "${tb}/bin/copilot"; toolbox > /dev/null 2>&1
 check "Copilot gets its own instructions file" grep -q 'ripgrep (rg)' "${tb}/home/.copilot/instructions/toolbox.instructions.md"
 check "brew step refreshes the toolbox" has "$(dry --only=git brew)" 'toolbox'
+
+echo "osx overrides (real Dock section, stubbed commands, throwaway HOME)"
+cp scripts/macos.sh "${TMP}/repo/scripts/macos.sh"
+mkdir -p "${TMP}/home"
+# SUDO_ASKPASS skips the keepalive loop; the stubbed sudo always succeeds.
+dock() {
+    : > "${TMP}/leaks"
+    (cd "${TMP}/repo" && env "$@" HOME="${TMP}/home" SUDO_ASKPASS=/bin/false ONLY='Dock, Dashboard, and hot corners' \
+        DOTS_DIR="${TMP}/repo" bash scripts/macos.sh) > /dev/null 2>&1
+    cat "${TMP}/leaks"
+}
+check "override reaches defaults" has "$(dock OSX_DOCK_AUTOHIDE=false)" 'defaults write com.apple.dock autohide -bool false'
+check "skip leaves a setting alone" lacks "$(dock OSX_DOCK_MRU_SPACES=skip)" 'mru-spaces'
+check "no override keeps today's value" has "$(dock)" 'defaults write com.apple.dock autohide -bool true'
+# shellcheck disable=SC2088
+check "osx_path expands ~" test "$(osx_path '~/My Shots')" = "${HOME}/My Shots"
 
 [[ ${failures} -eq 0 ]] || { echo "${failures} case(s) failed."; exit 1; }
 echo "All cases passed."
