@@ -56,7 +56,7 @@ private struct SettingRow: View {
         HStack(spacing: Spacing.space2) {
             Toggle(isOn: Binding(get: { included }, set: { wizard.include(setting, $0) })) { EmptyView() }
                 .toggleStyle(GradientSwitchStyle()).fixedSize()
-                .accessibilityLabel(setting.name)
+                .accessibilityLabel("Include \(setting.name)")
                 .accessibilityHint("Include this setting")
             Text(setting.name).accessibilityHidden(true)
             InfoButton(title: setting.name, text: setting.info)
@@ -104,6 +104,7 @@ private struct SettingRow: View {
             }
             .frame(width: 160)
             .accessibilityLabel(setting.name)
+            .accessibilityValue(Self.label(number, setting))
             Text(Self.label(number, setting)).font(.ds.caption).foregroundStyle(Color.ds.inkMuted)
                 .monospacedDigit().frame(width: 56, alignment: .leading)
                 .accessibilityHidden(true)
@@ -122,10 +123,13 @@ private struct SettingRow: View {
         }
     }
 
-    /// An empty field goes back to the default; the script never gets an empty value.
+    /// A typed `skip` or an empty field goes back to the default; the screenshot folder must also
+    /// be a path (starting with / or ~). The script never gets an empty or malformed value.
     private func commit() {
         let text = draft.trimmingCharacters(in: .whitespaces)
-        set(text.isEmpty ? setting.default ?? "" : text)
+        let valid = !text.isEmpty && text != "skip"
+            && (setting.id != "OSX_SCREENSHOT_DIR" || text.hasPrefix("/") || text.hasPrefix("~"))
+        set(valid ? text : setting.default ?? "")
         draft = wizard.value(setting)
     }
 

@@ -208,9 +208,9 @@ private struct ItemTile: View {
     @FocusState private var focused: Bool
     @Environment(\.colorSchemeContrast) private var contrast
 
-    /// Click anywhere on the tile, or tab to it and press Space. An invisible checkbox is the
-    /// focusable, accessible toggle (VoiceOver reads "checkbox, checked") and the tile draws
-    /// the focus ring; the ⓘ button is a separate accessible element.
+    /// Click anywhere on the tile, or tab to it and press Space or Return. The tile is focusable
+    /// and draws the focus ring; RoundTick's accessibility representation is the toggle
+    /// (VoiceOver reads "checkbox, checked"); the ⓘ button is a separate accessible element.
     var body: some View {
         let installed = item.bundleID.map { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) != nil } ?? false
         HStack(alignment: .top, spacing: Spacing.space2) {
@@ -225,14 +225,11 @@ private struct ItemTile: View {
                 if installed { StatusLabel(.installed).accessibilityHidden(true) }
             }
             Spacer(minLength: 0)
-            // RoundTick is the visible mark; the invisible checkbox stays the one accessible toggle.
-            ZStack {
-                RoundTick(isOn: isOn).accessibilityHidden(true)
-                Toggle(item.name, isOn: Binding(get: { isOn }, set: { _ in toggle() }))
-                    .toggleStyle(.checkbox).labelsHidden().opacity(0).allowsHitTesting(false)
-                    .focused($focused)
-                    .accessibilityHint(installed ? "\(item.summary). Installed" : item.summary)
-            }
+            RoundTick(isOn: isOn)
+                .accessibilityRepresentation {
+                    Toggle(item.name, isOn: Binding(get: { isOn }, set: { _ in toggle() }))
+                        .accessibilityHint(installed ? "\(item.summary). Installed" : item.summary)
+                }
         }
         .padding(Spacing.space2 + Spacing.space1)
         .padding(.bottom, item.packages.count > 1 ? Spacing.space4 : 0)
@@ -246,6 +243,9 @@ private struct ItemTile: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: toggle)
+        .focusable()
+        .focused($focused)
+        .onKeyPress(keys: [.space, .return]) { _ in toggle(); return .handled }
         // Outside the tap area's action, so opening details doesn't tick the tile.
         .overlay(alignment: .bottomTrailing) {
             if item.packages.count > 1 {

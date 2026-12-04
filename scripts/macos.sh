@@ -186,7 +186,7 @@ osx_skip OSX_ACTIVITY_PROCESSES || defaults write com.apple.ActivityMonitor Show
 
 # 6.4 Sort Activity Monitor results by CPU usage
 if ! osx_skip OSX_ACTIVITY_SORT; then
-    defaults write com.apple.ActivityMonitor SortColumn -string "${OSX_ACTIVITY_SORT:-CPUUsage}"
+    defaults write com.apple.ActivityMonitor SortColumn -string "CPUUsage"
     defaults write com.apple.ActivityMonitor SortDirection -int 0
 fi
 

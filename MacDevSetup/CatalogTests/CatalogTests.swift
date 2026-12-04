@@ -72,6 +72,7 @@ final class CatalogTests: XCTestCase {
         for setting in settings {
             let known = script.contains("${\(setting.id):-") || script.contains("osx_skip \(setting.id)")
             XCTAssertTrue(known, setting.id)
+            if setting.kind == .action { XCTAssertFalse(script.contains("${\(setting.id):-"), "\(setting.id) is an action") }
             // The default is the script's own fallback literal (a leading ~ means ${HOME}, which osx_path expands).
             if let value = setting.default, setting.id != "OSX_SCREENSHOT_DIR" {
                 XCTAssertTrue(script.contains("${\(setting.id):-\(value)}"), "\(setting.id) default \(value)")

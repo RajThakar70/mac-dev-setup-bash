@@ -21,7 +21,7 @@ User runs `tests/vm.sh --app` with `./.dots --yes osx` and the font casks to che
 
 ## Open questions
 - `ShowCategory` 101-103 for 6.3 (`OSX_ACTIVITY_PROCESSES`, Activity Monitor) unverified on macOS 27.
-- No logo found for Kiro, Antigravity, ChatGPT, Codex CLI, Tart, ImageMagick, Fira Code (SF Symbol used).
+- No logo found for Kiro, Antigravity, Antigravity CLI, ChatGPT, Codex CLI, Tart, ImageMagick, Fira Code (SF Symbol used).
 - Script refactor (2026-11-29) is complete, checked by tests and dry runs only; no real install since.
 - Homebrew install on a Mac without it is untested (VM image already has it).
 - `tests/smoke.sh` printed "rm: Directory not empty" on cleanup in the VM; harmless, not investigated.
