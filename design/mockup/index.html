@@ -5,9 +5,7 @@
 <title>Mac Dev Setup mockup</title>
 <style>
 /* Colours, type, spacing, radius: copied from the design system's tokens.json */
-:root{--bg:#faf8ff;--surface:#f1edfa;--terminal:#1a1229;--terminal-ink:#e9e4f5;--border:#8a819c;--ink:#1a1229;--ink-muted:#5a526e;--accent:#8614ff;--on-accent:#fff;--accent-ink:#8614ff;--signal:#8eff14;--success:#2f6300;--warning:#9a5200;--error:#c4213f;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0b16;--surface:#1a1526;--terminal:#07050c;--border:#6e6487;--ink:#f1edf9;--ink-muted:#a9a1bd;--accent-ink:#b48cff;--success:#8eff14;--warning:#ffb020;--error:#ff6b81;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0e0b16;--surface:#1a1526;--terminal:#07050c;--border:#6e6487;--ink:#f1edf9;--ink-muted:#a9a1bd;--accent-ink:#b48cff;--success:#8eff14;--warning:#ffb020;--error:#ff6b81;color-scheme:dark}
+:root{--bg:#0f0d0c;--surface:#1a1716;--terminal:#0a0807;--terminal-ink:#f1ece9;--border:#776d68;--ink:#f7f2ef;--ink-muted:#a89d97;--accent:#f97316;--accent-end:#ec4899;--on-accent:#fff;--accent-ink:#fb923c;--signal:#fb923c;--success:#4ade80;--warning:#facc15;--error:#f87171;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 body{font:13px/18px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:var(--surface);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:16px}
 code,pre{font:12px/18px ui-monospace,"SF Mono",Menlo,monospace}
@@ -18,7 +16,7 @@ aside{background:var(--surface);padding:16px;display:flex;flex-direction:column;
 .logo b{background:var(--terminal);color:var(--signal);border-radius:4px;padding:0 6px;font-family:ui-monospace,monospace}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid var(--border);border-radius:6px;padding:4px 16px}
 button:disabled{opacity:.4;cursor:default}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent-end));border-color:var(--accent);color:var(--on-accent);font-weight:600}
 :focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
 nav button{display:flex;gap:8px;align-items:center;border:0;text-align:left;padding:4px 8px;color:var(--ink-muted);width:100%}
 nav button[aria-current]{color:var(--ink);font-weight:600;font-size:15px}

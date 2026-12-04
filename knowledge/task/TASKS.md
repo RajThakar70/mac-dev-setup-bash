@@ -33,3 +33,6 @@
 - [x] Review the full list of installed apps and tools (done 2026-12-04)
 - [x] Decide on and add proposed AI tools and modern CLIs (done 2026-12-04)
 - [ ] VM run: new Brewfile items and the Ghostty Dracula setup, and the AI toolbox list (user)
+
+## 2026-12-05
+- [ ] VM run: UI redesign cases G–I (user)

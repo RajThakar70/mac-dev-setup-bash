@@ -36,3 +36,7 @@ Cases 5, 8 and 10 are manual: `KEEP=1 tests/vm.sh '<command>'`. The base image a
 | D | Press Stop during a long install | Current item "Failed", the rest "Queued" |
 | E | Tick macOS defaults "Finder" only | One row; Finder shows hidden files afterwards |
 | F | Quit the app mid-install, reopen | No script left running; a new install works |
+| G | Change key repeat, untick one Dock row, then Install | `defaults read -g KeyRepeat` shows the value; the Dock setting is untouched |
+| H | Hover or keyboard-focus an ⓘ button | Info popover opens with the description |
+| I | Open the Tools page with the apps uninstalled | Icons show for every item |
+| J | Type a screenshot folder, switch tab without pressing Return | The value is kept |

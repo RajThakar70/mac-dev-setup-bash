@@ -4,6 +4,8 @@ Refer to a setting by its number when asking for a change. Update this file with
 
 - **App:** on / off = offered in the app, ticked or not by default; "no" = only the CLI applies it. `./.dots osx` and `all` apply every section.
 - **Var:** the `OSX_*` environment variable the app sets when a value is changed; unset means today's value, `skip` leaves the setting untouched. Action settings (no value) only take `skip`. Full list of values: `scripts/macos.sh`.
+- `OSX_LOCALE=skip` also drops the currency (7.10). Toggles that aren't boolean take literals `on`/`off`, `1`/`0` or `nohidden`/`hidden`, as the script documents.
+- From Terminal, set a value for one run: `OSX_KEY_REPEAT=6 ./.dots --only=… osx`.
 - **Flags:** [sudo] needs the password. [unverified] the behavior or preference on macOS 27.2.1 is unverified. [review] worth a deliberate decision.
 
 ## Always runs, even with `--only`
