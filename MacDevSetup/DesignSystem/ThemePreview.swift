@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Every colour in both appearances, plus type, status and product icons.
+/// Every colour, plus type, status, product icons and the Ember components.
 public struct ThemePreview: View {
     public init() {}
 
@@ -10,7 +10,6 @@ public struct ThemePreview: View {
 
     public var body: some View {
         HStack(alignment: .top, spacing: 0) {
-            column("Light", .light)
             column("Dark", .dark)
         }
     }
@@ -41,6 +40,8 @@ public struct ThemePreview: View {
             .padding(Spacing.space2)
             .background(Color.ds.terminal, in: RoundedRectangle(cornerRadius: Radius.lg))
             ForEach(DSStatus.allCases, id: \.self) { StatusLabel($0) }
+            Divider()
+            Components()
             HStack(spacing: Spacing.space2) {
                 ProductIcon(bundleID: "com.microsoft.VSCode", asset: "visualstudiocode", fallback: "chevron.left.forwardslash.chevron.right")
                 ProductIcon(bundleID: "com.google.Chrome", asset: "googlechrome", fallback: "globe")
@@ -60,6 +61,20 @@ public struct ThemePreview: View {
         .frame(width: 280, alignment: .leading)
         .background(Color.ds.bg)
         .environment(\.colorScheme, scheme)
+    }
+}
+
+private struct Components: View {
+    @State private var tab = 1
+    @State private var on = true
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.space2) {
+            DSSegmentedPicker(selection: $tab, options: [(1, "Apps"), (2, "Tools")])
+            HStack { RoundTick(isOn: true); RoundTick(isOn: false) }
+            Toggle("Switch", isOn: $on).toggleStyle(GradientSwitchStyle())
+            HStack { Button("Continue") {}.buttonStyle(PrimaryButtonStyle()); InfoButton(title: "Git", text: "Version control.") }
+        }
     }
 }
 

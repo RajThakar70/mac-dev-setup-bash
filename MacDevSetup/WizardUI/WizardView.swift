@@ -189,21 +189,6 @@ public struct WizardView: View {
     }
 }
 
-/// Violet fill even when the window isn't key, which the system's prominent style doesn't keep.
-private struct PrimaryButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.ds.body.weight(.semibold))
-            .foregroundStyle(Color.ds.onAccent)
-            .padding(.horizontal, Spacing.space4)
-            .padding(.vertical, Spacing.space1)
-            .background(Color.ds.accent, in: RoundedRectangle(cornerRadius: Radius.md))
-            .opacity(!isEnabled ? 0.4 : configuration.isPressed ? 0.8 : 1)
-    }
-}
-
 private struct ItemTile: View {
     let item: Catalog.Item
     let details: [String: String]

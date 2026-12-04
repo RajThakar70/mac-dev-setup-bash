@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 // Design system rules that code can enforce. The others are in the doc comments in Theme.swift:
-// accent is for action fills only; signal only on dark surfaces or the terminal panel.
+// accent is for action fills only; the app is dark-only.
 
 /// Status is always a symbol plus a word, never colour alone.
 public enum DSStatus: CaseIterable, Sendable {
@@ -95,5 +95,148 @@ public struct ProductIcon: View {
         .frame(width: 32, height: 32)
         .frame(width: 40, height: 40)
         .accessibilityHidden(true)
+    }
+}
+
+public extension LinearGradient {
+    /// Orange to pink at 135 degrees: primary button, ticks, switch, selected segment.
+    static let dsAccent = LinearGradient(colors: [.ds.accent, .ds.accentEnd], startPoint: .topLeading, endPoint: .bottomTrailing)
+}
+
+/// Gradient fill even when the window isn't key, which the system's prominent style doesn't keep.
+public struct PrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    public init() {}
+
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.ds.body.weight(.semibold))
+            .foregroundStyle(Color.ds.onAccent)
+            .padding(.horizontal, Spacing.space4)
+            .padding(.vertical, Spacing.space1)
+            .background(LinearGradient.dsAccent, in: RoundedRectangle(cornerRadius: Radius.md))
+            .opacity(!isEnabled ? 0.4 : configuration.isPressed ? 0.8 : 1)
+    }
+}
+
+/// A soft glow in the top-right corner, behind the content.
+public struct GlowBackground: View {
+    public init() {}
+    public var body: some View {
+        ZStack {
+            Color.ds.bg
+            RadialGradient(colors: [Color.ds.glow.opacity(0.35), .clear], center: .topTrailing, startRadius: 0, endRadius: 420)
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// Segmented tabs: the selected one is filled with the accent gradient.
+public struct DSSegmentedPicker<T: Hashable>: View {
+    @Binding var selection: T
+    let options: [(T, String)]
+    public init(selection: Binding<T>, options: [(T, String)]) {
+        _selection = selection
+        self.options = options
+    }
+
+    public var body: some View {
+        HStack(spacing: 2) {
+            ForEach(options, id: \.0) { value, title in
+                let on = value == selection
+                Button { selection = value } label: {
+                    Text(title)
+                        .font(.ds.body.weight(.semibold))
+                        .foregroundStyle(on ? Color.ds.onAccent : Color.ds.inkMuted)
+                        .padding(.horizontal, Spacing.space4)
+                        .padding(.vertical, Spacing.space1)
+                        .background { if on { Capsule().fill(LinearGradient.dsAccent) } }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(2)
+        .background(Color.ds.surface, in: Capsule())
+        .overlay(Capsule().stroke(Color.ds.border.opacity(0.5)))
+    }
+}
+
+/// Round tick: gradient with a check when on, an empty ring when off.
+public struct RoundTick: View {
+    let isOn: Bool
+    public init(isOn: Bool) { self.isOn = isOn }
+    public var body: some View {
+        ZStack {
+            if isOn {
+                Circle().fill(LinearGradient.dsAccent)
+                Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).foregroundStyle(Color.ds.onAccent)
+            } else {
+                Circle().stroke(Color.ds.border, lineWidth: 1.5)
+            }
+        }
+        .frame(width: 20, height: 20)
+        .accessibilityHidden(true)
+    }
+}
+
+public struct GradientSwitchStyle: ToggleStyle {
+    public init() {}
+    public func makeBody(configuration: Configuration) -> some View {
+        Button { configuration.isOn.toggle() } label: {
+            HStack {
+                configuration.label
+                Spacer()
+                Capsule()
+                    .fill(configuration.isOn ? AnyShapeStyle(LinearGradient.dsAccent) : AnyShapeStyle(Color.ds.border))
+                    .frame(width: 38, height: 22)
+                    .overlay(alignment: configuration.isOn ? .trailing : .leading) {
+                        Circle().fill(.white).padding(2)
+                    }
+                    .animation(.easeOut(duration: 0.15), value: configuration.isOn)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label } }
+    }
+}
+
+/// An info button: hover (after a beat) or click opens a popover with the text.
+public struct InfoButton: View {
+    let title: String
+    let text: String
+    @State private var shown = false
+    @State private var hover: Task<Void, Never>?
+    public init(title: String, text: String) {
+        self.title = title
+        self.text = text
+    }
+
+    public var body: some View {
+        Button { hover?.cancel(); shown.toggle() } label: {
+            Image(systemName: "info.circle").foregroundStyle(Color.ds.inkMuted)
+        }
+        .buttonStyle(.plain)
+        .onHover { inside in
+            hover?.cancel()
+            guard inside, !shown else { return }
+            hover = Task {
+                try? await Task.sleep(for: .milliseconds(400))
+                if !Task.isCancelled { shown = true }
+            }
+        }
+        .popover(isPresented: $shown) {
+            Text(text)
+                .font(.ds.body)
+                .foregroundStyle(Color.ds.ink)
+                .padding(Spacing.space4)
+                .frame(width: 260, alignment: .leading)
+                .background(Color.ds.popover)
+        }
+        .help(text)
+        .accessibilityLabel("About \(title)")
+        .accessibilityHint(text)
     }
 }

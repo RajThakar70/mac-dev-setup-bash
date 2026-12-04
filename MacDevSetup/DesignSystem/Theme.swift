@@ -2,31 +2,37 @@
 import SwiftUI
 
 public struct DSColors: Sendable {
-    /// Window background and the content area of every wizard step. Near-black and near-white, both tinted toward the violet.
+    /// Window background and the content area of every wizard step. Warm near-black.
     public let bg = Color("bg", bundle: .module)
     /// Sidebar step list and option tiles. One level above bg; never nest surface on surface.
     public let surface = Color("surface", bundle: .module)
-    /// The command-preview panel and install log. Dark in BOTH themes so it reads as a real terminal; give it a 1px border in dark, where it sits close to bg.
+    /// Info popovers and menus floating above surface.
+    public let popover = Color("popover", bundle: .module)
+    /// The command-preview panel and install log. Give it a 1px border, where it sits close to bg.
     public let terminal = Color("terminal", bundle: .module)
     /// Command text on terminal (14:1+).
     public let terminalInk = Color("terminal-ink", bundle: .module)
-    /// Control borders: unselected option tiles, checkboxes, text fields, the terminal panel in dark. 3:1+ on bg and surface; 1px.
+    /// Control borders: unselected option tiles, checkboxes, text fields, the terminal panel. 3:1+ on bg and surface; 1px.
     public let border = Color("border", bundle: .module)
     /// Primary text and icons on bg and surface (15:1+).
     public let ink = Color("ink", bundle: .module)
     /// Secondary text: option descriptions, step counters, captions (6:1+).
     public let inkMuted = Color("ink-muted", bundle: .module)
-    /// Brand violet, exact. Fills only: the primary button (Continue / Install), the selected-tile check badge, the current step marker. Text on it uses on-accent.
+    /// Gradient start (orange). With accent-end it fills the primary button, selected ticks, the switch and the current step marker. Text on it uses on-accent.
     public let accent = Color("accent", bundle: .module)
-    /// Text and icons on accent (5.9:1).
+    /// Gradient end (pink), at 135 degrees from accent.
+    public let accentEnd = Color("accent-end", bundle: .module)
+    /// Text and icons on the accent gradient.
     public let onAccent = Color("on-accent", bundle: .module)
-    /// Violet as text or line on bg and surface: links, the selected tile border (2px), focus rings. Lightened in dark, where pure #8614ff is only 3.3:1.
+    /// Orange as text or line on bg and surface: links, the selected tile border (2px), focus rings.
     public let accentInk = Color("accent-ink", bundle: .module)
-    /// Brand lime, exact. The prompt $ and cursor in the terminal panel, the progress bar, completed-step dots. On a light background it nearly disappears (1.2:1), so in Light use it only on terminal, accent or behind on-signal text.
+    /// Soft radial glow behind the window content, drawn at about 35% opacity.
+    public let glow = Color("glow", bundle: .module)
+    /// The prompt $ and cursor in the terminal panel, the progress bar, completed-step dots.
     public let signal = Color("signal", bundle: .module)
-    /// Text on signal (15:1).
+    /// Text on signal.
     public let onSignal = Color("on-signal", bundle: .module)
-    /// Installed / step complete, as text or icon on bg and surface. Lime in Dark; deep green in Light for contrast. Always with a checkmark symbol and a label.
+    /// Installed / step complete, as text or icon. Always with a checkmark symbol and a label.
     public let success = Color("success", bundle: .module)
     /// Needs attention but can continue: already installed, restart needed, large download. Always with an exclamation-triangle symbol and a label.
     public let warning = Color("warning", bundle: .module)
@@ -37,14 +43,17 @@ public struct DSColors: Sendable {
         [
             ("bg", bg),
             ("surface", surface),
+            ("popover", popover),
             ("terminal", terminal),
             ("terminal-ink", terminalInk),
             ("border", border),
             ("ink", ink),
             ("ink-muted", inkMuted),
             ("accent", accent),
+            ("accent-end", accentEnd),
             ("on-accent", onAccent),
             ("accent-ink", accentInk),
+            ("glow", glow),
             ("signal", signal),
             ("on-signal", onSignal),
             ("success", success),

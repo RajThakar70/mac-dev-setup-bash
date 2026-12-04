@@ -20,10 +20,13 @@ struct MacDevSetupApp: App {
 
     var body: some Scene {
         Window("Mac Dev Setup", id: "main") {
-            switch catalog {
-            case .success(let catalog): WizardView(catalog: catalog, runner: Self.runner)
-            case .failure(let error): Text("Couldn't load the catalog: \(error.localizedDescription)").padding()
+            Group {
+                switch catalog {
+                case .success(let catalog): WizardView(catalog: catalog, runner: Self.runner)
+                case .failure(let error): Text("Couldn't load the catalog: \(error.localizedDescription)").padding()
+                }
             }
+            .preferredColorScheme(.dark)
         }
         .defaultSize(width: 980, height: 680)
     }

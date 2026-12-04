@@ -30,6 +30,27 @@ final class ThemeTests: XCTestCase {
         }
     }
 
+    private func loadTokens() throws -> [String: [String: String]] {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("../../design/tokens.json")
+        let tokens = try JSONDecoder().decode(Tokens.self, from: Data(contentsOf: url)).color.tokens
+        return Dictionary(uniqueKeysWithValues: tokens.map { ($0.name, $0.value) })
+    }
+
+    func testDarkOnly() throws {
+        for (name, value) in try loadTokens() { XCTAssertEqual(value["light"], value["dark"], name) }
+    }
+
+    func testEmberTokens() throws {
+        let tokens = try loadTokens()
+        XCTAssertEqual(tokens["accent"]?["dark"], "#f97316")
+        XCTAssertEqual(tokens["accent-end"]?["dark"], "#ec4899")
+        XCTAssertNotNil(tokens["glow"])
+        let warning = try XCTUnwrap(tokens["warning"]?["dark"])
+        let rgb = [1, 3, 5].map { Int(warning.dropFirst($0).prefix(2), radix: 16)! }
+        XCTAssertTrue(rgb[0] >= 0xe0 && rgb[1] >= 0xc0 && rgb[2] < 0x60, warning)
+    }
+
     func testEveryStatusHasSymbolAndLabel() {
         for status in DSStatus.allCases {
             XCTAssertNotNil(NSImage(systemSymbolName: status.symbol, accessibilityDescription: nil), status.symbol)
