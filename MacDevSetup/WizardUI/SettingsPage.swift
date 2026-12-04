@@ -63,7 +63,7 @@ private struct SettingRow: View {
             Spacer(minLength: Spacing.space2)
             Group {
                 if setting.kind != .action, wizard.value(setting) != setting.default {
-                    Button("Reset") { wizard.set(setting, to: setting.default ?? "") }
+                    Button("Reset") { wizard.set(setting, to: setting.default ?? ""); draft = wizard.value(setting) }
                         .buttonStyle(.link).font(.ds.caption)
                         .accessibilityLabel("Reset \(setting.name)")
                 }
@@ -82,13 +82,10 @@ private struct SettingRow: View {
         let options = setting.options ?? []
         switch setting.kind {
         case .toggle where options.count == 2:
-            let label = options.first { $0.value == value }?.label ?? value
-            Toggle(isOn: Binding(get: { value == options[0].value },
-                                 set: { set($0 ? options[0].value : options[1].value) })) {
-                Text(label).foregroundStyle(Color.ds.inkMuted)
-            }
-            .toggleStyle(GradientSwitchStyle()).fixedSize()
-            .accessibilityLabel(setting.name).accessibilityValue(label)
+            DSSegmentedPicker(selection: Binding(get: { value }, set: set), options: options.map { ($0.value, $0.label) })
+                .fixedSize()
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(setting.name)
         case .choice:
             Picker(setting.name, selection: Binding(get: { value }, set: set)) {
                 ForEach(options, id: \.value) { Text($0.label).tag($0.value) }
@@ -118,6 +115,8 @@ private struct SettingRow: View {
                 .onChange(of: value) { if !editing { draft = value } }
                 .onSubmit(commit)
                 .onChange(of: editing) { if !editing { commit() } }
+                // Tab change, Continue or sidebar can remove the row without moving focus.
+                .onDisappear { if draft != wizard.value(setting) { commit() } }
         default:
             EmptyView()  // actions only run or skip
         }
