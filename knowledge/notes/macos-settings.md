@@ -1,6 +1,6 @@
 # What `scripts/macos.sh` changes
 
-Refer to a setting by its number when asking for a change. Update this file with the script. See [macOS review](macos-review.md) for current behavior, sources and the original commented settings.
+Refer to a setting by its number when asking for a change. Update this file with the script. See [macOS review](macos-review.md) for current behavior and sources. The script has no commented-out settings left; numbers of deleted settings are not reused.
 
 - **App:** on / off = offered in the app, ticked or not by default; "no" = only the CLI applies it. `./.dots osx` and `all` apply every section.
 - **Flags:** [sudo] needs the password. [unverified] the behavior or preference on macOS 27.2.1 is unverified. [review] worth a deliberate decision.
@@ -9,7 +9,7 @@ Refer to a setting by its number when asking for a change. Update this file with
 
 - 0.1 Quits System Settings. [review]
 - 0.2 Prepares admin access, even for sections that don't need it. The CLI may prompt upfront and the app uses its password helper.
-- 0.3 At the end, force-quits Activity Monitor, Address Book, Calendar, Contacts, cfprefsd, Dock, Finder, Google Chrome, SystemUIServer, iCal. [review] unsaved work in these apps can be lost.
+- 0.3 At the end, force-quits Activity Monitor, cfprefsd, Dock, Finder, Google Chrome, SystemUIServer. [review] unsaved work in these apps can be lost.
 - Nothing records the previous values, so there is no undo.
 
 ## 1. General UI/UX (app: on)
@@ -26,16 +26,10 @@ Refer to a setting by its number when asking for a change. Update this file with
 | 1.11 | Help Viewer windows don't float | [unverified] |
 | 1.12 | Login window clock shows host name and system info | [sudo] |
 | 1.13 | Restart automatically after a freeze | [sudo] |
-| 1.14 | Computer never sleeps | [sudo] [review] battery drain on laptops |
-| 1.15 | Request daily software update checks | [unverified] |
+| 1.14 | Sleep after 60 minutes (`pmset -a sleep 60`) | [sudo] |
 | 1.16 | Smart quotes off | |
 | 1.17 | Smart dashes off | |
-
-Commented out: computer name, standby delay, green highlight, always show scrollbars, smooth scrolling, "Are you sure you want to open" dialog, Resume, automatic app termination, crash reporter, QuickLook UTF-8 fix, sleep after 60 min, Notification Center, custom wallpaper.
-
-## 2. SSD-specific tweaks (app: no)
-
-Everything is commented out (local snapshots, hibernation and sleep image, motion sensor). The section does nothing. [review] delete.
+| 1.18 | Resume off: apps don't reopen their windows after quitting | |
 
 ## 3. Screen (app: on)
 
@@ -43,30 +37,21 @@ Everything is commented out (local snapshots, hibernation and sleep image, motio
 | --- | --- | --- |
 | 3.1 | Require password immediately after sleep or screen saver | [unverified] check in System Settings; this is a security setting |
 | 3.2 | Save screenshots to `~/Pictures/Screenshots` using the macOS 27 location key (folder is created) | |
-| 3.3 | Request PNG screenshots | [unverified] HDR interaction |
 | 3.4 | No shadow in window screenshots | |
 | 3.5 | Turn on font smoothing for this Mac | |
-| 3.6 | Request additional HiDPI display modes | [sudo] [unverified] |
-
-Commented out: screenshots to Desktop.
 
 ## 4. Spotlight (app: on)
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 4.1 | Request results only for Applications, System Settings, Folders, PDF, Fonts. Off: Documents, Messages, Contacts, Events, Images, Bookmarks, Music, Movies, Presentations, Spreadsheets, Source, definitions, conversions, calculator, web search, suggestions | [unverified] [review] |
-| 4.2 | Turn indexing on for the main volume | [sudo] |
+| 4.1 | `com.apple.Spotlight` results only for Applications, System Settings, Folders, PDF, Fonts. Off: Documents, Messages, Contacts, Events, Images, Bookmarks, Music, Movies, Presentations, Spreadsheets, Source, definitions, conversions, calculator, web search, suggestions | [unverified] [review] |
 | 4.3 | Erase and rebuild the whole index | [sudo] [review] slow, heavy |
-
-Commented out: hide the Spotlight menu item and exclude newly mounted volumes.
 
 ## 5. Time Machine (app: on)
 
 | No. | Change | Flags |
 | --- | --- | --- |
 | 5.1 | Don't offer new disks as backup drives | |
-
-Commented out: disable local Time Machine backups.
 
 ## 6. Activity Monitor (app: on)
 
@@ -82,14 +67,12 @@ Commented out: disable local Time Machine backups.
 | No. | Change | Flags |
 | --- | --- | --- |
 | 7.3 | Natural scrolling on | |
-| 7.4 | Higher Bluetooth audio bitpool | [unverified] |
 | 7.5 | Keyboard access to all dialog controls | |
 | 7.6 | Ctrl + scroll zooms the screen, following keyboard focus | |
 | 7.7 | Key repeat instead of the accent popup | |
 | 7.8 | Very fast key repeat (rate 1, delay 15) | [review] |
 | 7.9 | Auto-correct off | |
-
-Commented out: language and units, timezone, iTunes media keys.
+| 7.10 | Language English, US locale with dollars, inches, no metric units | [review] personal choice |
 
 ## 8. Finder (app: on)
 
@@ -101,7 +84,6 @@ Commented out: language and units, timezone, iTunes media keys.
 | 8.5 | Show hidden files | [review] |
 | 8.6 | Show all filename extensions | |
 | 8.7 | Show path bar | |
-| 8.8 | Select text in Quick Look | [unverified] |
 | 8.9 | Request full POSIX path in window title | [unverified] |
 | 8.10 | Search the current folder by default | |
 | 8.11 | No warning when changing an extension | [review] |
@@ -114,8 +96,7 @@ Commented out: language and units, timezone, iTunes media keys.
 | 8.18 | AirDrop over any network interface | [unverified] |
 | 8.19 | Show `~/Library` | |
 | 8.20 | Request expanded General, Open With and Sharing & Permissions in Get Info | [unverified] |
-
-Commented out: status bar, skip disk image verification, secure Trash, SuperDrive, Dropbox icons.
+| 8.21 | Show status bar | |
 
 ## 9. Dock (app: on)
 
@@ -136,17 +117,11 @@ Commented out: status bar, skip disk image verification, secure Trash, SuperDriv
 | 12.3 | Open iTerm if installed and import Solarized Dark colours (not made default) | [review] |
 | 12.4 | iTerm: no quit prompt | |
 
-Commented out: focus follows mouse.
-
-## 13. Address Book, iCal, TextEdit, Disk Utility (app: no)
+## 13. TextEdit (app: no)
 
 | No. | Change | Flags |
 | --- | --- | --- |
-| 13.1 | Address Book and iCal debug menus | [unverified] |
 | 13.2 | TextEdit: plain text, UTF-8, tab width 4 | |
-| 13.3 | Disk Utility debug menu and advanced image options | [unverified] |
-
-Commented out: Dashboard developer mode.
 
 ## 16. Chrome (app: off)
 
