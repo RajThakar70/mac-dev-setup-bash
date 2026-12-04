@@ -20,8 +20,8 @@ Apps review is fully applied: removals, bootstrap exclusions (incl. `.gdbinit`),
 User runs `tests/vm.sh --app` with `./.dots --yes osx` and the font casks to check the Dracula Terminal/Ghostty/editor setup, sleep 60 and language settings. Then the app cases in `tests/README.md`. Then plan step 6 (port scripts to Swift) or retry (step 7). VM cases 5, 8, 10 still unrun. In the VM app run, tick macOS updates: the base image has too little space, so the skip dialog should appear, and macOS 27 must not be offered.
 
 ## Open questions
-- `ShowCategory` 101-103 (Finder 8.20) unverified on macOS 27.
-- 8 items still have SF Symbols, not logos (see app.md).
+- `ShowCategory` 101-103 for 6.3 (`OSX_ACTIVITY_PROCESSES`, Activity Monitor) unverified on macOS 27.
+- No logo found for Kiro, Antigravity, ChatGPT, Codex CLI, Tart, ImageMagick, Fira Code (SF Symbol used).
 - Script refactor (2026-11-29) is complete, checked by tests and dry runs only; no real install since.
 - Homebrew install on a Mac without it is untested (VM image already has it).
 - `tests/smoke.sh` printed "rm: Directory not empty" on cleanup in the VM; harmless, not investigated.

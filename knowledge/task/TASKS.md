@@ -35,4 +35,4 @@
 - [ ] VM run: new Brewfile items and the Ghostty Dracula setup, and the AI toolbox list (user)
 
 ## 2026-12-05
-- [ ] VM run: UI redesign cases G–I (user)
+- [ ] VM run: UI redesign cases G–J (user)
