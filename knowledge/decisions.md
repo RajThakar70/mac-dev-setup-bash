@@ -8,3 +8,4 @@
 - 2026-12-04: Fira Code wins when both coding fonts are installed. Editor settings are merged key by key (`json_set`), never overwritten. Why: user's choice in the review.
 - 2026-12-04: Resume off and language/units became active settings. Why: user chose "make active".
 - 2026-12-04: Native sidebar, checkbox tiles and macOS type sizes (26/17/13); brand colours kept. Why: user approved the ui-ux-pro-max design pass; the skill's suggested web palette and Google fonts didn't suit a native app.
+- 2026-12-04: Apple updates: Command Line Tools update first and on their own; macOS updates are opt-in (unticked, `[y/N]` in the CLI) and never include the next major macOS; low space asks to skip. Why: `--all` pulled in macOS 27 and, when space was short, refused everything including CLT.

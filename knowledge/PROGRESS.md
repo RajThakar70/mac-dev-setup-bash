@@ -8,10 +8,10 @@ Install engine built; password flow proven in the VM with a stand-in helper.
 
 The user's macOS 27 review decisions are applied to `scripts/macos.sh`. Fonts (Fira Code, JetBrains Mono) and the Dracula theme are built; checked by tests and dry runs only.
 
-Low disk space for Apple updates is now detected (softwareupdate exits 0 in that case). The CLI and the app ask whether to skip; checked with fake softwareupdate tests only.
+Low disk space for Apple updates is now detected (softwareupdate exits 0 in that case). The CLI and the app ask whether to skip. Command Line Tools now update on their own, first; macOS updates are opt-in (unticked in the wizard) and never include the next major macOS. Checked with fake softwareupdate tests only.
 
 ## Next step
-User runs `tests/vm.sh --app` with `./.dots --yes osx` and the font casks to check the Dracula Terminal/iTerm2/editor setup, sleep 60 and language settings. Then the app cases in `tests/README.md`. Then plan step 6 (port scripts to Swift) or retry (step 7). VM cases 5, 8, 10 still unrun. In the VM app run, tick Apple updates: the base image has too little space, so the skip dialog should appear.
+User runs `tests/vm.sh --app` with `./.dots --yes osx` and the font casks to check the Dracula Terminal/iTerm2/editor setup, sleep 60 and language settings. Then the app cases in `tests/README.md`. Then plan step 6 (port scripts to Swift) or retry (step 7). VM cases 5, 8, 10 still unrun. In the VM app run, tick macOS updates: the base image has too little space, so the skip dialog should appear, and macOS 27 must not be offered.
 
 ## Open questions
 - Script refactor (2026-11-29) is complete, checked by tests and dry runs only; no real install since.
