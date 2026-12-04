@@ -42,7 +42,6 @@ This repo builds on the awesome work from the following repos:
 * [AWS Kinesis](http://aws.amazon.com)
 * [AWS Lambda](http://aws.amazon.com)
 * [AWS Machine Learning](http://aws.amazon.com)
-* [Heroku](https://www.heroku.com/)
 * [MySQL](https://upload.wikimedia.org/wikipedia/en/thumb/6/62/MySQL.svg/1280px-MySQL.svg.png)
 * [MySQL Workbench](http://www.orcsweb.com/wp-content/uploads/2013/05/mysqlWorkbench.png)
 * [MongoDB](http://s3.amazonaws.com/info-mongodb-com/_com_assets/media/mongodb-logo-rgb.jpeg)

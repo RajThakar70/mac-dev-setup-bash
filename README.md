@@ -25,11 +25,11 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 | Step | What it does |
 | --- | --- |
 | `bootstrap` | Copies the dotfiles into `~`. Replaced files are backed up to `~/.dotfiles-backup/<time>/`; existing `.aws/`, `.s3cfg`, `.mrjob.conf` are never overwritten. |
-| `osxprep` | macOS updates, Rosetta 2 (Apple Silicon), Xcode Command Line Tools. |
+| `osxprep` | Xcode Command Line Tools, then macOS updates (opt-in). |
 | `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
 | `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
-| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock, plus the Dracula theme with Fira Code (or JetBrains Mono) in Terminal, iTerm2, VS Code, Sublime Text and Vim. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
+| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock, plus the Dracula theme with Fira Code (or JetBrains Mono) in Terminal, iTerm2, VS Code and Vim. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
 | `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). With `--only`, old versions aren't cleaned up. |
 
 Item names for `--only` are listed at the top of the files in [`scripts/`](scripts). `--only` takes one step at a time; with `bash` or `zsh` it still sets the `DEFAULT_SHELL` login shell.
@@ -54,10 +54,10 @@ Setting up a new developer machine can be an **ad-hoc, manual, and time-consumin
 * **OS X updates and Xcode Command Line Tools**
 * **OS X defaults** geared towards developers
 * **Developer tools**: Vim, bash, tab completion, curl, git, GNU core utils, Python, Ruby, etc
-* **Developer apps**: iTerm2, Sublime Text, Atom, VirtualBox, Vagrant, Docker, Chrome, etc
+* **Developer apps**: iTerm2, Atom, VirtualBox, Vagrant, Docker, Chrome, etc
 * **Python data analysis**: IPython Notebook, NumPy, Pandas, Scikit-Learn, Matplotlib, etc
 * **Big Data platforms**: Spark (with IPython Notebook integration) and MapReduce
-* **Cloud services**: Amazon Web Services (Boto, AWS CLI, S3cmd, etc) and Heroku
+* **Cloud services**: Amazon Web Services (Boto, AWS CLI, S3cmd, etc)
 * **Common data stores**: MySQL, PostgreSQL, MongoDB, Redis, and Elasticsearch
 * **Javascript web development**: Node.js, JSHint, and Less
 * **Android development**: Java, Android SDK, Android Studio, IntelliJ IDEA
@@ -114,7 +114,6 @@ This repo takes a more **light-weight** approach to automation using a combinati
 
 ## Section 2: General Apps and Tools
 
-* [Sublime Text](#sublime-text)
 * [Atom](#atom)
 * [Terminal Customization](#terminal-customization)
 * [iTerm2](#iterm2)
@@ -143,7 +142,7 @@ This repo takes a more **light-weight** approach to automation using a combinati
 * [Flask](#flask)
 * [Bokeh](#bokeh)
 
-## Section 4: Big Data, AWS, and Heroku
+## Section 4: Big Data and AWS
 
 * [Spark](#spark)
 * [MapReduce](#mapreduce)
@@ -159,7 +158,6 @@ This repo takes a more **light-weight** approach to automation using a combinati
 * [Kinesis](#kinesis)
 * [Lambda](#lambda)
 * [AWS Machine Learning](#aws-machine-learning)
-* [Heroku](#heroku)
 
 ## Section 5: Data Stores
 
@@ -367,7 +365,7 @@ Once you reach the downloads page, search for "command line tools", and download
 
 When setting up a new Mac, you may want to install [Homebrew](http://brew.sh/), a package manager that simplifies installing and updating applications or libraries.
 
-Some of the apps installed by the `brew.sh` script include: Chrome, Sublime Text, Atom, Dropbox, Evernote, Skype, Slack, VirtualBox, Vagrant, Docker, etc.  **For a full listing of installed formulae and apps, refer to the commented [brew.sh source file](https://github.com/donnemartin/dev-setup/blob/master/brew.sh) directly and tweak it to suit your needs.**
+Some of the apps installed by the `brew.sh` script include: Chrome, Atom, Dropbox, Evernote, Skype, Slack, VirtualBox, Vagrant, Docker, etc.  **For a full listing of installed formulae and apps, refer to the commented [brew.sh source file](https://github.com/donnemartin/dev-setup/blob/master/brew.sh) directly and tweak it to suit your needs.**
 
 Run the `brew.sh` script:
 
@@ -430,7 +428,7 @@ To set up a development environment to work with Spark, Hadoop MapReduce, and Am
 
     $ ./aws.sh
 
-[Section 4: Big Data, AWS, and Heroku](#section-4-big-data-aws-and-heroku) describes the installed packages and usage.
+[Section 4: Big Data and AWS](#section-4-big-data-and-aws) describes the installed packages and usage.
 
 ### datastores.sh script
 
@@ -472,86 +470,6 @@ To set up an Android development environment, run the `android.sh` script:
 [Section 7: Android Development](#section-7-android-development) describes the installed packages and usage.
 
 ## Section 2: General Apps and Tools
-
-### Sublime Text
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/donnemartin/dev-setup-resources/master/res/sublime.png">
-  <br/>
-</p>
-
-With the terminal, the text editor is a developer's most important tool. Everyone has their preferences, but unless you're a hardcore [Vim](http://en.wikipedia.org/wiki/Vim_(text_editor)) user, a lot of people are going to tell you that [Sublime Text](http://www.sublimetext.com/) is currently the best one out there.
-
-#### Installation
-
-The [brew.sh script](#brewsh-script) installs Sublime Text.
-
-If you prefer to install it separately, go ahead and [download](http://www.sublimetext.com/) it. Open the **.dmg** file, drag-and-drop in the **Applications** folder.
-
-**Note**: At this point I'm going to create a shortcut on the OS X Dock for both for Sublime Text. To do so, right-click on the running application and select **Options > Keep in Dock**.
-
-Sublime Text is not free, but I think it has an unlimited "evaluation period". Anyhow, we're going to be using it so much that even the seemingly expensive $70 price tag is worth every penny. If you can afford it, I suggest you [support](http://www.sublimetext.com/buy) this awesome tool.
-
-#### Configuration
-
-The [osx.sh script](#osxsh-script) contains Sublime Text configurations.
-
-#### Soda Theme
-
-The [Soda Theme](https://github.com/buymeasoda/soda-theme) is a great UI theme for Sublime Text, especially if you use a dark theme and think the side bar sticks out like a sore thumb.
-
-##### Installation with Sublime Package Control
-
-If you are using Will Bond's excellent [Sublime Package Control](http://wbond.net/sublime_packages/package_control), you can easily install Soda Theme via the `Package Control: Install Package` menu item. The Soda Theme package is listed as `Theme - Soda` in the packages list.
-
-##### Installation with Git
-
-Alternatively, if you are a git user, you can install the theme and keep up to date by cloning the repo directly into your `Packages` directory in the Sublime Text application settings area.
-
-You can locate your Sublime Text `Packages` directory by using the menu item `Preferences -> Browse Packages...`.
-
-While inside the `Packages` directory, clone the theme repository using the command below:
-
-    $ git clone https://github.com/buymeasoda/soda-theme/ "Theme - Soda"
-
-##### Activating the Theme on Sublime Text 2
-
-* Open your User Settings Preferences file `Sublime Text 2 -> Preferences -> Settings - User`
-* Add (or update) your theme entry to be `"theme": "Soda Light.sublime-theme"` or `"theme": "Soda Dark.sublime-theme"`
-
-**Example Sublime Text 2 User Settings**
-
-    {
-        "theme": "Soda Light.sublime-theme"
-    }
-
-##### Activating the Theme on Sublime Text 3
-
-* Open your User Settings Preferences file `Sublime Text -> Preferences -> Settings - User`
-* Add (or update) your theme entry to be `"theme": "Soda Light 3.sublime-theme"` or `"theme": "Soda Dark 3.sublime-theme"`
-
-**Example Sublime Text 3 User Settings**
-
-    {
-        "theme": "Soda Light 3.sublime-theme"
-    }
-
-##### Changing Monokai Comment Color
-
-Although Monokai is a great color scheme, I find that comments can be difficult to see.  You can follow these [instructions](http://stackoverflow.com/a/32686509) to change the color of the default theme.
-
-I set my comments color to `#E6DB74`.
-
-```
-<dict>
-    ...
-    <dict>
-        <key>foreground</key>
-        <string>#E6DB74</string>
-    </dict>
-    ...
-</dict>
-```
 
 ### Atom
 
@@ -621,7 +539,7 @@ Now we have a terminal we can work with!
   <br/>
 </p>
 
-Although Sublime Text will be our main editor, it is a good idea to learn some very basic usage of [Vim](http://www.vim.org/). It is a very popular text editor inside the terminal, and is usually pre-installed on any Unix system.
+It is a good idea to learn some very basic usage of [Vim](http://www.vim.org/). It is a very popular text editor inside the terminal, and is usually pre-installed on any Unix system.
 
 For example, when you run a Git commit, it will open Vim to allow you to type the commit message.
 
@@ -730,7 +648,7 @@ Let's set up some basic configuration. Download the [.gitconfig](https://raw.git
 
 It will add some color to the `status`, `branch`, and `diff` Git commands, as well as a couple aliases. Feel free to take a look at the contents of the file, and add to it to your liking.
 
-Next, we'll define your Git user (should be the same name and email you use for [GitHub](https://github.com/) and [Heroku](http://www.heroku.com/)):
+Next, we'll define your Git user (should be the same name and email you use for [GitHub](https://github.com/)):
 
     $ git config --global user.name "Your Name Here"
     $ git config --global user.email "your_email@youremail.com"
@@ -1143,7 +1061,7 @@ The [pydata.sh script](#pydatash-script) installs Bokeh.  If you prefer to insta
 
 [Coming Soon] Refer to the following [Bokeh IPython Notebooks](https://github.com/donnemartin/data-science-ipython-notebooks#).
 
-## Section 4: Big Data, AWS, and Heroku
+## Section 4: Big Data and AWS
 
 ### Spark
 
@@ -1501,54 +1419,6 @@ Follow these [instructions](http://docs.aws.amazon.com/machine-learning/latest/d
 
 [Coming Soon] Refer to the following [AWS Machine Learning IPython Notebook](https://github.com/donnemartin/data-science-ipython-notebooks#aws).
 
-### Heroku
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/donnemartin/dev-setup-resources/master/res/heroku.jpg">
-  <br/>
-</p>
-
-[Heroku](http://www.heroku.com/), if you're not already familiar with it, is a [Platform-as-a-Service](http://en.wikipedia.org/wiki/Platform_as_a_service) (PaaS) that makes it really easy to deploy your apps online. There are other similar solutions out there, but Heroku was among the first and is currently the most popular. Not only does it make a developer's life easier, but I find that having Heroku deployment in mind when building an app forces you to follow modern app development [best practices](http://www.12factor.net/).
-
-#### Installation
-
-Assuming that you have an account (sign up if you don't), let's install the [Heroku Client](https://devcenter.heroku.com/articles/using-the-cli) for the command-line. Heroku offers a Mac OS X installer, the [Heroku Toolbelt](https://toolbelt.heroku.com/), that includes the client. But for these kind of tools, I prefer using Homebrew. It allows us to keep better track of what we have installed. Luckily for us, Homebrew includes a `heroku-toolbelt` formula:
-
-    $ brew install heroku-toolbelt
-
-The formula might not have the latest version of the Heroku Client, which is updated pretty often. Let's update it now:
-
-    $ brew upgrade heroku-toolbelt
-
-Don't be afraid to run `heroku update` every now and then to always have the most recent version.
-
-#### Usage
-
-Login to your Heroku account using your email and password:
-
-    $ heroku login
-
-If this is a new account, and since you don't already have a public **SSH key** in your `~/.ssh` directory, it will offer to create one for you. Say yes! It will also upload the key to your Heroku account, which will allow you to deploy apps from this computer.
-
-If it didn't offer create the SSH key for you (i.e. your Heroku account already has SSH keys associated with it), you can do so manually by running:
-
-     $ mkdir ~/.ssh
-     $ ssh-keygen -t rsa
-
-Keep the default file name and skip the passphrase by just hitting Enter both times. Then, add the key to your Heroku account:
-
-    $ heroku keys:add
-
-Once the key business is done, you're ready to deploy apps! Heroku has a great [Getting Started](https://devcenter.heroku.com/articles/python) guide, so I'll let you refer to that (the one linked here is for Python, but there is one for every popular language). Heroku uses Git to push code for deployment, so make sure your app is under Git version control. A quick cheat sheet (if you've used Heroku before):
-
-    $ cd myapp/
-    $ heroku create myapp
-    $ git push heroku master
-    $ heroku ps
-    $ heroku logs -t
-
-The [Heroku Dev Center](https://devcenter.heroku.com/) is full of great resources, so be sure to check it out!
-
 ## Section 5: Data Stores
 
 ### MySQL
@@ -1796,15 +1666,13 @@ To uninstall a package:
 
 JSHint is a JavaScript developer's best friend.
 
-If the extra credit assignment to install Sublime Package Manager was completed, JSHint can be run as part of Sublime Text.
-
 #### Installation
 
 The [web.sh script](#websh-script) installs JSHint.  You can also install it manually via via npm:
 
     $ npm install -g jshint
 
-Follow additional instructions on the [JSHint Package Manager page](https://sublime.wbond.net/packages/JSHint) or [build it manually](https://github.com/jshint/jshint).
+You can also [build it manually](https://github.com/jshint/jshint).
 
 ### LESS
 
