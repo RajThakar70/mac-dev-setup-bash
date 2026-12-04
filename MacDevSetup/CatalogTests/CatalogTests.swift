@@ -20,6 +20,11 @@ final class CatalogTests: XCTestCase {
         }
     }
 
+    func testToolsGroupsInOrder() throws {
+        let tools = try XCTUnwrap(Catalog.load().steps.first { $0.id == "tools" })
+        XCTAssertEqual(tools.groups.map(\.name), ["Apps", "AI tools", "Fonts", "Languages", "Command line", "Security and CTF"])
+    }
+
     func testEveryItemHasInfo() throws {
         for item in try Catalog.load().steps.flatMap(\.items) {
             XCTAssertGreaterThanOrEqual(item.info.count, 60, item.id)

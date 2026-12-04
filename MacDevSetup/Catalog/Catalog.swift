@@ -8,6 +8,16 @@ public struct Catalog: Decodable, Sendable {
         public let question: String
         public let hint: String
         public let items: [Item]
+
+        /// Consecutive items sharing a group, in catalog order.
+        public var groups: [(name: String?, items: [Item])] {
+            var result: [(name: String?, items: [Item])] = []
+            for item in items {
+                if result.last?.name == item.group, !result.isEmpty { result[result.count - 1].items.append(item) }
+                else { result.append((item.group, [item])) }
+            }
+            return result
+        }
     }
 
     public struct Item: Decodable, Identifiable, Sendable {

@@ -7,6 +7,7 @@ import SwiftUI
 public struct WizardView: View {
     @State private var wizard: Wizard
     @State private var showCommands = true
+    @State private var tab: String?
     @State private var installer: Installer?
     @State private var confirmInstall = false
     private let runner: Installer.Runner?
@@ -40,6 +41,7 @@ public struct WizardView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .id(wizard.page)  // each page starts at the top
+                    .onChange(of: wizard.page) { tab = nil }
                     Divider()
                     footer
                 }
@@ -96,8 +98,21 @@ public struct WizardView: View {
                 Text(step.question).font(.ds.display).accessibilityAddTraits(.isHeader)
                 Text(step.hint).foregroundStyle(Color.ds.inkMuted)
             }
-            ForEach(groups(step.items), id: \.name) { group in
-                if let name = group.name { Text(name).font(.ds.title) }
+            let groups = step.groups
+            let tabbed = groups.filter { $0.name != nil }.count > 1
+            let shown = tabbed ? [groups.first { $0.name == tab } ?? groups[0]] : groups
+            if tabbed {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    DSSegmentedPicker(selection: Binding(get: { shown[0].name ?? "" }, set: { tab = $0 }),
+                                      options: groups.map { g in
+                        let name = g.name ?? ""
+                        let ticked = g.items.filter { wizard.isOn($0.id, on: wizard.page) }.count
+                        return (name, ticked > 0 ? "\(name) · \(ticked)" : name)
+                    })
+                }
+            }
+            ForEach(shown, id: \.name) { group in
+                if !tabbed, let name = group.name { Text(name).font(.ds.title) }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: Spacing.space4)],
                           spacing: Spacing.space4) {
                     ForEach(group.items) { item in
@@ -110,15 +125,6 @@ public struct WizardView: View {
             CommandPreview(commands: wizard.commands(for: wizard.page == .shell ? .features : wizard.page),
                            isExpanded: $showCommands)
         }
-    }
-
-    private func groups(_ items: [Catalog.Item]) -> [(name: String?, items: [Catalog.Item])] {
-        var result: [(name: String?, items: [Catalog.Item])] = []
-        for item in items {
-            if result.last?.name == item.group, !result.isEmpty { result[result.count - 1].items.append(item) }
-            else { result.append((item.group, [item])) }
-        }
-        return result
     }
 
     @ViewBuilder private var review: some View {
