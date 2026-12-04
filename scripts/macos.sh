@@ -417,16 +417,6 @@ if [[ -x "${code_bin}" ]]; then
     json_set "${HOME}/Library/Application Support/Code/User/settings.json" "${keys[@]}"
 fi
 
-# Sublime Text: the Dracula colour scheme and the font
-if [[ -d "/Applications/Sublime Text.app" ]]; then
-    subl_user="${HOME}/Library/Application Support/Sublime Text/Packages/User"
-    mkdir -p "${subl_user}"
-    cp "${INIT_DIR}/Dracula.sublime-color-scheme" "${subl_user}/"
-    keys=(color_scheme Dracula.sublime-color-scheme)
-    [[ -n "${font}" ]] && keys+=(font_face "${font}")
-    json_set "${subl_user}/Preferences.sublime-settings" "${keys[@]}"
-fi
-
 # Vim: Dracula as a native package; the repo's .vimrc turns it on
 vim_pack="${HOME}/.vim/pack/themes/start/dracula"
 if [[ -d "${vim_pack}/.git" ]]; then

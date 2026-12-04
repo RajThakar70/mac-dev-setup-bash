@@ -30,7 +30,7 @@ Cases 5, 8 and 10 are manual: `KEEP=1 tests/vm.sh '<command>'`. The base image a
 
 | # | Do | Expected |
 | --- | --- | --- |
-| A | Pick only Rosetta 2 and Lua, then Install | Confirmation first; password dialog only if needed; both end "Installed" |
+| A | Pick only Command Line Tools and Vim, then Install | Confirmation first; password dialog only if needed; both end "Installed" |
 | B | Choose Bash 5, Install, press Cancel in the password dialog | That item says "Failed"; the rest still run |
 | C | Same again, type the password | Login shell becomes Bash 5 |
 | D | Press Stop during a long install | Current item "Failed", the rest "Queued" |

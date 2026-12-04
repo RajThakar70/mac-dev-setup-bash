@@ -57,7 +57,7 @@ check "A3 login shell is zsh" login_shell /bin/zsh
 echo "     password prompts for A3: $(prompts)"
 check "A4 macOS section with helper" app /tmp/askpass ./.dots --yes --only=Screen osx
 echo "     password prompts for A4: $(prompts)"
-check "A5 brew item needs no password" app /tmp/cancel ./.dots --yes --only=lua brew
+check "A5 brew item needs no password" app /tmp/cancel ./.dots --yes --only=pngcheck brew
 
 echo "${failures} failure(s)."
 [[ ${failures} -eq 0 ]]

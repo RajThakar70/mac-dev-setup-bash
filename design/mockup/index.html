@@ -97,7 +97,6 @@ const STEPS = [
  {name:'Prepare', sym:'wrench', q:'Prepare this Mac', hint:'Back up and copy dotfiles, then update macOS.', groups:[['', [
    ['bootstrap','~file-cog','Copy dotfiles','Replaced files are backed up to ~/.dotfiles-backup/',1],
    ['updates','apple','macOS updates','softwareupdate, all available',1,restart],
-   ['rosetta','~cpu','Rosetta 2','Apple Silicon only',1],
    ['xcode','xcode','Command Line Tools','Needed by Homebrew',1,installed]]]]},
  {name:'Shell', sym:'terminal', q:'Choose your shell', radio:1, hint:'It becomes your login shell.', groups:[['', [
    ['zsh','zsh','zsh + Oh My Zsh','Apple’s /bin/zsh with plugins',1],
@@ -107,21 +106,18 @@ const STEPS = [
    ['Apps', [
      ['iterm2','app:iterm2|terminal','iTerm2','Terminal',1],
      ['visual-studio-code','app:vscode|code','Visual Studio Code','Editor',1,installed],
-     ['sublime-text','app:sublime|file-text','Sublime Text','Editor',1],
      ['macdown-3000','~file-pen','MacDown 3000','Markdown editor',1],
      ['syntax-highlight suspicious-package','~eye','Quick Look plugins','Preview code and installers',1],
      ['docker-desktop','app:docker|package','Docker Desktop','Off in the Brewfile',0,installed],
      ['google-chrome','app:chrome|globe','Google Chrome','Off in the Brewfile',0,installed]]],
    ['Languages', [
      ['python','python','Python','Latest Python 3',1],
-     ['node','nodedotjs','Node.js','JavaScript runtime',0],
-     ['lua','lua','Lua','Scripting language',1]]],
+     ['node','nodedotjs','Node.js','JavaScript runtime',0]]],
    ['Command line', [
      ['git git-lfs git-extras git-flow-next','git','Git','With git-lfs, git-extras, git-flow',1],
      ['gh','github','GitHub CLI','gh',1],
      ['docker','docker','Docker CLI','Container commands',1],
      ['colima','~container','Colima','Lightweight Docker runtime',1],
-     ['heroku/brew/heroku','~cloud','Heroku CLI','heroku',1],
      ['vim','vim','Vim','Newer than macOS ships',1],
      ['coreutils moreutils findutils gnu-sed grep wget','gnu','GNU tools','coreutils, findutils, sed, grep, wget',1],
      ['shellcheck','~shield-check','ShellCheck','Lints shell scripts',1],

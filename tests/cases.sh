@@ -109,14 +109,13 @@ check "json_set replaces a key" test "$(got editor.fontFamily)" = "Fira Code"
 check "json_set keeps other keys" test "$(got a.b)" = "1"
 check "json_set keeps a backup" test -s "${json}.bak"
 rm -f "${json}"
-json_set "${json}" color_scheme Dracula.sublime-color-scheme > /dev/null 2>&1
-check "json_set creates a missing file" test "$(got color_scheme)" = "Dracula.sublime-color-scheme"
+json_set "${json}" workbench.colorTheme "Dracula Theme" > /dev/null 2>&1
+check "json_set creates a missing file" test "$(got workbench.colorTheme)" = "Dracula Theme"
 printf '{ "a": 1, }\n' > "${json}"
 check "json_set refuses unparsable JSON" bash -c "source lib/common.sh; ! json_set '${json}' k v"
 check "json_set leaves unparsable JSON alone" test "$(cat "${json}")" = '{ "a": 1, }'
 check "iTerm2 profile is valid JSON" bash -c "sed 's/__FONT__/FiraCode-Regular 13/' init/Dracula.iterm.json | python3 -m json.tool"
 check "Terminal profile is a plist" python3 -c 'import plistlib,sys; plistlib.load(open(sys.argv[1], "rb"))' init/Dracula.terminal
-check "Sublime scheme is valid JSON" python3 -m json.tool init/Dracula.sublime-color-scheme
 
 echo "a real selection runs only that section (fake sections, stubbed sudo)"
 { awk '/^##########/{exit} {print}' scripts/macos.sh

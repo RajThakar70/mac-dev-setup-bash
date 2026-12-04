@@ -43,19 +43,6 @@
      "icon": "apple",
      "symbol": "shippingbox",
      "bundleID": null
-    },
-    {
-     "id": "rosetta",
-     "name": "Rosetta 2",
-     "summary": "Apple Silicon only",
-     "group": null,
-     "packages": [
-      "rosetta"
-     ],
-     "selected": true,
-     "icon": null,
-     "symbol": "cpu",
-     "bundleID": null
     }
    ],
    "hint": "Back up and copy dotfiles, then update macOS."
@@ -220,19 +207,6 @@
      "bundleID": "com.microsoft.VSCode"
     },
     {
-     "id": "sublime-text",
-     "name": "Sublime Text",
-     "summary": "Editor",
-     "group": "Apps",
-     "packages": [
-      "sublime-text"
-     ],
-     "selected": true,
-     "icon": "sublimetext",
-     "symbol": "doc.text",
-     "bundleID": "com.sublimetext.4"
-    },
-    {
      "id": "syntax-highlight",
      "name": "Quick Look plugins",
      "summary": "Preview code and installers",
@@ -325,19 +299,6 @@
      "bundleID": null
     },
     {
-     "id": "lua",
-     "name": "Lua",
-     "summary": "Scripting language",
-     "group": "Languages",
-     "packages": [
-      "lua"
-     ],
-     "selected": true,
-     "icon": "lua",
-     "symbol": "shippingbox",
-     "bundleID": null
-    },
-    {
      "id": "git",
      "name": "Git",
      "summary": "With git-lfs, git-extras, git-flow",
@@ -390,19 +351,6 @@
      "selected": true,
      "icon": null,
      "symbol": "shippingbox",
-     "bundleID": null
-    },
-    {
-     "id": "heroku/brew/heroku",
-     "name": "Heroku CLI",
-     "summary": "heroku",
-     "group": "Command line",
-     "packages": [
-      "heroku/brew/heroku"
-     ],
-     "selected": true,
-     "icon": "heroku",
-     "symbol": "cloud",
      "bundleID": null
     },
     {
@@ -644,7 +592,7 @@
     {
      "id": "Editors",
      "name": "Editors",
-     "summary": "Dracula in VS Code, Sublime Text, Vim",
+     "summary": "Dracula in VS Code and Vim",
      "group": null,
      "packages": [
       "Editors"

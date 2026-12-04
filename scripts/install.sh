@@ -2,7 +2,7 @@
 # Installers. Usage: scripts/install.sh osxprep|brew|datastores
 # Set ONLY (one item per line; `.dots --only=` does this) to pick items.
 #
-#   osxprep     items: xcode updates rosetta (updates: same major macOS only)
+#   osxprep     items: xcode updates (updates: same major macOS only)
 #   brew        items: any brew/cask name in Brewfile, commented-out ones included
 #   datastores  items: mysql postgresql@17 redis mongodb-community
 
@@ -50,7 +50,7 @@ want_macos_updates() {
 }
 
 osxprep() {
-    check_only "$(printf '%s\n' updates rosetta xcode)"
+    check_only "$(printf '%s\n' updates xcode)"
     sudo_keepalive
     local status=0
 
@@ -72,12 +72,6 @@ osxprep() {
     if want_macos_updates; then
         info "Installing macOS updates (not the next major macOS). If a restart is needed, run this again afterwards."
         sw_update "Apple updates" macos updates || status=1
-    fi
-
-    # Rosetta 2 lets Intel-only apps run on Apple Silicon.
-    if selected rosetta && [[ "$(uname -m)" == "arm64" ]] && ! /usr/bin/pgrep -q oahd; then
-        info "Installing Rosetta 2"
-        run sudo softwareupdate --install-rosetta --agree-to-license || status=1
     fi
     return "${status}"
 }

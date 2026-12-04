@@ -9,8 +9,6 @@
 # Lines that are commented out were turned off on purpose; uncomment to enable.
 # Packages that no longer exist in Homebrew are noted at the bottom.
 
-tap "heroku/brew"
-
 ###############################################################################
 # GNU tools (the BSD versions that ship with macOS are older / different)     #
 ###############################################################################
@@ -27,7 +25,6 @@ brew "wget"
 ###############################################################################
 
 brew "python"     # latest Python 3 (python3 / pip3)
-brew "lua"
 # brew "node"
 # brew "rbenv"
 # brew "ruby-build"
@@ -109,8 +106,6 @@ brew "shellcheck"     # lints these very scripts
 brew "libxml2"
 brew "libxslt"
 
-brew "heroku/brew/heroku"
-
 ###############################################################################
 # Containers                                                                  #
 ###############################################################################
@@ -128,7 +123,6 @@ cask "iterm2"
 
 # Development tools
 cask "visual-studio-code"  # Atom was discontinued in 2022
-cask "sublime-text"
 # cask "docker-desktop"
 # cask "orbstack"
 # cask "utm"               # VMs on Apple Silicon (VirtualBox support there is limited)

@@ -5,7 +5,7 @@ public struct ThemePreview: View {
     public init() {}
 
     static let marks = [
-        "apple", "docker", "git", "github", "gnu", "gnubash", "googlechrome", "heroku", "homebrew", "iterm2", "lua", "mongodb", "mysql", "nodedotjs", "postgresql", "python", "redis", "safari", "sublimetext", "vim", "visualstudiocode", "xcode", "zsh",
+        "apple", "docker", "git", "github", "gnu", "gnubash", "googlechrome", "homebrew", "iterm2", "mongodb", "mysql", "nodedotjs", "postgresql", "python", "redis", "safari", "vim", "visualstudiocode", "xcode", "zsh",
     ]
 
     public var body: some View {
