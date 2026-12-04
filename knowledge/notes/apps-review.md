@@ -206,12 +206,12 @@ Everything the setup installs or copies, except macOS settings (see [macos-revie
 
 ## 9. Answers to your questions
 
-| Item | Answer | Suggested | Your decision |
-| --- | --- | --- | --- |
-| `.gdbinit` | Settings for the `gdb` debugger (shows Intel assembly). gdb isn't installed and doesn't run on Apple Silicon Macs; Xcode's `lldb` is the debugger now. | Exclude it | |
-| More Quick Look plugins | Still maintained, new API: `qlmarkdown` (rendered Markdown), `quicklook-video` (video thumbnails and previews), `apparency` (inspect app bundles; an app with a Quick Look extension). `qlstephen` and `glance-chamburr` are disabled in Homebrew. No need to install all. | Add `qlmarkdown` | |
-| UTM or Tart | `tart` (formula) runs macOS and Linux VMs from the command line using Apple's virtualization; `tests/vm.sh` already uses it. UTM is a GUI app and also runs Windows and Intel VMs (slowly, through emulation). | Add `tart`, off by default | |
-| pandoc | Removed as you decided. It isn't outdated (3.14 is current), so there's no newer replacement; add it back if you convert documents. | Removed | |
+| Item                    | Answer                                                                                                                                                                                                                                                                     | Suggested                  | Your decision                   |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------- |
+| `.gdbinit`              | Settings for the `gdb` debugger (shows Intel assembly). gdb isn't installed and doesn't run on Apple Silicon Macs; Xcode's `lldb` is the debugger now.                                                                                                                     | Exclude it                 | Okay                            |
+| More Quick Look plugins | Still maintained, new API: `qlmarkdown` (rendered Markdown), `quicklook-video` (video thumbnails and previews), `apparency` (inspect app bundles; an app with a Quick Look extension). `qlstephen` and `glance-chamburr` are disabled in Homebrew. No need to install all. | Add `qlmarkdown`           | include new API extentions, all |
+| UTM or Tart             | `tart` (formula) runs macOS and Linux VMs from the command line using Apple's virtualization; `tests/vm.sh` already uses it. UTM is a GUI app and also runs Windows and Intel VMs (slowly, through emulation).                                                             | Add `tart`, off by default |                                 |
+| pandoc                  | Removed as you decided. It isn't outdated (3.14 is current), so there's no newer replacement; add it back if you convert documents.                                                                                                                                        | Removed                    |                                 |
 
 ## 10. Proposed additions
 
@@ -219,54 +219,54 @@ Checked with `brew info` on 2026-12-04; all exist and none are deprecated unless
 
 ### AI coding CLIs
 
-| Item | What it is | Homebrew | Suggested | Notes | Your decision |
-| --- | --- | --- | --- | --- | --- |
-| Claude Code | Anthropic's coding agent for the terminal. | cask `claude-code` | on | Needs a Claude plan or API key. Updates itself. | |
-| Codex CLI | OpenAI's coding agent for the terminal. | cask `codex` | on | Needs a ChatGPT plan or API key. | |
-| GitHub Copilot CLI | Copilot's coding agent for the terminal. | cask `copilot-cli` | off | Needs a Copilot plan. Replaces the old `gh copilot` extension. | |
-| Antigravity CLI | Google's agent CLI (Gemini models). | cask `antigravity-cli` | off | Replaces `gemini-cli`, which Homebrew deprecated (unsupported) on 2026-06-18. Free tier with a Google account. | |
-| Cursor CLI | Cursor's agent for the terminal. | cask `cursor-cli` | skip | Only useful with a Cursor plan. | |
-| OpenCode | Open-source coding agent; works with any model, local ones too. | formula `opencode` | off | | |
-| Aider | Open-source pair-programming agent. | formula `aider` | skip | Older style; OpenCode covers the open-source slot. | |
-| Goose | Block's open-source agent. | formula `block-goose-cli` | skip | Note: the formula named `goose` is a different tool (database migrations). | |
-| Qwen Code | Alibaba's agent CLI (Qwen models). | formula `qwen-code` | skip | | |
-| llm | One CLI for many model providers and local models, with plugins. | formula `llm` | off | Handy for scripting prompts in shell pipelines. | |
+| Item               | What it is                                                       | Homebrew                  | Suggested | Notes                                                                                                          | Your decision       |
+| ------------------ | ---------------------------------------------------------------- | ------------------------- | --------- | -------------------------------------------------------------------------------------------------------------- | ------------------- |
+| Claude Code        | Anthropic's coding agent for the terminal.                       | cask `claude-code`        | on        | Needs a Claude plan or API key. Updates itself.                                                                |                     |
+| Codex CLI          | OpenAI's coding agent for the terminal.                          | cask `codex`              | on        | Needs a ChatGPT plan or API key.                                                                               |                     |
+| GitHub Copilot CLI | Copilot's coding agent for the terminal.                         | cask `copilot-cli`        | off       | Needs a Copilot plan. Replaces the old `gh copilot` extension.                                                 |                     |
+| Antigravity CLI    | Google's agent CLI (Gemini models).                              | cask `antigravity-cli`    | off       | Replaces `gemini-cli`, which Homebrew deprecated (unsupported) on 2026-06-18. Free tier with a Google account. |                     |
+| Cursor CLI         | Cursor's agent for the terminal.                                 | cask `cursor-cli`         | skip      | Only useful with a Cursor plan.                                                                                | ignore              |
+| OpenCode           | Open-source coding agent; works with any model, local ones too.  | formula `opencode`        | off       |                                                                                                                |                     |
+| Aider              | Open-source pair-programming agent.                              | formula `aider`           | skip      | Older style; OpenCode covers the open-source slot.                                                             | ignore              |
+| Goose              | Block's open-source agent.                                       | formula `block-goose-cli` | skip      | Note: the formula named `goose` is a different tool (database migrations).                                     | ignore              |
+| Qwen Code          | Alibaba's agent CLI (Qwen models).                               | formula `qwen-code`       | skip      |                                                                                                                | Keep but off in app |
+| llm                | One CLI for many model providers and local models, with plugins. | formula `llm`             | off       | Handy for scripting prompts in shell pipelines.                                                                | Keep but off in app |
 
 ### Local models
 
-| Item | What it is | Homebrew | Suggested | Notes | Your decision |
-| --- | --- | --- | --- | --- | --- |
-| Ollama | Runs open models locally (CLI and server). | cask `ollama-app` (menu bar app plus CLI) or formula `ollama` (CLI only) | off | Pick one, not both. The app version updates itself. | |
-| LM Studio | GUI to download and run local models; also serves an API. | cask `lm-studio` | skip | Overlaps Ollama. Free. | |
-| Jan | Offline chat app for local models. | cask `jan` | skip | Overlaps LM Studio. `msty` is discontinued. | |
-| llama.cpp | The inference engine under many local tools. | formula `llama.cpp` | skip | For power users; Ollama covers most uses. | |
-| mlx-lm | Apple's MLX runner for models on Apple Silicon. | formula `mlx-lm` | skip | Fastest on Apple Silicon; for experiments. | |
-| Hugging Face CLI | Downloads models and datasets from huggingface.co. | formula `hf` | skip | | |
+| Item             | What it is                                                | Homebrew                                                                 | Suggested | Notes                                               | Your decision                                                      |
+| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------ | --------- | --------------------------------------------------- | ------------------------------------------------------------------ |
+| Ollama           | Runs open models locally (CLI and server).                | cask `ollama-app` (menu bar app plus CLI) or formula `ollama` (CLI only) | off       | Pick one, not both. The app version updates itself. |                                                                    |
+| LM Studio        | GUI to download and run local models; also serves an API. | cask `lm-studio`                                                         | skip      | Overlaps Ollama. Free.                              | keep but off in app                                                |
+| Jan              | Offline chat app for local models.                        | cask `jan`                                                               | skip      | Overlaps LM Studio. `msty` is discontinued.         | Ignore                                                             |
+| llama.cpp        | The inference engine under many local tools.              | formula `llama.cpp`                                                      | skip      | For power users; Ollama covers most uses.           | Keep, also assuming that it will work with ollama, in app keep off |
+| mlx-lm           | Apple's MLX runner for models on Apple Silicon.           | formula `mlx-lm`                                                         | skip      | Fastest on Apple Silicon; for experiments.          | Keep                                                               |
+| Hugging Face CLI | Downloads models and datasets from huggingface.co.        | formula `hf`                                                             | skip      |                                                     | Keep                                                               |
 
 ### AI apps
 
-| Item | What it is | Homebrew | Suggested | Notes | Your decision |
-| --- | --- | --- | --- | --- | --- |
-| Claude Desktop | Anthropic's Claude app (chat, Claude Code, Cowork). | cask `claude` | on | Updates itself. | |
-| ChatGPT | OpenAI's desktop app. | cask `chatgpt` | off | The separate Codex desktop app (`codex-app`) was discontinued on 2026-07-12; Homebrew points to `chatgpt` instead. | |
-| Cursor | AI code editor (VS Code fork). | cask `cursor` | skip | Overlaps VS Code; paid for heavy use. | |
-| Devin Desktop (was Windsurf) | Agentic code editor. | cask `devin-desktop` (`windsurf` now points here) | skip | Overlaps VS Code and Cursor. | |
-| Zed | Fast native editor with AI agents built in. | cask `zed` | skip | Overlaps VS Code. | |
-| Kiro | Amazon's agent IDE (spec-driven). | cask `kiro` | skip | | |
-| Antigravity | Google's agent IDE. | cask `antigravity` | skip | | |
-| GitHub Copilot for Xcode | Copilot inside Xcode. | cask `github-copilot-for-xcode` | skip | Xcode 26 has its own AI assistant (ChatGPT and Claude). | |
-| Superwhisper | Dictation with AI cleanup. | cask `superwhisper` | skip | Paid; macOS has built-in dictation. | |
+| Item                         | What it is                                          | Homebrew                                          | Suggested | Notes                                                                                                              | Your decision        |
+| ---------------------------- | --------------------------------------------------- | ------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| Claude Desktop               | Anthropic's Claude app (chat, Claude Code, Cowork). | cask `claude`                                     | on        | Updates itself.                                                                                                    | ok                   |
+| ChatGPT                      | OpenAI's desktop app.                               | cask `chatgpt`                                    | off       | The separate Codex desktop app (`codex-app`) was discontinued on 2026-07-12; Homebrew points to `chatgpt` instead. | keep it on           |
+| Cursor                       | AI code editor (VS Code fork).                      | cask `cursor`                                     | skip      | Overlaps VS Code; paid for heavy use.                                                                              | keep, but off in app |
+| Devin Desktop (was Windsurf) | Agentic code editor.                                | cask `devin-desktop` (`windsurf` now points here) | skip      | Overlaps VS Code and Cursor.                                                                                       | Ignore               |
+| Zed                          | Fast native editor with AI agents built in.         | cask `zed`                                        | skip      | Overlaps VS Code.                                                                                                  | Ignore               |
+| Kiro                         | Amazon's agent IDE (spec-driven).                   | cask `kiro`                                       | skip      |                                                                                                                    | Keep, but off in App |
+| Antigravity                  | Google's agent IDE.                                 | cask `antigravity`                                | skip      |                                                                                                                    | Keep, but off in App |
+| GitHub Copilot for Xcode     | Copilot inside Xcode.                               | cask `github-copilot-for-xcode`                   | skip      | Xcode 26 has its own AI assistant (ChatGPT and Claude).                                                            | Ignore               |
+| Superwhisper                 | Dictation with AI cleanup.                          | cask `superwhisper`                               | skip      | Paid; macOS has built-in dictation.                                                                                | Ignore               |
 
 ### Productivity and terminals
 
-| Item | What it is | Homebrew | Suggested | Notes | Your decision |
-| --- | --- | --- | --- | --- | --- |
-| Obsidian | Markdown notes on a local folder. | cask `obsidian` | on | You already use a vault. | |
-| Raycast | Launcher, clipboard history, window tiling; optional AI. | cask `raycast` | off | Replaces Spotlight for many; AI features are paid. | |
-| Ghostty | Fast native terminal. | cask `ghostty` | off | Overlaps iTerm2; would need its own Dracula setup. | |
-| Warp | Terminal with built-in AI agents. | cask `warp` | skip | Needs an account; overlaps iTerm2. | |
+| Item     | What it is                                               | Homebrew        | Suggested | Notes                                              | Your decision                                         |
+| -------- | -------------------------------------------------------- | --------------- | --------- | -------------------------------------------------- | ----------------------------------------------------- |
+| Obsidian | Markdown notes on a local folder.                        | cask `obsidian` | on        | You already use a vault.                           |                                                       |
+| Raycast  | Launcher, clipboard history, window tiling; optional AI. | cask `raycast`  | off       | Replaces Spotlight for many; AI features are paid. | ignore                                                |
+| Ghostty  | Fast native terminal.                                    | cask `ghostty`  | off       | Overlaps iTerm2; would need its own Dracula setup. | which one is good, iterm2 or this ? keep the best one |
+| Warp     | Terminal with built-in AI agents.                        | cask `warp`     | skip      | Needs an account; overlaps iTerm2.                 | can keep it with default app off                      |
 
-### Runtimes the AI tools use
+### Runtimes the AI tools use All looks good, include it
 
 | Item | What it is | Homebrew | Suggested | Notes | Your decision |
 | --- | --- | --- | --- | --- | --- |
@@ -274,7 +274,7 @@ Checked with `brew info` on 2026-12-04; all exist and none are deprecated unless
 | uv | Fast Python package and tool manager (`uvx`). | formula `uv` | on | Many MCP servers run via `uvx`; replaces pip and pipx for tools. | |
 | mise | Manages versions of node, python and more per project. | formula `mise` | skip | Only if you need several versions. | |
 
-### Modern CLI basics (replace older tools in section 4)
+### Modern CLI basics (replace older tools in section 4) - all looks good, let's have it.
 
 | Item | What it is | Homebrew | Suggested | Notes | Your decision |
 | --- | --- | --- | --- | --- | --- |
