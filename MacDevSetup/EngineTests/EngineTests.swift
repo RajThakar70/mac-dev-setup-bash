@@ -18,6 +18,15 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(Set(tasks.map(\.id)).count, tasks.count)
     }
 
+    func testMacosTaskCarriesOverrides() throws {
+        var wizard = try wizard()
+        wizard.go(to: .macos)
+        let s = wizard.catalog.steps.flatMap(\.items).flatMap { $0.settings ?? [] }.first { $0.id == "OSX_DOCK_AUTOHIDE" }!
+        wizard.set(s, to: "false")
+        let task = InstallTask.list(for: wizard).first { $0.arguments.last == "osx" }
+        XCTAssertEqual(task?.environment["OSX_DOCK_AUTOHIDE"], "false")
+    }
+
     func testHomebrewIsUpdatedOnlyOnce() throws {
         var wizard = try wizard()
         wizard.go(to: .datastores)

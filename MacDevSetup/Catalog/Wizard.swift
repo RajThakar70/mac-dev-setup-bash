@@ -12,6 +12,8 @@ public struct Wizard: Sendable {
     public private(set) var page = Page.prepare
     public private(set) var shell = "zsh"
     private var picked: [String: Set<String>]  // step id -> item ids
+    private var values: [String: String] = [:]  // setting id -> value that differs from its default
+    private var skipped: Set<String> = []  // setting ids sent as `skip`
 
     public init(catalog: Catalog) {
         self.catalog = catalog
@@ -78,12 +80,37 @@ public struct Wizard: Sendable {
         }
     }
 
+    public func value(_ s: Catalog.Setting) -> String { values[s.id] ?? s.default ?? "" }
+
+    /// Actions have no value; a value for one must never reach the script.
+    public mutating func set(_ s: Catalog.Setting, to value: String) {
+        guard s.kind != .action else { return }
+        var value = value
+        if s.kind == .number, s.integer == true, let d = Double(value) { value = String(Int(d.rounded())) }
+        if value == s.default { values[s.id] = nil } else { values[s.id] = value }
+    }
+
+    public func isIncluded(_ s: Catalog.Setting) -> Bool { !skipped.contains(s.id) }
+
+    public mutating func include(_ s: Catalog.Setting, _ on: Bool) {
+        if on { skipped.remove(s.id) } else { skipped.insert(s.id) }
+    }
+
+    /// Env vars for a page's run; macOS gets only the changed or skipped settings of ticked sections.
     public func environment(on page: Page) -> [String: String] {
-        page == .features ? ["DEFAULT_SHELL": shell] : [:]
+        if page == .features { return ["DEFAULT_SHELL": shell] }
+        var env: [String: String] = [:]
+        if page == .macos {
+            for setting in pickedItems(on: page).flatMap({ $0.settings ?? [] }) {
+                if skipped.contains(setting.id) { env[setting.id] = "skip" }
+                else if let v = values[setting.id] { env[setting.id] = v }
+            }
+        }
+        return env
     }
 
     public func commands(for page: Page) -> [String] {
-        let env = environment(on: page).map { "\($0.key)=\($0.value) " }.joined()
+        let env = environment(on: page).sorted { $0.key < $1.key }.map { "\($0.key)=\(Self.quoted($0.value)) " }.joined()
         return calls(pickedItems(on: page).flatMap(\.packages), on: page).map { call in
             env + (["./.dots"] + call.only.map(Self.argument) + [call.step]).joined(separator: " ")
         }
@@ -91,8 +118,10 @@ public struct Wizard: Sendable {
 
     public var allCommands: [String] { Page.allCases.flatMap { commands(for: $0) } }
 
-    static func argument(_ item: String) -> String {
-        if item.allSatisfy({ $0.isLetter || $0.isNumber || "_@./-".contains($0) }) { return "--only=\(item)" }
-        return "--only='\(item.replacingOccurrences(of: "'", with: #"'\''"#))'"
+    static func argument(_ item: String) -> String { "--only=" + quoted(item) }
+
+    static func quoted(_ text: String) -> String {
+        if text.allSatisfy({ $0.isLetter || $0.isNumber || "_@./-".contains($0) }) { return text }
+        return "'\(text.replacingOccurrences(of: "'", with: #"'\''"#))'"
     }
 }
