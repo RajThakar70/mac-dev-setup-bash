@@ -11,7 +11,7 @@ final class EngineTests: XCTestCase {
     func testOneTaskPerItemButMacDefaultsTogether() throws {
         let tasks = InstallTask.list(for: try wizard())
         XCTAssertEqual(tasks.first?.arguments, ["--yes", "bootstrap"])
-        XCTAssertTrue(tasks.contains { $0.arguments == ["--yes", "--only=iterm2", "brew"] })
+        XCTAssertTrue(tasks.contains { $0.arguments == ["--yes", "--only=ghostty", "brew"] })
         XCTAssertEqual(tasks.filter { $0.arguments.last == "osx" }.count, 1)
         XCTAssertFalse(tasks.contains { $0.arguments.last == "datastores" })  // none ticked
         XCTAssertEqual(tasks.first { $0.arguments.last == "zsh" }?.environment["DEFAULT_SHELL"], "zsh")

@@ -37,9 +37,9 @@ check "dry run stops before applying" test ! -e "${TMP}/applied"
 check "dry run calls no system commands" test ! -e "${TMP}/leaks"
 
 echo "choosing items"
-out="$(dry --only=git --only=iterm2 brew)"
+out="$(dry --only=git --only=ghostty brew)"
 check "brew keeps chosen formula" has "${out}" 'brew "git"'
-check "brew keeps chosen cask" has "${out}" 'cask "iterm2"'
+check "brew keeps chosen cask" has "${out}" 'cask "ghostty"'
 check "brew drops the rest" lacks "${out}" 'brew "vim"'
 check "brew selection upgrades nothing else" lacks "${out}" 'brew upgrade'
 check "brew allows optional (commented) entries" has "$(dry --only=node brew)" 'brew "node"'
@@ -114,7 +114,17 @@ check "json_set creates a missing file" test "$(got workbench.colorTheme)" = "Dr
 printf '{ "a": 1, }\n' > "${json}"
 check "json_set refuses unparsable JSON" bash -c "source lib/common.sh; ! json_set '${json}' k v"
 check "json_set leaves unparsable JSON alone" test "$(cat "${json}")" = '{ "a": 1, }'
-check "iTerm2 profile is valid JSON" bash -c "sed 's/__FONT__/FiraCode-Regular 13/' init/Dracula.iterm.json | python3 -m json.tool"
+conf="${TMP}/ghostty/config"
+mkdir -p "${TMP}/ghostty"
+printf '# mine\nfont-size = 14\ntheme = Nord\n' > "${conf}"
+conf_set "${conf}" theme Dracula font-family "Fira Code" > /dev/null 2>&1
+check "conf_set replaces a key" grep -qx "theme = Dracula" "${conf}"
+check "conf_set adds a key" grep -qx "font-family = Fira Code" "${conf}"
+check "conf_set keeps other lines" bash -c "grep -qx '# mine' '${conf}' && grep -qx 'font-size = 14' '${conf}'"
+check "conf_set leaves no duplicate" test "$(grep -c '^theme' "${conf}")" = 1
+check "conf_set keeps a backup" test -s "${conf}.bak"
+conf_set "${TMP}/ghostty/new/config" theme Dracula > /dev/null 2>&1
+check "conf_set creates a missing file" grep -qx "theme = Dracula" "${TMP}/ghostty/new/config"
 check "Terminal profile is a plist" python3 -c 'import plistlib,sys; plistlib.load(open(sys.argv[1], "rb"))' init/Dracula.terminal
 
 echo "a real selection runs only that section (fake sections, stubbed sudo)"
@@ -233,7 +243,7 @@ echo "bootstrap copies only dotfiles"
 mkdir -p "${TMP}/home"
 HOME="${TMP}/home" ./.dots --yes bootstrap > /dev/null 2>&1
 for f in AGENTS.md CLAUDE.md knowledge design .claude scripts MacDevSetup \
-    .gvimrc .gitignore .hgignore .curlrc .aws .s3cfg .mrjob.conf bin/bash .obsidian; do
+    .gvimrc .gitignore .hgignore .curlrc .gdbinit .aws .s3cfg .mrjob.conf bin/bash .obsidian; do
     check "does not copy $f" bash -c "[[ ! -e \"${TMP}/home/$f\" && ! -L \"${TMP}/home/$f\" ]]"
 done
 check "still creates the Vim backup folder" test -e "${TMP}/home/.vim/backups/.gitignore"

@@ -28,8 +28,8 @@ check "3 bash setup" env DEFAULT_SHELL=bash ./.dots --yes bash
 check "3 login shell is Homebrew bash" login_shell /opt/homebrew/bin/bash
 check "3 bash starts clean" quiet_shell /opt/homebrew/bin/bash
 check "3 git completion" /opt/homebrew/bin/bash -l -i -c '_completion_loader git; complete -p git'
-check "4 chosen brew items" ./.dots --yes --only=git --only=iterm2 brew
-check "4 git and iTerm2 installed" brew list git iterm2
+check "4 chosen brew items" ./.dots --yes --only=git --only=ghostty brew
+check "4 git and Ghostty installed" brew list git ghostty
 check "4 nothing else added" bash -c '! brew list vim'
 dock_before="$(defaults read com.apple.dock 2>/dev/null | grep -E 'tilesize|autohide')"
 check "6 Finder section" ./.dots --yes --only=Finder osx

@@ -174,6 +174,26 @@ theme_font() {
     done
 }
 
+# conf_set FILE KEY VALUE...: set `key = value` lines (Ghostty's config format)
+# and keep every other line. The old file is kept as FILE.bak.
+conf_set() {
+    local file="$1"; shift
+    mkdir -p "$(dirname "${file}")"
+    python3 - "${file}" "$@" <<'PY'
+import os, re, shutil, sys
+path, pairs = sys.argv[1], sys.argv[2:]
+lines = []
+if os.path.exists(path):
+    lines = open(path).read().splitlines()
+    shutil.copy2(path, path + ".bak")
+for key, value in zip(pairs[::2], pairs[1::2]):
+    lines = [l for l in lines if not re.match(r"\s*%s\s*=" % re.escape(key), l)]
+    lines.append("%s = %s" % (key, value))
+with open(path, "w") as f:
+    f.write("\n".join(lines) + "\n")
+PY
+}
+
 # json_set FILE KEY VALUE...: set string keys in a JSON settings file and keep
 # the rest. Whole-line // comments are dropped; the old file is kept as FILE.bak.
 # A file it can't parse is left alone.

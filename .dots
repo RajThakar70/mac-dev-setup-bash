@@ -103,7 +103,7 @@ bootstrap() {
         ! -name README.md ! -name CREDITS.md ! -name LICENSE \
         ! -name AGENTS.md ! -name CLAUDE.md \
         ! -path ./.gvimrc ! -path ./.gitignore ! -path ./.hgignore ! -path ./.curlrc \
-        ! -path ./.s3cfg ! -path ./.mrjob.conf ! -path ./bin/bash \
+        ! -path ./.s3cfg ! -path ./.mrjob.conf ! -path ./bin/bash ! -path ./.gdbinit \
         -print0)
 
     echo "Copied ${copied} file(s) into ${HOME}."

@@ -9,7 +9,7 @@
 #   System        General UI/UX to Activity Monitor
 #   Input         Trackpad, mouse, keyboard
 #   Desktop       Finder, Dock
-#   Apps          Terminal, iTerm 2, Editors, TextEdit, Chrome
+#   Apps          Terminal, Ghostty, Editors, TextEdit, Chrome
 
 source "${DOTS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}/lib/common.sh"
 
@@ -327,7 +327,7 @@ defaults write com.apple.dock mru-spaces -bool false
 defaults write com.apple.dock autohide -bool true
 
 ###############################################################################
-# Terminal & iTerm 2                                                          #
+# Terminal & Ghostty                                                          #
 ###############################################################################
 
 # Only use UTF-8 in Terminal.app
@@ -389,16 +389,11 @@ end tell
 
 EOD
 
-# iTerm2: a Dracula Dynamic Profile (Menlo when no coding font is installed),
-# made the default profile. iTerm2 picks it up without being opened.
-profiles="${HOME}/Library/Application Support/iTerm2/DynamicProfiles"
-mkdir -p "${profiles}"
-[[ -n "${font}" ]] || font_ps="Menlo-Regular"
-sed "s/__FONT__/${font_ps} 13/" "${INIT_DIR}/Dracula.iterm.json" > "${profiles}/Dracula.json"
-defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "dracula-mac-dev-setup"
-
-# Don’t display the annoying prompt when quitting iTerm
-defaults write com.googlecode.iterm2 PromptOnQuit -bool false
+# Ghostty: its built-in Dracula theme and the coding font, no prompt when
+# closing a window. Only these keys change; other lines stay.
+keys=(theme Dracula confirm-close-surface false)
+[[ -n "${font}" ]] && keys+=(font-family "${font}")
+conf_set "${HOME}/.config/ghostty/config" "${keys[@]}"
 
 ###############################################################################
 # Editors                                                                     #
