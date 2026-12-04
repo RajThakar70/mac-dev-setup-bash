@@ -9,3 +9,4 @@
 - notes/app.md: Swift package, theme and token sync
 - notes/macos-settings.md: numbered list of everything scripts/macos.sh changes
 - notes/macos-review.md: macOS 27 compatibility, old settings and font/theme design
+- notes/apps-review.md: everything the setup installs (not macOS settings), for the user's keep/remove review
