@@ -201,7 +201,7 @@
       "ghostty"
      ],
      "selected": true,
-     "icon": null,
+     "icon": "ghostty",
      "symbol": "terminal",
      "bundleID": "com.mitchellh.ghostty"
     },
@@ -215,7 +215,7 @@
       "warp"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "warp",
      "symbol": "terminal",
      "bundleID": "dev.warp.Warp-Stable"
     },
@@ -243,7 +243,7 @@
       "cursor"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "cursor",
      "symbol": "chevron.left.forwardslash.chevron.right",
      "bundleID": "com.todesktop.230313mzl4w4u92"
     },
@@ -285,7 +285,7 @@
       "claude"
      ],
      "selected": true,
-     "icon": null,
+     "icon": "claude",
      "symbol": "sparkles",
      "bundleID": "com.anthropic.claudefordesktop"
     },
@@ -313,7 +313,7 @@
       "obsidian"
      ],
      "selected": true,
-     "icon": null,
+     "icon": "obsidian",
      "symbol": "note.text",
      "bundleID": "md.obsidian"
     },
@@ -372,7 +372,7 @@
       "claude-code"
      ],
      "selected": true,
-     "icon": null,
+     "icon": "claude",
      "symbol": "terminal",
      "bundleID": null
     },
@@ -400,7 +400,7 @@
       "copilot-cli"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "githubcopilot",
      "symbol": "terminal",
      "bundleID": null
     },
@@ -428,7 +428,7 @@
       "opencode"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "opencode",
      "symbol": "terminal",
      "bundleID": null
     },
@@ -442,7 +442,7 @@
       "qwen-code"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "qwen",
      "symbol": "terminal",
      "bundleID": null
     },
@@ -470,7 +470,7 @@
       "ollama-app"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "ollama",
      "symbol": "cpu",
      "bundleID": "com.electron.ollama"
     },
@@ -512,7 +512,7 @@
       "hf"
      ],
      "selected": true,
-     "icon": null,
+     "icon": "huggingface",
      "symbol": "arrow.down.circle",
      "bundleID": null
     },
@@ -526,7 +526,7 @@
       "lm-studio"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "lmstudio",
      "symbol": "cpu",
      "bundleID": "ai.elementlabs.lmstudio"
     },
@@ -554,7 +554,7 @@
       "font-jetbrains-mono"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "jetbrains",
      "symbol": "textformat",
      "bundleID": null
     },
@@ -596,7 +596,7 @@
       "uv"
      ],
      "selected": true,
-     "icon": null,
+     "icon": "astral",
      "symbol": "shippingbox",
      "bundleID": null
     },
@@ -813,7 +813,7 @@
       "tmux"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "tmux",
      "symbol": "shippingbox",
      "bundleID": null
     },
@@ -869,7 +869,7 @@
       "sevenzip"
      ],
      "selected": false,
-     "icon": null,
+     "icon": "7zip",
      "symbol": "shippingbox",
      "bundleID": null
     },

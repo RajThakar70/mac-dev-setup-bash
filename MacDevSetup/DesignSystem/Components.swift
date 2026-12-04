@@ -87,6 +87,8 @@ public struct ProductIcon: View {
             case .bundled(let name):
                 Image(name, bundle: .module).renderingMode(.template).resizable().scaledToFit()
                     .padding(Spacing.space1)
+                    .frame(width: 30, height: 30)
+                    .background(Color.ds.surface, in: RoundedRectangle(cornerRadius: Radius.md))
             case .symbol:
                 Image(systemName: fallback).resizable().scaledToFit().padding(Spacing.space1)
             }
