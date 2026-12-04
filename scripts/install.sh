@@ -106,6 +106,9 @@ brew_packages() {
     local status=0
     run brew bundle --file="${brewfile}" || { warn "Some Brewfile entries failed; see above."; status=1; }
 
+    info "Telling AI tools what is installed (bin/toolbox)"
+    run "${DOTS_DIR}/bin/toolbox" || warn "Couldn't write the AI toolbox list."
+
     brew_cleanup
     if [[ -n "${ONLY}" ]]; then rm -f "${brewfile}"; fi
     return "${status}"

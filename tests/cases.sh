@@ -248,5 +248,38 @@ for f in AGENTS.md CLAUDE.md knowledge design .claude scripts MacDevSetup \
 done
 check "still creates the Vim backup folder" test -e "${TMP}/home/.vim/backups/.gitignore"
 
+echo "toolbox tells AI tools what's installed (fake brew, throwaway HOME)"
+tb="${TMP}/toolbox"; mkdir -p "${tb}/bin" "${tb}/prefix/opt/ripgrep/bin" "${tb}/prefix/opt/coreutils/bin" "${tb}/home/.claude" "${tb}/home/.codex"
+touch "${tb}/prefix/opt/ripgrep/bin/rg"
+for i in $(seq 1 20); do touch "${tb}/prefix/opt/coreutils/bin/g$i"; done
+cat > "${tb}/brew.json" <<'JSON'
+{"formulae": [
+ {"name": "ripgrep", "desc": "Search tool like grep", "installed": [{"installed_on_request": true}]},
+ {"name": "pcre2", "desc": "Regex library", "installed": [{"installed_on_request": false}]},
+ {"name": "coreutils", "desc": "GNU utilities", "installed": [{"installed_on_request": true}]}],
+ "casks": [
+ {"token": "claude-code", "name": ["Claude Code"], "desc": "Terminal coding agent", "artifacts": [{"binary": ["claude"]}]},
+ {"token": "ghostty", "name": ["Ghostty"], "desc": "Terminal emulator", "artifacts": [{"app": ["Ghostty.app"]}]}]}
+JSON
+printf '#!/bin/sh\ncase "$1" in --prefix) echo "%s/prefix";; info) cat "%s/brew.json";; esac\n' "${tb}" "${tb}" > "${tb}/bin/brew"
+for c in brew claude codex; do [[ -e "${tb}/bin/$c" ]] || printf '#!/bin/sh\n' > "${tb}/bin/$c"; chmod +x "${tb}/bin/$c"; done
+echo "my rules" > "${tb}/home/.claude/CLAUDE.md"
+printf 'codex rules\n' > "${tb}/home/.codex/AGENTS.md"
+toolbox() { HOME="${tb}/home" PATH="${tb}/bin:/usr/bin:/bin" bin/toolbox; }
+toolbox > /dev/null 2>&1; toolbox > /dev/null 2>&1
+md="${tb}/home/.config/ai/toolbox.md"
+check "toolbox lists a formula with its command" grep -q 'ripgrep (rg): Search tool like grep' "${md}"
+check "toolbox skips dependencies" bash -c "! grep -q pcre2 '${md}'"
+check "toolbox shortens long command lists" grep -q 'coreutils (g1, .*, +' "${md}"
+check "toolbox lists a cask with its command" grep -q 'Claude Code (claude): Terminal coding agent' "${md}"
+check "toolbox lists an app" grep -q 'Ghostty: Terminal emulator' "${md}"
+check "Claude imports it once, keeps own rules" test "$(grep -c '^@~/.config/ai/toolbox.md$' "${tb}/home/.claude/CLAUDE.md")" = 1 -a "$(head -1 "${tb}/home/.claude/CLAUDE.md")" = "my rules"
+check "Codex gets one block, keeps own rules" test "$(grep -c 'toolbox:start' "${tb}/home/.codex/AGENTS.md")" = 1 -a "$(head -1 "${tb}/home/.codex/AGENTS.md")" = "codex rules"
+check "Codex block holds the list" grep -q 'ripgrep (rg)' "${tb}/home/.codex/AGENTS.md"
+check "Copilot left alone when not installed" test ! -e "${tb}/home/.copilot"
+printf '#!/bin/sh\n' > "${tb}/bin/copilot"; chmod +x "${tb}/bin/copilot"; toolbox > /dev/null 2>&1
+check "Copilot gets its own instructions file" grep -q 'ripgrep (rg)' "${tb}/home/.copilot/instructions/toolbox.instructions.md"
+check "brew step refreshes the toolbox" has "$(dry --only=git brew)" 'toolbox'
+
 [[ ${failures} -eq 0 ]] || { echo "${failures} case(s) failed."; exit 1; }
 echo "All cases passed."

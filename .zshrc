@@ -9,6 +9,7 @@ if [[ -z "${HOMEBREW_PREFIX:-}" ]]; then
         eval "$(/usr/local/bin/brew shellenv)"
     fi
 fi
+path=(~/bin $path)  # same as Bash: scripts from this repo's bin/, e.g. `toolbox`
 
 ###############################################################################
 # Oh My Zsh                                                                   #
