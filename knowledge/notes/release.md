@@ -1,0 +1,11 @@
+# Releases and updates
+
+- Design: `plans/2026-12-06-release-design.md`. Free only: ad-hoc signed, not notarized; Sparkle 2 + GitHub Releases + own tap `RajThakar70/homebrew-tap`.
+- Feed: `https://github.com/RajThakar70/mac-dev-setup-bash/releases/latest/download/appcast.xml`. Each release uploads its own one-item `appcast.xml`, so `latest` always serves the newest. Never mark a broken release as latest.
+- Version: tag `vX.Y.Z` → `CFBundleShortVersionString`; build number = `git rev-list --count HEAD` (Sparkle compares this).
+- Helpers (tested in `tests/cases.sh` "release helpers"):
+  - `scripts/appcast VERSION BUILD ZIP_URL LENGTH ED_SIGNATURE NOTES_URL` prints the feed.
+  - `scripts/release-notes TAG` prints `- <subject>` per commit since the previous `v*` tag (all commits for the first).
+  - `scripts/cask VERSION SHA256` fills `packaging/mac-dev-setup.rb.in`.
+- Keys: Sparkle private key in the maintainer's login keychain (made 2026-12-06 with `generate_keys`) and the `SPARKLE_ED_PRIVATE_KEY` repo secret; public key is the default in `scripts/build-app`. Losing the private key means installed apps can't verify updates any more: back it up (`generate_keys -x`).
+- Sign a zip by hand: `MacDevSetup/.build/xcode/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update <zip>` (reads the keychain).

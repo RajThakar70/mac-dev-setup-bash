@@ -297,5 +297,33 @@ check "no override keeps today's value" has "$(dock)" 'defaults write com.apple.
 # shellcheck disable=SC2088
 check "osx_path expands ~" test "$(osx_path '~/My Shots')" = "${HOME}/My Shots"
 
+echo "release helpers"
+feed="$(scripts/appcast 1.2.3 42 'https://example.com/v1.2.3/Mac-Dev-Setup-1.2.3.zip' 1234 'abc==' 'https://example.com/tag/v1.2.3' 2>&1)"
+if command -v xmllint > /dev/null 2>&1; then check "appcast is valid XML" xmllint --noout - <<< "${feed}"; fi
+check "appcast has the shown version" has "${feed}" 'sparkle:shortVersionString>1.2.3<'
+check "appcast has the build number" has "${feed}" 'sparkle:version>42<'
+check "appcast points at the zip" has "${feed}" 'url="https://example.com/v1.2.3/Mac-Dev-Setup-1.2.3.zip"'
+check "appcast carries the signature" has "${feed}" 'sparkle:edSignature="abc=="'
+check "appcast carries the length" has "${feed}" 'length="1234"'
+check "appcast links the notes" has "${feed}" 'sparkle:releaseNotesLink>https://example.com/tag/v1.2.3<'
+rel="${TMP}/rel"
+mkdir -p "${rel}" && git -C "${rel}" init -q
+commit() { git -C "${rel}" -c user.name=t -c user.email=t@t commit -q --allow-empty -m "$1"; }
+commit '[ADD] a'; git -C "${rel}" tag v0.1.0
+commit '[FIX] b'; git -C "${rel}" tag v0.2.0
+notes2="$(cd "${rel}" && "${REPO}/scripts/release-notes" v0.2.0 2>&1)"
+notes1="$(cd "${rel}" && "${REPO}/scripts/release-notes" v0.1.0 2>&1)"
+check "notes list commits since the last tag" has "${notes2}" '- [FIX] b'
+check "notes leave out older commits" lacks "${notes2}" '[ADD] a'
+check "first release lists all commits" has "${notes1}" '- [ADD] a'
+cask="$(scripts/cask 1.2.3 deadbeef 2>&1)"
+check "cask has the version" has "${cask}" 'version "1.2.3"'
+check "cask has the checksum" has "${cask}" 'sha256 "deadbeef"'
+check "cask installs the app" has "${cask}" 'app "Mac Dev Setup.app"'
+check "cask leaves updates to Sparkle" has "${cask}" 'auto_updates true'
+check "cask needs Sonoma" has "${cask}" 'depends_on macos: ">= :sonoma"'
+check "cask downloads the release zip" has "${cask}" 'releases/download/v#{version}/Mac-Dev-Setup-#{version}.zip'
+if command -v ruby > /dev/null 2>&1; then check "cask is valid Ruby" ruby -c - <<< "${cask}"; fi
+
 [[ ${failures} -eq 0 ]] || { echo "${failures} case(s) failed."; exit 1; }
 echo "All cases passed."
