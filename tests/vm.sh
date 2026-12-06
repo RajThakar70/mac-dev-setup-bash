@@ -54,7 +54,7 @@ wait_for_vm() {
 if [[ "${1:-}" == "--app" ]]; then
     "${REPO}/scripts/build-app"
     share="$(mktemp -d)"   # only the app, not the build folder around it
-    cp -R "${REPO}/MacDevSetup/.build/MacDevSetup.app" "${share}/"
+    cp -R "${REPO}/MacDevSetup/.build/Mac Dev Setup.app" "${share}/"
     tart clone "${IMAGE}" "${VM}"
     trap 'cleanup; rm -rf "${share}"' EXIT
     graphics=()
@@ -62,14 +62,14 @@ if [[ "${1:-}" == "--app" ]]; then
     tart run "${VM}" ${graphics[@]+"${graphics[@]}"} --dir="app:${share}:ro" &
     wait_for_vm
     # Copy the app in, require a password for sudo (the image doesn't), and open it.
-    tart exec "${VM}" bash -lc "cp -RX '/Volumes/My Shared Files/app/MacDevSetup.app' ~/Desktop/ &&
+    tart exec "${VM}" bash -lc "cp -RX '/Volumes/My Shared Files/app/Mac Dev Setup.app' ~/Desktop/ &&
         sudo sed -i '' '/NOPASSWD/d' /etc/sudoers &&
         { sudo grep -l NOPASSWD /etc/sudoers.d/* 2> /dev/null | while read -r f; do sudo rm \"\$f\"; done; true; }"
-    tart exec "${VM}" bash -lc 'open ~/Desktop/MacDevSetup.app'
+    tart exec "${VM}" bash -lc 'open ~/Desktop/Mac\ Dev\ Setup.app'
     if [[ "${HEADLESS:-0}" == "1" ]]; then
         sleep 5
         tart exec "${VM}" bash -lc 'pgrep -f MacDevSetupApp > /dev/null && echo "app is running in the VM"'
-        tart exec "${VM}" bash -lc 'cd ~/Desktop/MacDevSetup.app/Contents/Resources/setup && ./.dots --dry-run --only=git brew > /dev/null && echo "bundled scripts run"'
+        tart exec "${VM}" bash -lc 'cd ~/Desktop/Mac\ Dev\ Setup.app/Contents/Resources/setup && ./.dots --dry-run --only=git brew > /dev/null && echo "bundled scripts run"'
         tart exec "${VM}" bash -lc '! sudo -n true 2> /dev/null && echo "sudo asks for a password"'
     else
         echo "The app is open in the VM window. Shut the VM down when you are done."

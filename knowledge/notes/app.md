@@ -6,7 +6,7 @@
 - Limits: Stop can't end processes already running as root; the real dialog is untested by automation.
 - When there is not enough space for Apple updates, the script shows its own osascript dialog (Skip and Continue / Don't Skip); no Swift code is involved.
 - Prepare page order: Copy dotfiles, Command Line Tools, macOS updates (unticked by default).
-- Build and run: `scripts/build-app --open`. Screen images: prefix the test command with `TEST_RUNNER_SCREENS_DIR=<folder>` (offscreen renders; check window behaviour in the real app).
+- Build and run: `scripts/build-app --open` → `MacDevSetup/.build/Mac Dev Setup.app` (bundle id `io.github.rajthakar70.macdevsetup`). `--release` builds the Release configuration; `VERSION=X.Y.Z` sets the shown version (default 0.0.0), the build number is `git rev-list --count HEAD`. Screen images: prefix the test command with `TEST_RUNNER_SCREENS_DIR=<folder>` (offscreen renders; check window behaviour in the real app).
 - `Catalog/catalog.json` is the list of everything the app offers; tests check it against the scripts. The mockup has its own copy of the data.
 - Each macOS item in `catalog.json` has a `family` (System, Input, Desktop, Apps) and its `settings`: one per `OSX_*` var in `scripts/macos.sh` (toggle, choice, number, text or action). A setting `default` is the script's own fallback literal; tests check ids and defaults against the script.
 - All macOS sections are selected by default except Chrome. See [the numbered settings](macos-settings.md) for the full selection.
@@ -17,7 +17,7 @@
 - Preview: open `Package.swift` in Xcode, then `ThemePreview.swift`. Or prefix the test command with `TEST_RUNNER_PREVIEW_PNG=<absolute path>`.
 - Font tokens carry size and weight only; apply line height in views if needed.
 - The page to `.dots` mapping lives in `Wizard.calls` and `Wizard.environment`; the command preview and `InstallTask.list` both use it.
-- Layout (2026-12-04 design pass): `NavigationSplitView` with a `List(.sidebar)` of steps; the window title shows "Step n of 7". Keep `.navigationSplitViewColumnWidth` as the sidebar's last modifier, or macOS ignores it. A saved narrow width lives in `defaults read local.macdevsetup` ("NSSplitView Subview Frames").
+- Layout (2026-12-04 design pass): `NavigationSplitView` with a `List(.sidebar)` of steps; the window title shows "Step n of 7". Keep `.navigationSplitViewColumnWidth` as the sidebar's last modifier, or macOS ignores it. A saved narrow width lives in `defaults read io.github.rajthakar70.macdevsetup` ("NSSplitView Subview Frames").
 - Option tiles: the checkbox is the accessible element (VoiceOver reads one checkbox per tile); clicking the tile body also toggles. Selected tiles get a 2pt `accent-ink` border and a gradient tick.
 - Offscreen screen renders (`TEST_RUNNER_SCREENS_DIR`) draw the sidebar selection black and controls inactive; check the sidebar in the real app.
 - `ui-ux-pro-max` skill is installed for this project in `.claude/skills/` (untracked). Its `--design-system` output is web-oriented; use `--stack swiftui` and `--domain ux` searches.
