@@ -1,0 +1,74 @@
+name: release
+
+# Push a tag vX.Y.Z on master to build, sign and publish Mac Dev Setup.
+# Secrets: SPARKLE_ED_PRIVATE_KEY (Sparkle update signing), TAP_TOKEN (push to RajThakar70/homebrew-tap).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag is vX.Y.Z on master
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Tag $TAG is not vX.Y.Z"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master || { echo "::error::$TAG is not on master"; exit 1; }
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - name: Tests
+        run: |
+          brew install shellcheck
+          tests/smoke.sh
+          cd MacDevSetup && xcodebuild test -quiet -scheme MacDevSetup-Package -destination 'platform=macOS'
+
+      - name: Build
+        run: |
+          scripts/build-app --release
+          cd MacDevSetup/.build
+          ditto -c -k --keepParent "Mac Dev Setup.app" "$GITHUB_WORKSPACE/Mac-Dev-Setup-$VERSION.zip"
+          echo "BUILD=$(plutil -extract CFBundleVersion raw 'Mac Dev Setup.app/Contents/Info.plist')" >> "$GITHUB_ENV"
+
+      - name: Sign update and write feed and notes
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+        run: |
+          [[ -n "$SPARKLE_ED_PRIVATE_KEY" ]] || { echo "::error::SPARKLE_ED_PRIVATE_KEY secret is missing"; exit 1; }
+          zip="Mac-Dev-Setup-$VERSION.zip"
+          sign_update=MacDevSetup/.build/xcode/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update
+          signature="$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --ed-key-file - -p "$zip")"
+          repo="https://github.com/$GITHUB_REPOSITORY"
+          scripts/appcast "$VERSION" "$BUILD" "$repo/releases/download/$TAG/$zip" "$(stat -f %z "$zip")" \
+            "$signature" "$repo/releases/tag/$TAG" > appcast.xml
+          scripts/release-notes "$TAG" > notes.md
+
+      # Draft first, publish last: releases/latest (the update feed) never points at a half-made release.
+      - name: Publish release
+        run: |
+          gh release create "$TAG" --draft --title "Mac Dev Setup $VERSION" --notes-file notes.md \
+            "Mac-Dev-Setup-$VERSION.zip" appcast.xml
+          gh release edit "$TAG" --draft=false --latest
+
+      - name: Update Homebrew tap
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+        run: |
+          if [[ -z "$TAP_TOKEN" ]]; then echo "::warning::TAP_TOKEN secret is missing; tap not updated"; exit 0; fi
+          git clone -q "https://x-access-token:$TAP_TOKEN@github.com/RajThakar70/homebrew-tap.git" tap
+          mkdir -p tap/Casks
+          scripts/cask "$VERSION" "$(shasum -a 256 "Mac-Dev-Setup-$VERSION.zip" | cut -d' ' -f1)" > tap/Casks/mac-dev-setup.rb
+          cd tap
+          git add Casks/mac-dev-setup.rb
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "[UPDATE] mac-dev-setup $VERSION"
+          git push -q origin HEAD
