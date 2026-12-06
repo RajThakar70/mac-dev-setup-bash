@@ -9,6 +9,9 @@ let package = Package(
         .library(name: "Catalog", targets: ["Catalog"]),
         .executable(name: "MacDevSetupApp", targets: ["MacDevSetupApp"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1"),
+    ],
     targets: [
         .target(name: "DesignSystem", path: "DesignSystem",
                 resources: [.process("Colors.xcassets"), .process("ProductIcons.xcassets")]),
@@ -16,7 +19,9 @@ let package = Package(
         .target(name: "Engine", dependencies: ["Catalog"], path: "Engine"),
         .testTarget(name: "EngineTests", dependencies: ["Engine", "Catalog"], path: "EngineTests"),
         .target(name: "WizardUI", dependencies: ["Catalog", "DesignSystem", "Engine"], path: "WizardUI"),
-        .executableTarget(name: "MacDevSetupApp", dependencies: ["WizardUI", "Catalog", "Engine"], path: "App"),
+        .executableTarget(name: "MacDevSetupApp",
+                          dependencies: ["WizardUI", "Catalog", "Engine", .product(name: "Sparkle", package: "Sparkle")],
+                          path: "App"),
         .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem", "Catalog", "WizardUI", "Engine"], path: "Tests"),
         .testTarget(name: "CatalogTests", dependencies: ["Catalog", "DesignSystem"], path: "CatalogTests"),
     ]

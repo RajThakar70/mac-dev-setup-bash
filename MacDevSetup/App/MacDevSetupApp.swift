@@ -6,6 +6,7 @@ import WizardUI
 @main
 struct MacDevSetupApp: App {
     private let catalog = Result { try Catalog.load() }
+    @State private var updater = Updater()
 
     /// The scripts that scripts/build-app copies into the app.
     private static var runner: Installer.Runner? {
@@ -29,5 +30,13 @@ struct MacDevSetupApp: App {
             .preferredColorScheme(.dark)
         }
         .defaultSize(width: 980, height: 680)
+        .commands {
+            if updater.isAvailable {
+                CommandGroup(after: .appInfo) {
+                    Button("Check for Updates…") { updater.checkForUpdates() }
+                        .disabled(!updater.canCheck || Installer.isRunning)
+                }
+            }
+        }
     }
 }

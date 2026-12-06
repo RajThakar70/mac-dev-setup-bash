@@ -81,6 +81,33 @@ final class EngineTests: XCTestCase {
         XCTAssertTrue(installer.isFinished)
     }
 
+    /// The updater reads this to hold a relaunch until the install ends.
+    @MainActor
+    func testIsRunningTracksInstall() async {
+        let installer = Installer(tasks: tasks("a")) { _, _ in
+            try? await Task.sleep(for: .milliseconds(300))
+            return true
+        }
+        XCTAssertFalse(Installer.isRunning)
+        installer.start()
+        XCTAssertTrue(Installer.isRunning)
+        await installer.wait()
+        XCTAssertFalse(Installer.isRunning)
+    }
+
+    @MainActor
+    func testIsRunningClearsWhenStopped() async {
+        let installer = Installer(tasks: tasks("a", "b")) { _, _ in
+            try? await Task.sleep(for: .seconds(30))
+            return !Task.isCancelled
+        }
+        installer.start()
+        XCTAssertTrue(Installer.isRunning)
+        installer.stop()
+        await installer.wait()
+        XCTAssertFalse(Installer.isRunning)
+    }
+
     /// A fake setup folder, so nothing real can run.
     func fakeSetup(_ body: String) throws -> URL {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

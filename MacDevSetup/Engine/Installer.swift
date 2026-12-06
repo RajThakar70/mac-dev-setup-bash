@@ -1,6 +1,9 @@
 import Foundation
 import Observation
 
+/// Counts running installs; observable, so SwiftUI views reading `Installer.isRunning` update.
+@MainActor @Observable private final class Activity { var running = 0 }
+
 /// Runs tasks one at a time. A failure doesn't stop the rest; stop() does.
 @MainActor @Observable public final class Installer {
     public enum State: Sendable, Equatable { case queued, running, installed, failed }
@@ -13,6 +16,10 @@ import Observation
     private let runner: Runner
     private var work: Task<Void, Never>?
 
+    private static let activity = Activity()
+    /// True while any installer runs; the updater holds a relaunch until it's false.
+    public static var isRunning: Bool { activity.running > 0 }
+
     public init(tasks: [InstallTask], runner: @escaping Runner) {
         self.tasks = tasks
         self.runner = runner
@@ -23,7 +30,11 @@ import Observation
 
     public func start() {
         guard work == nil else { return }
-        work = Task { await runAll() }
+        Self.activity.running += 1
+        work = Task {
+            await runAll()
+            Self.activity.running -= 1
+        }
     }
 
     public func stop() { work?.cancel() }
