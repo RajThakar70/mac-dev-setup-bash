@@ -10,7 +10,7 @@ Set up a Mac for development in one go: a native wizard (or one command) that in
 
 ## Download
 
-- **Latest build:** [Mac-Dev-Setup.zip from the latest release](https://github.com/RajThakar70/mac-dev-setup-bash/releases/latest). Unzip and move **Mac Dev Setup** to Applications.
+- **Latest build:** [Mac-Dev-Setup-X.Y.Z.zip from the latest release](https://github.com/RajThakar70/mac-dev-setup-bash/releases/latest). Unzip and move **Mac Dev Setup** to Applications.
 - **Homebrew:**
   ```bash
   brew install --cask rajthakar70/tap/mac-dev-setup

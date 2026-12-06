@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# One release at a time, so two tags pushed together can't race for "latest".
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: macos-latest
@@ -49,7 +54,8 @@ jobs:
           [[ "$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | scripts/sparkle-public-key)" == "$app_key" ]] ||
             { echo "::error::SPARKLE_ED_PRIVATE_KEY does not match SUPublicEDKey in the app"; exit 1; }
           zip="Mac-Dev-Setup-$VERSION.zip"
-          sign_update=MacDevSetup/.build/xcode/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update
+          sign_update="$(find MacDevSetup/.build -path '*/Sparkle/bin/sign_update' -type f | head -1)"
+          [[ -x "$sign_update" ]] || { echo "::error::Sparkle sign_update not found"; exit 1; }
           signature="$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --ed-key-file - -p "$zip")"
           repo="https://github.com/$GITHUB_REPOSITORY"
           scripts/appcast "$VERSION" "$BUILD" "$repo/releases/download/$TAG/$zip" "$(stat -f %z "$zip")" \
@@ -59,6 +65,10 @@ jobs:
       # Draft first, publish last: releases/latest (the update feed) never points at a half-made release.
       - name: Publish release
         run: |
+          # A rerun after a failed publish replaces its leftover draft; a published release is never touched.
+          if [[ "$(gh release view "$TAG" --json isDraft -q .isDraft 2> /dev/null)" == true ]]; then
+            gh release delete "$TAG" --yes
+          fi
           gh release create "$TAG" --draft --title "Mac Dev Setup $VERSION" --notes-file notes.md \
             "Mac-Dev-Setup-$VERSION.zip" appcast.xml
           gh release edit "$TAG" --draft=false --latest
@@ -73,6 +83,7 @@ jobs:
           scripts/cask "$VERSION" "$(shasum -a 256 "Mac-Dev-Setup-$VERSION.zip" | cut -d' ' -f1)" > tap/Casks/mac-dev-setup.rb
           cd tap
           git add Casks/mac-dev-setup.rb
+          if git diff --cached --quiet; then echo "Cask already up to date"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "[UPDATE] mac-dev-setup $VERSION"
           git push -q origin HEAD
