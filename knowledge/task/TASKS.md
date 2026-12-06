@@ -4,7 +4,6 @@
 ## 2026-11-28
 - [x] Create HTML UI mockup of the setup app from the design system and scripts, with product icons (done 2026-11-28)
 - [x] Details popover on multi-package tiles, descriptions stored locally (done 2026-11-28)
-- [ ] Future scope: retry mechanism for failed installs
 - [x] VM to test the application, plus test cases (done 2026-11-28)
 - [x] Refactor files so similar things live in the same file (done 2026-11-28)
 - [x] Plan how to build the macOS app (done 2026-11-28)
@@ -12,7 +11,6 @@
 - [x] Bundle free product icons and build the app item catalog (done 2026-11-28)
 - [x] Wizard screens in the macOS app, without installing (done 2026-11-28)
 - [x] Install engine with password dialog (done 2026-11-28)
-- [ ] Test the app in the VM (user)
 
 ## 2026-11-29
 - [x] Refactoring: list the install scripts by step and what can be grouped (done 2026-11-29)
@@ -25,14 +23,20 @@
 
 ## 2026-12-04
 - [x] Apply the macOS 27 review decisions to macos.sh (done 2026-12-04)
-- [ ] VM run of the Dracula and font setup (user)
 - [x] Ask to skip Apple updates when disk space is short (done 2026-12-04)
 - [x] Update CLT on its own first; macOS updates opt-in, no major upgrade (done 2026-12-04)
-- [ ] VM app run: tick macOS updates, check skip dialog and no macOS 27 (user)
 - [x] Remove Rosetta 2, Sublime Text, Lua and Heroku CLI (done 2026-12-04)
 - [x] Review the full list of installed apps and tools (done 2026-12-04)
 - [x] Decide on and add proposed AI tools and modern CLIs (done 2026-12-04)
-- [ ] VM run: new Brewfile items and the Ghostty Dracula setup, and the AI toolbox list (user)
 
-## 2026-12-05
+## 2026-12-06
+- [ ] Future scope: retry mechanism for failed installs
+- [ ] Test the app in the VM (user)
+- [ ] VM run of the Dracula and font setup (user)
+- [ ] VM app run: tick macOS updates, check skip dialog and no macOS 27 (user)
+- [ ] VM run: new Brewfile items and the Ghostty Dracula setup, and the AI toolbox list (user)
 - [ ] VM run: UI redesign cases G–J (user)
+- [x] Delete merged modernize-bash-zsh branch (done 2026-12-06)
+- [ ] Auto-update pipeline: Sparkle, GitHub Releases, Homebrew tap
+- [ ] README rewrite for the app and open-source release
+- [ ] Open-source release extras (licence, contributing, templates)
