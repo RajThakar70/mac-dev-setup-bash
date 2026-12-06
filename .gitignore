@@ -42,3 +42,8 @@ DerivedData/
 # Rendered theme preview (contains vendor app icons)
 design/theme-preview.png
 .superpowers/
+
+# Local tool folders
+.obsidian/
+.superpowers/
+.claude/
