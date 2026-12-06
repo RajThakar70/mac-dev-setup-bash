@@ -44,6 +44,10 @@ jobs:
           SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
         run: |
           [[ -n "$SPARKLE_ED_PRIVATE_KEY" ]] || { echo "::error::SPARKLE_ED_PRIVATE_KEY secret is missing"; exit 1; }
+          # A key that doesn't match the app's would make every installed copy refuse the update.
+          app_key="$(plutil -extract SUPublicEDKey raw "MacDevSetup/.build/Mac Dev Setup.app/Contents/Info.plist")"
+          [[ "$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | scripts/sparkle-public-key)" == "$app_key" ]] ||
+            { echo "::error::SPARKLE_ED_PRIVATE_KEY does not match SUPublicEDKey in the app"; exit 1; }
           zip="Mac-Dev-Setup-$VERSION.zip"
           sign_update=MacDevSetup/.build/xcode/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update
           signature="$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --ed-key-file - -p "$zip")"

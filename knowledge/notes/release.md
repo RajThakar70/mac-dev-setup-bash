@@ -11,3 +11,5 @@
 - Sign a zip by hand: `MacDevSetup/.build/xcode/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update <zip>` (reads the keychain).
 - Workflow `.github/workflows/release.yml` (tag `v*`, `macos-latest`, full history): guard (tag is `vX.Y.Z` and on `master`) → smoke + Swift tests → `scripts/build-app --release` → zip → `sign_update --ed-key-file -` (key from secret on stdin) → appcast + notes → `gh release create --draft`, then publish as latest → cask pushed to the tap with `TAP_TOKEN` (missing token: warning, release still out; failed push: job fails, release stays).
 - Cut a release: `git tag vX.Y.Z && git push origin vX.Y.Z` from an up-to-date `master`.
+- The release job checks the secret against the app: `scripts/sparkle-public-key` (private key on stdin → public key) must equal `SUPublicEDKey`, else it stops before publishing.
+- Release builds are universal (`arm64 x86_64`); Debug builds only the native arch.

@@ -316,6 +316,12 @@ notes1="$(cd "${rel}" && "${REPO}/scripts/release-notes" v0.1.0 2>&1)"
 check "notes list commits since the last tag" has "${notes2}" '- [FIX] b'
 check "notes leave out older commits" lacks "${notes2}" '[ADD] a'
 check "first release lists all commits" has "${notes1}" '- [ADD] a'
+if command -v openssl > /dev/null 2>&1; then
+    openssl genpkey -algorithm ed25519 -out "${TMP}/ed.pem" 2> /dev/null
+    seed="$(openssl pkey -in "${TMP}/ed.pem" -outform DER | tail -c 32 | base64)"
+    pub="$(openssl pkey -in "${TMP}/ed.pem" -pubout -outform DER | tail -c 32 | base64)"
+    check "public key comes from the signing key" test "$(printf '%s' "${seed}" | scripts/sparkle-public-key)" = "${pub}"
+fi
 cask="$(scripts/cask 1.2.3 deadbeef 2>&1)"
 check "cask has the version" has "${cask}" 'version "1.2.3"'
 check "cask has the checksum" has "${cask}" 'sha256 "deadbeef"'

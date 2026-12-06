@@ -5,10 +5,10 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../MacDevSetup"
 
-config=Debug open_app=
+config=Debug open_app= dest=platform=macOS archs=()
 for arg in "$@"; do
     case "${arg}" in
-        --release) config=Release ;;
+        --release) config=Release dest=generic/platform=macOS archs=(ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO) ;;  # one zip for every Mac
         --open) open_app=1 ;;
         *) echo "Unknown option: ${arg}" >&2; exit 2 ;;
     esac
@@ -21,8 +21,8 @@ build="${BUILD_NUMBER:-$(git rev-list --count HEAD)}"
 
 derived="$PWD/.build/xcode"
 app="$PWD/.build/Mac Dev Setup.app"
-xcodebuild -quiet -scheme MacDevSetupApp -destination 'platform=macOS' -configuration "${config}" \
-    -derivedDataPath "${derived}" build
+xcodebuild -quiet -scheme MacDevSetupApp -destination "${dest}" -configuration "${config}" \
+    -derivedDataPath "${derived}" ${archs[@]+"${archs[@]}"} build
 products="${derived}/Build/Products/${config}"
 
 rm -rf "${app}"
