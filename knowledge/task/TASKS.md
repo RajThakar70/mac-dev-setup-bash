@@ -37,6 +37,8 @@
 - [ ] VM run: new Brewfile items and the Ghostty Dracula setup, and the AI toolbox list (user)
 - [ ] VM run: UI redesign cases G–J (user)
 - [x] Delete merged modernize-bash-zsh branch (done 2026-12-06)
-- [ ] Auto-update pipeline: Sparkle, GitHub Releases, Homebrew tap
-- [ ] README rewrite for the app and open-source release
-- [ ] Open-source release extras (licence, contributing, templates)
+- [x] Auto-update pipeline: Sparkle, GitHub Releases, Homebrew tap (done 2026-12-06)
+- [x] README rewrite for the app and open-source release (done 2026-12-06)
+- [x] Open-source release extras (licence, contributing, templates) (done 2026-12-06)
+- [ ] First release v0.1.0: secrets, tap repo, tag push (user)
+- [ ] VM app case K: relaunch waits for a running install (user)
