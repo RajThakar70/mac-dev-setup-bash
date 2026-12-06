@@ -40,3 +40,10 @@ Cases 5, 8 and 10 are manual: `KEEP=1 tests/vm.sh '<command>'`. The base image a
 | H | Hover or keyboard-focus an ⓘ button | Info popover opens with the description |
 | I | Open the Tools page with the apps uninstalled | Icons show for every item |
 | J | Type a screenshot folder, switch tab without pressing Return | The value is kept |
+| K | Start a long install, then Mac Dev Setup > Check for Updates… with a newer build on the feed and choose Install and Relaunch | The menu item is disabled while installing; if an update is already waiting, the relaunch happens only after the install finishes |
+
+## Update test (`tests/vm.sh --update`, automated)
+
+Builds 0.0.1 and 0.0.2 (Release, ad-hoc signed), serves a feed from `127.0.0.1:8765` inside the VM, and lets 0.0.1 update itself silently on quit. Then repeats with a zip changed by one byte. `DEBUG=1` prints Sparkle's log.
+
+Expected: `version now: 0.0.2` for the good zip, `0.0.1` for the bad one (log: "EdDSA signature does not match"); the updated app has no quarantine flag and relaunches. Passed 2026-12-06. Sparkle refuses `file://` feeds, so the feed must be http(s).

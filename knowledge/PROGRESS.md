@@ -12,6 +12,8 @@ Low disk space for Apple updates is now detected (softwareupdate exits 0 in that
 
 Rosetta 2, Sublime Text (and its Dracula setup and `s` function), Lua and Heroku CLI are removed from the scripts, Brewfile, app catalog and mockup. Removing them does not uninstall them from Macs that already have them. Lua had no dependants (Homebrew vim does not need it).
 
+Release pipeline (2026-12-06, branch `release-pipeline`): Sparkle updates, release scripts and workflow, open-source files, README. `tests/vm.sh --update` proved ad-hoc Sparkle updates install and a tampered zip is refused.
+
 ## Next step
 UI redesign (Ember dark, logos, Tools tabs, macOS settings page) is built. Next: VM run of app cases G-J in `tests/README.md`, then the earlier pending VM cases below.
 

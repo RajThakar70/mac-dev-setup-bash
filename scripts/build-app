@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build "Mac Dev Setup.app" (needs Xcode). Usage: scripts/build-app [--release] [--open]
-# Env: VERSION (default 0.0.0) sets the shown version; the build number is the commit count.
+# Env: VERSION (default 0.0.0) sets the shown version; the build number is the commit count
+# (BUILD_NUMBER overrides it, for the VM update test).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../MacDevSetup"
 
@@ -16,7 +17,7 @@ version="${VERSION:-0.0.0}"
 # Sparkle: the public half of the release signing key (private key: maintainer's keychain + CI secret).
 public_key="${SPARKLE_PUBLIC_KEY-WrhuDHmwnBngPVJ4OZ3uoILmqpuEbrj0auEXzlVqvVo=}"  # SPARKLE_PUBLIC_KEY= builds without updates
 feed="${FEED_URL:-https://github.com/RajThakar70/mac-dev-setup-bash/releases/latest/download/appcast.xml}"
-build="$(git rev-list --count HEAD)"
+build="${BUILD_NUMBER:-$(git rev-list --count HEAD)}"
 
 derived="$PWD/.build/xcode"
 app="$PWD/.build/Mac Dev Setup.app"

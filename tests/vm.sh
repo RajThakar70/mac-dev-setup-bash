@@ -6,6 +6,7 @@
 #   tests/vm.sh './.dots --yes --only=git brew'       # any other command
 #   KEEP=1 tests/vm.sh                                # leave the VM running to look around
 #   tests/vm.sh --app                                 # try the app in a VM window
+#   tests/vm.sh --update                              # check Sparkle updates an ad-hoc build
 #   tests/vm.sh --sweep                               # only delete leftover test VMs
 #
 # --app builds the app, opens it inside the VM and asks for a password like a normal Mac
@@ -75,6 +76,56 @@ if [[ "${1:-}" == "--app" ]]; then
         echo "The app is open in the VM window. Shut the VM down when you are done."
         wait
     fi
+    exit
+fi
+
+# Sparkle update check (Sparkle needs http/https): build 0.0.1 and 0.0.2 with a feed served inside the VM, let 0.0.1 update itself
+# silently on quit, then repeat with a tampered zip that must be refused.
+if [[ "${1:-}" == "--update" ]]; then
+    share="$(mktemp -d)"
+    trap 'cleanup; rm -rf "${share}"' EXIT
+    feed=/Users/admin/feed
+    app="${REPO}/MacDevSetup/.build/Mac Dev Setup.app"
+    sign_update="${REPO}/MacDevSetup/.build/xcode/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update"
+    served=http://127.0.0.1:8765
+    export FEED_URL="${served}/appcast.xml"
+    VERSION=0.0.1 BUILD_NUMBER=1 "${REPO}/scripts/build-app" --release
+    ditto "${app}" "${share}/old/Mac Dev Setup.app"
+    VERSION=0.0.2 BUILD_NUMBER=2 "${REPO}/scripts/build-app" --release
+    (cd "$(dirname "${app}")" && ditto -c -k --keepParent "Mac Dev Setup.app" "${share}/good/Mac-Dev-Setup-0.0.2.zip")
+    mkdir -p "${share}/bad"
+    cp "${share}/good/Mac-Dev-Setup-0.0.2.zip" "${share}/bad/"
+    printf 'X' | dd of="${share}/bad/Mac-Dev-Setup-0.0.2.zip" bs=1 seek=5000 conv=notrunc 2> /dev/null
+    sig="$("${sign_update}" -p "${share}/good/Mac-Dev-Setup-0.0.2.zip")"
+    len="$(stat -f %z "${share}/good/Mac-Dev-Setup-0.0.2.zip")"
+    for kind in good bad; do
+        "${REPO}/scripts/appcast" 0.0.2 2 "${served}/Mac-Dev-Setup-0.0.2.zip" "${len}" "${sig}" \
+            "https://example.com" > "${share}/${kind}/appcast.xml"
+    done
+    tart clone "${IMAGE}" "${VM}"
+    tart run "${VM}" --no-graphics --dir="share:${share}:ro" &
+    wait_for_vm
+    # One web server for both runs; only the files it serves change.
+    tart exec "${VM}" bash -lc "mkdir -p ${feed} && cd ${feed} && (nohup python3 -m http.server 8765 --bind 127.0.0.1 > /dev/null 2>&1 &) && sleep 2"
+    for kind in good bad; do
+        echo "== ${kind} update"
+        # The old app as a user would have it after "Open Anyway"; the feed and zip as downloads.
+        tart exec "${VM}" bash -lc "rm -rf ~/Applications/Mac\ Dev\ Setup.app ${feed}/* && mkdir -p ~/Applications &&
+            cp -RX '/Volumes/My Shared Files/share/old/Mac Dev Setup.app' ~/Applications/ &&
+            cp -X '/Volumes/My Shared Files/share/${kind}'/* ${feed}/ &&
+            curl -sf ${served}/appcast.xml > /dev/null && echo 'feed is served' &&
+            defaults delete io.github.rajthakar70.macdevsetup 2> /dev/null;
+            defaults write io.github.rajthakar70.macdevsetup SUHasLaunchedBefore -bool true &&
+            defaults write io.github.rajthakar70.macdevsetup SUEnableAutomaticChecks -bool true &&
+            defaults write io.github.rajthakar70.macdevsetup SUAutomaticallyUpdate -bool true &&
+            open ~/Applications/Mac\ Dev\ Setup.app && sleep 30 &&
+            osascript -e 'quit app \"Mac Dev Setup\"'; sleep 20
+            echo \"version now: \$(defaults read ~/Applications/Mac\ Dev\ Setup.app/Contents/Info.plist CFBundleShortVersionString)\"
+            echo \"quarantine: \$(xattr -p com.apple.quarantine ~/Applications/Mac\ Dev\ Setup.app 2>&1 | head -1)\"
+            open ~/Applications/Mac\ Dev\ Setup.app && sleep 5 && pgrep -f MacDevSetupApp > /dev/null && echo 'relaunched app runs'
+            pkill -f MacDevSetupApp
+            [[ -n \"${DEBUG:-}\" ]] && log show --last 3m --style compact --predicate 'subsystem CONTAINS[c] \"sparkle\" OR process CONTAINS[c] \"autoupdate\" OR (process == \"MacDevSetupApp\" AND messageType >= 16)' | tail -40; true"
+    done
     exit
 fi
 
