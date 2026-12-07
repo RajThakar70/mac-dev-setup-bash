@@ -331,5 +331,15 @@ check "cask needs Sonoma" has "${cask}" 'depends_on macos: ">= :sonoma"'
 check "cask downloads the release zip" has "${cask}" 'releases/download/v#{version}/Mac-Dev-Setup-#{version}.zip'
 if command -v ruby > /dev/null 2>&1; then check "cask is valid Ruby" ruby -c - <<< "${cask}"; fi
 
+echo "app icon"
+iconset="${TMP}/icon.iconset"
+iconutil -c iconset -o "${iconset}" design/icon/AppIcon.icns 2> /dev/null
+for size in 16 32 128 256 512; do
+    check "icon has ${size}px" test -f "${iconset}/icon_${size}x${size}.png"
+    check "icon has ${size}px @2x" test -f "${iconset}/icon_${size}x${size}@2x.png"
+done
+check "large icon is 1024px" has "$(sips -g pixelWidth design/icon/icon-1024.png 2>&1)" 'pixelWidth: 1024'
+check "app bundle names the icon" has "$(cat scripts/build-app)" '<key>CFBundleIconFile</key><string>AppIcon</string>'
+
 [[ ${failures} -eq 0 ]] || { echo "${failures} case(s) failed."; exit 1; }
 echo "All cases passed."

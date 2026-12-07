@@ -1,3 +1,5 @@
+<img src="design/icon/icon-1024.png" width="128" alt="Mac Dev Setup icon: a laptop with an orange-to-pink check mark">
+
 # Mac Dev Setup
 
 Set up a Mac for development in one go: a native wizard (or one command) that installs your tools, apps, fonts and shells, and applies sensible macOS settings you can tune one by one.

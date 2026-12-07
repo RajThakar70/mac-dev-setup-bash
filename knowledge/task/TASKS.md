@@ -42,3 +42,6 @@
 - [x] Open-source release extras (licence, contributing, templates) (done 2026-12-06)
 - [ ] First release v0.1.0: tag push (user); secrets, tap repo, settings and master push done
 - [ ] VM app case K: relaunch waits for a running install (user)
+
+## 2026-12-07
+- [x] App icon: Mac with an Ember check (done 2026-12-07)

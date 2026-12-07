@@ -32,11 +32,13 @@ ditto "${products}/Sparkle.framework" "${app}/Contents/Frameworks/Sparkle.framew
 otool -l "${app}/Contents/MacOS/MacDevSetupApp" | grep -q '@executable_path/../Frameworks' ||
     install_name_tool -add_rpath @executable_path/../Frameworks "${app}/Contents/MacOS/MacDevSetupApp"
 cp -R "${products}"/*.bundle "${app}/Contents/Resources/"
+cp ../design/icon/AppIcon.icns "${app}/Contents/Resources/"
 cat > "${app}/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>MacDevSetupApp</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleIdentifier</key><string>io.github.rajthakar70.macdevsetup</string>
 <key>CFBundleName</key><string>Mac Dev Setup</string>
 <key>CFBundlePackageType</key><string>APPL</string>

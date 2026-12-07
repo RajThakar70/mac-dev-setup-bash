@@ -1,0 +1,102 @@
+#!/usr/bin/env swift
+// Draws the app icon (a Mac with an Ember check mark) and writes
+// design/icon/AppIcon.icns and design/icon/icon-1024.png. Run: scripts/make-icon
+import CoreGraphics
+import Foundation
+import ImageIO
+import UniformTypeIdentifiers
+
+let repo = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
+    .deletingLastPathComponent().deletingLastPathComponent()
+let out = repo.appendingPathComponent("design/icon")
+
+func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
+    CGColor(srgbRed: CGFloat(hex >> 16 & 0xff) / 255, green: CGFloat(hex >> 8 & 0xff) / 255,
+            blue: CGFloat(hex & 0xff) / 255, alpha: alpha)
+}
+
+func gradient(_ colors: [CGColor]) -> CGGradient {
+    CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors as CFArray, locations: nil)!
+}
+
+/// Draws on a 1024 grid (origin bottom left); `weight` thickens lines for tiny sizes.
+func draw(_ c: CGContext, weight: CGFloat) {
+    let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
+    let tilePath = CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
+
+    // Tile with a soft drop shadow inside the margin.
+    c.saveGState()
+    c.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: rgb(0x000000, 0.45))
+    c.addPath(tilePath); c.setFillColor(rgb(0x0f0d0c)); c.fillPath()
+    c.restoreGState()
+
+    c.saveGState()
+    c.addPath(tilePath); c.clip()
+    c.drawLinearGradient(gradient([rgb(0x262120), rgb(0x0f0d0c)]),
+                         start: CGPoint(x: 512, y: 924), end: CGPoint(x: 512, y: 100), options: [])
+    // Ember glow behind the screen.
+    c.drawRadialGradient(gradient([rgb(0xf97316, 0.32), rgb(0xec4899, 0.10), rgb(0xec4899, 0)]),
+                         startCenter: CGPoint(x: 512, y: 580), startRadius: 0,
+                         endCenter: CGPoint(x: 512, y: 580), endRadius: 430, options: [])
+    c.restoreGState()
+    c.addPath(CGPath(roundedRect: tile.insetBy(dx: 1.5, dy: 1.5), cornerWidth: 184, cornerHeight: 184, transform: nil))
+    c.setStrokeColor(rgb(0xffffff, 0.10)); c.setLineWidth(3); c.strokePath()
+
+    // Laptop: screen outline and base.
+    let ink = rgb(0xf7f2ef)
+    let line = 34 * weight
+    let screen = CGRect(x: 262, y: 400, width: 500, height: 340)
+    c.addPath(CGPath(roundedRect: screen, cornerWidth: 40, cornerHeight: 40, transform: nil))
+    c.setStrokeColor(ink); c.setLineWidth(line); c.strokePath()
+    let baseHeight = 46 * min(weight, 1.4)
+    let base = CGRect(x: 192, y: 352 - baseHeight / 2, width: 640, height: baseHeight)
+    c.addPath(CGPath(roundedRect: base, cornerWidth: baseHeight / 2, cornerHeight: baseHeight / 2, transform: nil))
+    c.setFillColor(ink); c.fillPath()
+
+    // Check mark in the Ember gradient (orange top left to pink bottom right, 135 degrees).
+    let check = CGMutablePath()
+    check.move(to: CGPoint(x: 410, y: 575))
+    check.addLine(to: CGPoint(x: 480, y: 505))
+    check.addLine(to: CGPoint(x: 618, y: 643))
+    c.saveGState()
+    c.addPath(check.copy(strokingWithWidth: 54 * weight, lineCap: .round, lineJoin: .round, miterLimit: 10))
+    c.clip()
+    c.drawLinearGradient(gradient([rgb(0xf97316), rgb(0xec4899)]),
+                         start: CGPoint(x: 400, y: 660), end: CGPoint(x: 630, y: 490), options: [])
+    c.restoreGState()
+}
+
+func render(_ pixels: Int) -> CGImage {
+    let c = CGContext(data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0,
+                      space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    c.interpolationQuality = .high
+    c.scaleBy(x: CGFloat(pixels) / 1024, y: CGFloat(pixels) / 1024)
+    // ponytail: two fixed weights; hand-drawn small sizes if 16 px ever looks muddy.
+    draw(c, weight: pixels <= 16 ? 2.3 : pixels <= 32 ? 1.7 : pixels <= 64 ? 1.25 : 1)
+    return c.makeImage()!
+}
+
+func writePNG(_ image: CGImage, to url: URL) {
+    let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)!
+    CGImageDestinationAddImage(dest, image, nil)
+    guard CGImageDestinationFinalize(dest) else { fatalError("could not write \(url.path)") }
+}
+
+let iconset = FileManager.default.temporaryDirectory.appendingPathComponent("AppIcon-\(UUID().uuidString).iconset")
+try FileManager.default.createDirectory(at: iconset, withIntermediateDirectories: true)
+try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+for size in [16, 32, 128, 256, 512] {
+    writePNG(render(size), to: iconset.appendingPathComponent("icon_\(size)x\(size).png"))
+    writePNG(render(size * 2), to: iconset.appendingPathComponent("icon_\(size)x\(size)@2x.png"))
+}
+writePNG(render(1024), to: out.appendingPathComponent("icon-1024.png"))
+
+let iconutil = Process()
+iconutil.executableURL = URL(fileURLWithPath: "/usr/bin/iconutil")
+iconutil.arguments = ["-c", "icns", "-o", out.appendingPathComponent("AppIcon.icns").path, iconset.path]
+try iconutil.run()
+iconutil.waitUntilExit()
+try? FileManager.default.removeItem(at: iconset)
+guard iconutil.terminationStatus == 0 else { fatalError("iconutil failed") }
+print("Wrote \(out.path)/AppIcon.icns and icon-1024.png")
