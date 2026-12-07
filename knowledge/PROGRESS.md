@@ -15,7 +15,7 @@ Rosetta 2, Sublime Text (and its Dracula setup and `s` function), Lua and Heroku
 Release pipeline (2026-12-06, branch `release-pipeline`): Sparkle updates, release scripts and workflow, open-source files, README. `tests/vm.sh --update` proved ad-hoc Sparkle updates install and a tampered zip is refused.
 
 ## Next step
-Release: secrets `SPARKLE_ED_PRIVATE_KEY` and `TAP_TOKEN` are set, tap repo `RajThakar70/homebrew-tap` exists, history scanned (no secrets). Next: VM case K, push `master`, then tag `v0.1.0` and check the workflow run, release assets, feed URL and tap cask.
+Release: secrets `SPARKLE_ED_PRIVATE_KEY` and `TAP_TOKEN` are set, tap repo `RajThakar70/homebrew-tap` exists, history scanned (no secrets). `master` pushed 2026-12-07; repo settings done (Issues, private vulnerability reporting, `planned` label, description, topics). Next: VM case K, then tag `v0.1.0` and check the workflow run, release assets, feed URL and tap cask.
 
 UI redesign (Ember dark, logos, Tools tabs, macOS settings page) is built. Next: VM run of app cases G-J in `tests/README.md`, then the earlier pending VM cases below.
 
