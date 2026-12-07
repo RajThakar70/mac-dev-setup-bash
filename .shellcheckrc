@@ -1,0 +1,3 @@
+# SC2016: tests write fake commands in single quotes on purpose.
+# SC1091: scripts source lib/common.sh by a path worked out at run time.
+disable=SC2016,SC1091

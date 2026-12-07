@@ -58,6 +58,7 @@ filter_sections() {
 # osx_skip NAME: true when NAME is `skip`, which leaves that setting untouched.
 osx_skip() { [[ "${!1:-}" == "skip" ]]; }
 # osx_path VALUE: VALUE with a leading ~ expanded to $HOME.
+# shellcheck disable=SC2088 # the case matches a literal ~ on purpose
 osx_path() {
     case "$1" in
         "~" | "~/"*) printf '%s\n' "${HOME}${1:1}" ;;

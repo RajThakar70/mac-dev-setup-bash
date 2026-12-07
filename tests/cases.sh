@@ -184,13 +184,13 @@ check "macOS updates leave out Command Line Tools" lacks "${out}" 'Command Line 
 out="$(PICK=xcode full < /dev/null)"
 check "installed Command Line Tools get updated" has "${out}" '--install|Command Line Tools for Xcode 27.2-27.2|'
 check "Command Line Tools alone install no macOS update" lacks "${out}" 'macOS Tahoe'
-out="$(PICK= ASSUME_YES=1 full < /dev/null)"
+out="$(PICK='' ASSUME_YES=1 full < /dev/null)"
 check "osxprep --yes updates Command Line Tools" has "${out}" 'Command Line Tools for Xcode 27.2-27.2'
 check "osxprep --yes leaves macOS alone" lacks "${out}" 'macOS Tahoe'
-check "osxprep asks about macOS updates" has "$(echo n | PICK= full)" 'Install macOS updates too'
-check "osxprep: no means no macOS updates" lacks "$(echo n | PICK= full)" 'macOS Tahoe'
-check "osxprep: yes adds macOS updates" has "$(echo y | PICK= full)" 'macOS Tahoe'
-check "Command Line Tools update before macOS" test "$(echo y | PICK= full | grep -o -e 'Command Line Tools for Xcode 27.2-27.2|' -e 'macOS Tahoe 26.7.3-25G342|' | head -1)" = 'Command Line Tools for Xcode 27.2-27.2|'
+check "osxprep asks about macOS updates" has "$(echo n | PICK='' full)" 'Install macOS updates too'
+check "osxprep: no means no macOS updates" lacks "$(echo n | PICK='' full)" 'macOS Tahoe'
+check "osxprep: yes adds macOS updates" has "$(echo y | PICK='' full)" 'macOS Tahoe'
+check "Command Line Tools update before macOS" test "$(echo y | PICK='' full | grep -o -e 'Command Line Tools for Xcode 27.2-27.2|' -e 'macOS Tahoe 26.7.3-25G342|' | head -1)" = 'Command Line Tools for Xcode 27.2-27.2|'
 check "dry run prints the install" has "$(dry osxprep)" 'softwareupdate --install'
 export LOW=1
 out="$(ASSUME_YES=1 full < /dev/null)"
