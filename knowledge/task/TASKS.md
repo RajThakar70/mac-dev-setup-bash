@@ -40,7 +40,7 @@
 - [x] Auto-update pipeline: Sparkle, GitHub Releases, Homebrew tap (done 2026-12-06)
 - [x] README rewrite for the app and open-source release (done 2026-12-06)
 - [x] Open-source release extras (licence, contributing, templates) (done 2026-12-06)
-- [ ] First release v0.1.0: tag push (user); secrets, tap repo, settings and master push done
+- [x] First release v0.1.0 (done 2026-12-08)
 - [ ] VM app case K: relaunch waits for a running install (user)
 
 ## 2026-12-07

@@ -14,3 +14,4 @@
 - Cut a release: `git tag vX.Y.Z && git push origin vX.Y.Z` from an up-to-date `master`.
 - The release job checks the secret against the app: `scripts/sparkle-public-key` (private key on stdin → public key) must equal `SUPublicEDKey`, else it stops before publishing.
 - Release builds are universal (`arm64 x86_64`); Debug builds only the native arch.
+- CI differs from this Mac: the runner has shellcheck 0.11 (local smoke skips lint if shellcheck is missing) and Xcode 26.6 (local is 27.2). Run `brew install shellcheck` before tagging; Xcode-only crashes show up only in the release job. Known 26.6 crash: passing a `@MainActor` method as a `Binding` setter (`set: set`); use `{ set($0) }`.
