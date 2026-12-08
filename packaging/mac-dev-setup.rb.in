@@ -8,7 +8,7 @@ cask "mac-dev-setup" do
   homepage "https://github.com/RajThakar70/mac-dev-setup-bash"
 
   auto_updates true
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Mac Dev Setup.app"
 

@@ -327,7 +327,7 @@ check "cask has the version" has "${cask}" 'version "1.2.3"'
 check "cask has the checksum" has "${cask}" 'sha256 "deadbeef"'
 check "cask installs the app" has "${cask}" 'app "Mac Dev Setup.app"'
 check "cask leaves updates to Sparkle" has "${cask}" 'auto_updates true'
-check "cask needs Sonoma" has "${cask}" 'depends_on macos: ">= :sonoma"'
+check "cask needs Sonoma" has "${cask}" 'depends_on macos: :sonoma'
 check "cask downloads the release zip" has "${cask}" 'releases/download/v#{version}/Mac-Dev-Setup-#{version}.zip'
 if command -v ruby > /dev/null 2>&1; then check "cask is valid Ruby" ruby -c - <<< "${cask}"; fi
 
