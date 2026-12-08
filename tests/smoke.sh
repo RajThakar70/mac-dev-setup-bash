@@ -92,7 +92,7 @@ check_shell() {
         "$@" 2>&1 > /dev/null)"
     # Ignore noise from running without a real terminal / locale (CI,
     # containers) and the expected warning when Oh My Zsh couldn't download.
-    err="$(grep -vE 'Oh My Zsh not found|no job control|terminal process group|setlocale|^logout$' <<< "${err}")"
+    err="$(grep -vE 'Oh My Zsh not found|no job control|terminal process group|can.t open terminal|setlocale|^logout$' <<< "${err}")"
     if [[ -z "${err}" ]]; then pass "${name} starts with no errors"; else fail "${name} printed: ${err}"; fi
 }
 check_shell "bash login shell" bash -l -i -c 'exit'
