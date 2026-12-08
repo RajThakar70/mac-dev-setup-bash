@@ -75,6 +75,7 @@ private struct SettingRow: View {
         .padding(.vertical, Spacing.space2)
     }
 
+    // Bindings call this from a closure: passing `set` itself crashes the Xcode 26.6 compiler.
     private func set(_ value: String) { wizard.set(setting, to: value) }
 
     @ViewBuilder private var control: some View {
@@ -82,12 +83,12 @@ private struct SettingRow: View {
         let options = setting.options ?? []
         switch setting.kind {
         case .toggle where options.count == 2:
-            DSSegmentedPicker(selection: Binding(get: { value }, set: set), options: options.map { ($0.value, $0.label) })
+            DSSegmentedPicker(selection: Binding(get: { value }, set: { set($0) }), options: options.map { ($0.value, $0.label) })
                 .fixedSize()
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(setting.name)
         case .choice:
-            Picker(setting.name, selection: Binding(get: { value }, set: set)) {
+            Picker(setting.name, selection: Binding(get: { value }, set: { set($0) })) {
                 ForEach(options, id: \.value) { Text($0.label).tag($0.value) }
             }
             .pickerStyle(.menu).labelsHidden().fixedSize()
