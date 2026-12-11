@@ -1,24 +1,7 @@
 # Tasks
 <!-- Format: "## YYYY-MM-DD" headings; "- [ ]" open, "- [x] ... (done YYYY-MM-DD)", "- [-] ... (dropped YYYY-MM-DD)". One line per task. -->
 
-## 2026-11-28
-- [x] Create HTML UI mockup of the setup app from the design system and scripts, with product icons (done 2026-11-28)
-- [x] Details popover on multi-package tiles, descriptions stored locally (done 2026-11-28)
-- [x] VM to test the application, plus test cases (done 2026-11-28)
-- [x] Refactor files so similar things live in the same file (done 2026-11-28)
-- [x] Plan how to build the macOS app (done 2026-11-28)
-- [x] SwiftUI theme layer, token sync script and colour preview (done 2026-11-28)
-- [x] Bundle free product icons and build the app item catalog (done 2026-11-28)
-- [x] Wizard screens in the macOS app, without installing (done 2026-11-28)
-- [x] Install engine with password dialog (done 2026-11-28)
-
 ## 2026-11-29
-- [x] Refactoring: list the install scripts by step and what can be grouped (done 2026-11-29)
-- [x] Refactor shell and brew scripts: one package list, shared brew update and cleanup (done 2026-11-29)
-- [x] Fix the dry run downloading the Homebrew and Oh My Zsh installers (done 2026-11-29)
-- [x] Finish the refactor: shared step mapping in the app, macos.sh sections by family (done 2026-11-29)
-- [x] Detailed overview of what macos.sh changes (done 2026-11-29)
-- [x] Review and update the macOS settings for macOS 27, with a font and Dracula design (done 2026-11-29)
 - [x] Fira Code / JetBrains Mono option and Dracula theme (approve design, then build) (done 2026-12-04)
 
 ## 2026-12-04
