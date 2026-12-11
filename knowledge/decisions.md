@@ -10,8 +10,6 @@
 - 2026-12-04: Native sidebar, checkbox tiles and macOS type sizes (26/17/13); brand colours kept. Why: user approved the ui-ux-pro-max design pass; the skill's suggested web palette and Google fonts didn't suit a native app.
 - 2026-12-04: Apple updates: Command Line Tools update first and on their own; macOS updates are opt-in (unticked, `[y/N]` in the CLI) and never include the next major macOS; low space asks to skip. Why: `--all` pulled in macOS 27 and, when space was short, refused everything including CLT.
 
-## 2026-12-11: Swift migration scope
-- Port only what users run (`.dots`, `lib/common.sh`, `scripts/{install,shell,macos}.sh`, `bin/toolbox`, `askpass.sh`) into the Swift engine. Dev and release scripts and `tests/vm*.sh` stay bash: they only wrap codesign, tart and gh.
-- No terminal command after the port (`./.dots` goes away); CI must keep testing installs, so it drives the Swift engine instead (e.g. `swift test` on the macOS runner).
-- Root-only steps keep `sudo -A` with the password dialog, launched from Swift: a native privileged helper needs a Developer ID signature and the app is ad-hoc signed.
-- Brew, softwareupdate, xcode-select, pmset, systemsetup, mdutil, chsh, lsregister and git stay external tools run via `Process` (no public API). Dotfiles stay shell config.
+## 2026-12-11: Keep the bash scripts (no Swift port)
+- Checked porting the setup scripts to Swift (`plans/2026-12-11-swift-migration-feasibility.md`). Dropped: Swift would still run brew, softwareupdate, sudo, pmset and chsh, and a port removes terminal use (`./.dots`, incl. `./.dots osx`).
+- Even a `macos.sh`-only port loses `./.dots osx`. Revisit only if the `OSX_*`/awk section plumbing causes real bugs, or the per-setting progress in the app is needed.

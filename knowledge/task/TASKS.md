@@ -23,7 +23,7 @@
 - [x] App icon: Mac with an Ember check (done 2026-12-07)
 
 ## 2026-12-11
-- [ ] Migrate user-facing bash setup scripts into the Swift engine, then delete them
+- [-] Migrate bash setup scripts to Swift (dropped 2026-12-11)
 - [ ] Future scope: retry mechanism for failed installs
 - [ ] Test the app in the VM (user)
 - [ ] VM run of the Dracula and font setup (user)

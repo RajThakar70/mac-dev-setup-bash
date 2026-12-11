@@ -15,8 +15,6 @@ Rosetta 2, Sublime Text (and its Dracula setup and `s` function), Lua and Heroku
 Release pipeline (2026-12-06, branch `release-pipeline`): Sparkle updates, release scripts and workflow, open-source files, README. `tests/vm.sh --update` proved ad-hoc Sparkle updates install and a tampered zip is refused.
 
 ## Next step
-Swift migration (branch `swift-native-migration`, 2026-12-11): feasibility in `plans/2026-12-11-swift-migration-feasibility.md`, scope in `decisions.md`. Next: write the implementation plan (port order, CI replacement for `./.dots`). VM tasks below are parked, not the focus.
-
 Release: v0.1.0 published 2026-12-08 (tag at `1b38dd8`): universal zip with icon, appcast feed URL returns 200, tap cask `rajthakar70/tap/mac-dev-setup` updated. Next: in the VM, `brew install --cask rajthakar70/tap/mac-dev-setup`, then case K (needs a v0.1.1 release to update to).
 
 UI redesign (Ember dark, logos, Tools tabs, macOS settings page) is built. Next: VM run of app cases G-J in `tests/README.md`, then the earlier pending VM cases below.

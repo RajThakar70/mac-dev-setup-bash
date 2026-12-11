@@ -1,5 +1,7 @@
 # Swift migration feasibility (2026-12-11, branch `swift-native-migration`)
 
+Outcome: dropped (see decisions.md, 2026-12-11).
+
 Goal: replace our bash with Swift in the app's engine, then delete the bash.
 
 ## Can move to Swift
