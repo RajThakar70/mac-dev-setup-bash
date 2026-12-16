@@ -15,6 +15,7 @@ Set up a Mac for development in one go: a native wizard (or one command) that in
 - **Latest build:** [Mac-Dev-Setup-X.Y.Z.zip from the latest release](https://github.com/RajThakar70/mac-dev-setup-bash/releases/latest). Unzip and move **Mac Dev Setup** to Applications.
 - **Homebrew:**
   ```bash
+  brew trust --cask rajthakar70/tap/mac-dev-setup   # Homebrew 7+ asks you to trust third-party taps once
   brew install --cask rajthakar70/tap/mac-dev-setup
   ```
 
