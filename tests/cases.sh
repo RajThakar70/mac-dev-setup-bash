@@ -294,8 +294,18 @@ dock() {
 check "override reaches defaults" has "$(dock OSX_DOCK_AUTOHIDE=false)" 'defaults write com.apple.dock autohide -bool false'
 check "skip leaves a setting alone" lacks "$(dock OSX_DOCK_MRU_SPACES=skip)" 'mru-spaces'
 check "no override keeps today's value" has "$(dock)" 'defaults write com.apple.dock autohide -bool true'
+# Only the Terminal script fails here; every other setting in the section is skipped.
+mkdir -p "${TMP}/noauto"
+printf '#!/bin/sh\nexit 1\n' > "${TMP}/noauto/osascript"; chmod +x "${TMP}/noauto/osascript"
+out="$(cd "${TMP}/repo" && env PATH="${TMP}/noauto:${PATH}" HOME="${TMP}/home" SUDO_ASKPASS=/bin/false ONLY='Terminal & Ghostty' \
+    OSX_TERMINAL_UTF_ONLY=skip OSX_GHOSTTY_DRACULA=skip OSX_GHOSTTY_CONFIRM_CLOSE=skip \
+    DOTS_DIR="${TMP}/repo" bash scripts/macos.sh 2>&1)"
+check "refused Terminal permission is reported" has "${out}" 'Could not set the Dracula profile in Terminal'
 # shellcheck disable=SC2088
 check "osx_path expands ~" test "$(osx_path '~/My Shots')" = "${HOME}/My Shots"
+
+echo "dotfiles"
+check "Bash prompt prints nothing when loaded" test -z "$(TERM=xterm-256color bash -c 'source ./.bash_prompt' 2>&1)"
 
 echo "release helpers"
 feed="$(scripts/appcast 1.2.3 42 'https://example.com/v1.2.3/Mac-Dev-Setup-1.2.3.zip' 1234 'abc==' 'https://example.com/tag/v1.2.3' 2>&1)"
@@ -341,6 +351,7 @@ if command -v iconutil > /dev/null; then # macOS-only tools; Linux CI skips thes
     done
     check "large icon is 1024px" has "$(sips -g pixelWidth design/icon/icon-1024.png 2>&1)" 'pixelWidth: 1024'
 fi
+check "app bundle explains why it controls Terminal" has "$(cat scripts/build-app)" '<key>NSAppleEventsUsageDescription</key>'
 check "app bundle names the icon" has "$(cat scripts/build-app)" '<key>CFBundleIconFile</key><string>AppIcon</string>'
 
 [[ ${failures} -eq 0 ]] || { echo "${failures} case(s) failed."; exit 1; }

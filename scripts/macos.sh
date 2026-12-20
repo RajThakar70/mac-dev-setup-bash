@@ -378,7 +378,7 @@ font_ps="${font// /}-Regular"
 
 # 12.2 Import the Dracula profile into Terminal.app and make it the default. With a
 # coding font installed it uses that font at 13 pt; ligatures come with the font.
-osx_skip OSX_TERMINAL_DRACULA || osascript <<EOD
+osx_skip OSX_TERMINAL_DRACULA || osascript <<EOD ||
 
 tell application "Terminal"
 
@@ -427,6 +427,7 @@ tell application "Terminal"
 end tell
 
 EOD
+    warn "Could not set the Dracula profile in Terminal. Allow this app to control Terminal in System Settings > Privacy & Security > Automation, then run: ./.dots '--only=Terminal & Ghostty' osx"
 
 # 12.3 Ghostty: its built-in Dracula theme and the coding font; 12.4 no prompt
 # when closing a window. Only these keys change; other lines stay.

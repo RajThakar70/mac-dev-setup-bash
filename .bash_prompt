@@ -58,7 +58,6 @@ prompt_git() {
 }
 
 if tput setaf 1 &> /dev/null; then
-    tput sgr0; # reset colors
     bold=$(tput bold);
     reset=$(tput sgr0);
     # Dracula colors as 256-color numbers (purple is Dracula's pink).
