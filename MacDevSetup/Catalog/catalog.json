@@ -723,8 +723,8 @@
     {
      "id": "openssh",
      "name": "Utilities",
-     "summary": "openssh, ack, p7zip, qpdf and 6 more",
-     "info": "A bundle of small utilities: a newer OpenSSH, ack, p7zip, qpdf, pigz, lynx and a few more. Each one covers a niche job such as archives, PDFs or text search. Install it if you want the extras on hand.",
+     "summary": "openssh, ack, pigz, qpdf and 5 more",
+     "info": "A bundle of small utilities: a newer OpenSSH, ack, qpdf, pigz, lynx and a few more. Each one covers a niche job such as compression, PDFs or text search. Install it if you want the extras on hand.",
      "group": "Command line",
      "packages": [
       "openssh",
@@ -732,7 +732,6 @@
       "ack",
       "dark-mode",
       "lynx",
-      "p7zip",
       "pigz",
       "qpdf",
       "libxml2",
@@ -868,7 +867,7 @@
      "packages": [
       "sevenzip"
      ],
-     "selected": false,
+     "selected": true,
      "icon": "7zip",
      "symbol": "shippingbox",
      "bundleID": null
@@ -2330,7 +2329,6 @@
   "ack": "Searches source code.",
   "dark-mode": "Switches macOS Dark mode from the terminal.",
   "lynx": "Text-only web browser.",
-  "p7zip": "Reads and writes 7z archives.",
   "pigz": "gzip that uses all CPU cores.",
   "qpdf": "Merges and transforms PDF files; used by the mergepdf alias.",
   "libxml2": "XML library needed to build some packages.",

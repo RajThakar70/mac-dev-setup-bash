@@ -15,7 +15,6 @@ const DETAILS = {
   'ack': 'Searches source code.',
   'dark-mode': 'Switches macOS Dark mode from the terminal.',
   'lynx': 'Text-only web browser.',
-  'p7zip': 'Reads and writes 7z archives.',
   'pigz': 'gzip that uses all CPU cores.',
   'qpdf': 'Merges and transforms PDF files; used by the mergepdf alias.',
   'libxml2': 'XML library needed to build some packages.',

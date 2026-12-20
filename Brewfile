@@ -78,7 +78,6 @@ brew "git-extras"
 brew "gh"             # GitHub's official CLI (hub is unmaintained)
 brew "imagemagick"    # WebP support is built in now
 brew "lynx"
-brew "p7zip"
 brew "pigz"
 brew "qpdf"           # used by the `mergepdf` alias
 brew "shellcheck"     # lints these very scripts
@@ -99,7 +98,7 @@ brew "jq"             # JSON processor
 # brew "git-delta"    # nicer git diff output
 # brew "lazygit"      # terminal UI for git
 # brew "btop"         # resource monitor
-# brew "sevenzip"     # official 7-Zip (p7zip is unmaintained)
+brew "sevenzip"       # official 7-Zip: 7z, 7zz (clashes with the unmaintained p7zip)
 
 # lxml / libxslt (keg-only: build tools find them via pkg-config, no force-linking)
 brew "libxml2"
