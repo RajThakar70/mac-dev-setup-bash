@@ -53,3 +53,7 @@ Goals: G1
 ## 2026-12-20 · sevenzip replaces p7zip
 Goals: G1
 - Why: `binwalk` pulls in sevenzip, which now ships `7z` too, so p7zip could not link and the brew step failed.
+
+## 2026-12-20 · Manual Try Again, and a skip has its own exit status
+Goals: G2
+- One button reruns failed and not-run items; no automatic retries and no per-row buttons. A skipped macOS update reaches the app as exit status 3, because the app must not guess from log text.

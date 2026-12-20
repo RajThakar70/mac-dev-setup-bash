@@ -2,7 +2,7 @@
 type: design
 summary: Try Again for failed or not-run installs, and a Skipped label for skipped macOS updates
 updated: 2026-12-20
-status: approved
+status: built
 stage: S7
 ---
 # Try Again and the Skipped label

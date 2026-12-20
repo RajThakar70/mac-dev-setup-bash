@@ -43,6 +43,7 @@ The app checks for new versions and installs them itself (Mac Dev Setup → Chec
 - **Info tips:** hover the ⓘ next to any tool or setting for a plain explanation of what it is and why you'd want it.
 - **macOS settings editor:** every setting starts at a sensible default and has a fitting control (Enabled/Disabled, Show/Hide, sliders, menus, folder paths). Switch a single row off to leave that setting untouched. Changes apply to this install only.
 - **Command preview:** the review step shows the exact commands the install will run.
+- **Try Again:** if something fails or you press Stop, one click runs only what's left.
 - **Live install log** with per-item status, a native password prompt for admin steps, and dotfile backups before anything is replaced.
 - **Ember dark theme.**
 
@@ -110,7 +111,6 @@ Releases are built by GitHub Actions when a `vX.Y.Z` tag is pushed; see [knowled
 
 ## Planned
 
-- Retry for failed installs, from the install screen.
 - Port the setup scripts to Swift.
 - Notarized builds (needs an Apple Developer ID).
 
