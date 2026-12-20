@@ -111,7 +111,6 @@ Releases are built by GitHub Actions when a `vX.Y.Z` tag is pushed; see [knowled
 
 ## Planned
 
-- Port the setup scripts to Swift.
 - Notarized builds (needs an Apple Developer ID).
 
 Follow progress and vote on [planned issues](https://github.com/RajThakar70/mac-dev-setup-bash/issues?q=is%3Aissue+is%3Aopen+label%3Aplanned).
