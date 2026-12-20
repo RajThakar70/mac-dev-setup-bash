@@ -13,3 +13,9 @@
 ## 2026-12-11: Keep the bash scripts (no Swift port)
 - Checked porting the setup scripts to Swift (`plans/2026-12-11-swift-migration-feasibility.md`). Dropped: Swift would still run brew, softwareupdate, sudo, pmset and chsh, and a port removes terminal use (`./.dots`, incl. `./.dots osx`).
 - Even a `macos.sh`-only port loses `./.dots osx`. Revisit only if the `OSX_*`/awk section plumbing causes real bugs, or the per-setting progress in the app is needed.
+
+## 2026-12-20 · mise is opt-in
+- Added unticked; `.zshrc` and `.bash_profile` turn it on when installed. Why: useful only when projects need different versions of Node, Python or Ruby; Homebrew's node and python stay the default.
+
+## 2026-12-20 · sevenzip replaces p7zip
+- Why: `binwalk` pulls in sevenzip, which now ships `7z` too, so p7zip could not link and the brew step failed.
