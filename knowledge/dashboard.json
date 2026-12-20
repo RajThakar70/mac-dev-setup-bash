@@ -1,0 +1,6 @@
+{
+  "subtitle": "Mac setup scripts with a native SwiftUI app",
+  "sections": [
+    { "place": "docs", "template": "mermaid", "title": "Install flow", "source": "notes/architecture.md#Install flow", "options": {} }
+  ]
+}

@@ -3,7 +3,7 @@
 # scripts/macos.sh — macOS defaults. Originally from https://mths.be/osx
 #
 # Read this before running it: these defaults are opinionated.
-# See knowledge/notes/macos-review.md for compatibility details.
+# See knowledge/reports/2026-12-04-macos-settings-review.md for compatibility details.
 #
 # Sections are grouped by family, in this order:
 #   System        General UI/UX to Activity Monitor

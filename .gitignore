@@ -46,3 +46,6 @@ design/theme-preview.png
 .obsidian/
 .superpowers/
 .claude/
+
+# Generated knowledge dashboard
+knowledge/overview.html

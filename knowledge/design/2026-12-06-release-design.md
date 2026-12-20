@@ -1,3 +1,10 @@
+---
+type: design
+summary: "Free releases: Sparkle updates, GitHub Releases, own Homebrew tap, open-source files"
+updated: 2026-12-20
+status: built
+stage: S5
+---
 # Release, auto-update and open-source readiness (2026-12-06)
 
 ## Why

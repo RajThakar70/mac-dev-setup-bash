@@ -1,3 +1,10 @@
+---
+type: design
+summary: "How the app runs .dots: one item per run, password dialog, states and log"
+updated: 2026-12-20
+status: built
+stage: S2
+---
 # Install engine (design approved 2026-11-28)
 
 - App bundles the scripts and dotfiles, runs `.dots` as the user, one item per run; macOS sections run together (they restart Finder and Dock).

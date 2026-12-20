@@ -1,6 +1,13 @@
+---
+type: design
+summary: "Coding fonts and the Dracula theme for terminals and editors"
+updated: 2026-12-20
+status: built
+stage: S3
+---
 # Fonts and Dracula (approved design, 2026-12-04)
 
-Design: section 4 of [macos-review.md](../notes/macos-review.md), approved with changes.
+Design: section 4 of [macos-review.md](../reports/2026-12-04-macos-settings-review.md), approved with changes.
 
 1. Tests first (`tests/cases.sh`): `theme_font` picks Fira Code over JetBrains Mono, `json_set` merges keys without losing others and leaves unparsable files alone, the iTerm2 profile template is valid JSON, and `osx` offers an `Editors` section.
 2. `lib/common.sh`: `theme_font` (font family from `~/Library/Fonts` and `/Library/Fonts`) and `json_set FILE KEY VALUE...` (python3; strips whole-line `//` comments, keeps a `.bak`).

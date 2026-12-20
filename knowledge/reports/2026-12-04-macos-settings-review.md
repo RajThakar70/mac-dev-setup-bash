@@ -1,6 +1,12 @@
+---
+type: report
+summary: "macOS 27 compatibility of every setting, removed settings, font and theme choices"
+updated: 2026-12-20
+date: 2026-12-04
+---
 # macOS 27 settings review
 
-Numbers match [macos-settings.md](macos-settings.md). Every option is a script command; nothing relies on clicking through System Settings.
+Numbers match [macos-settings.md](../notes/macos-settings.md). Every option is a script command; nothing relies on clicking through System Settings.
 
 **How to review:** read the summary table and write OK or your change in the last column. Open a detail card only when a row is unclear.
 
@@ -9,7 +15,7 @@ Numbers match [macos-settings.md](macos-settings.md). Every option is a script c
 - **VM**: plausible but untested. It must pass a VM run before we trust it.
 - **Dead**: the key no longer exists in the app, so the line does nothing.
 
-## 1. Summary
+## 1. Summary (2026-12-04)
 
 | No.  | Setting                                 | Your note               | Proposal                                                                             | Proof                     | Your decision                                                       |
 | ---- | --------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------ | ------------------------- | ------------------------------------------------------------------- |
@@ -164,7 +170,7 @@ These lines are in the script but inactive. Proposal: delete them all, except on
 | 12      | `FocusFollowsMouse`, `wm_ffm`                                                | Focus window under mouse                      | Unverified in Terminal or XQuartz                             | NO                                                                 |
 | 13      | `com.apple.dashboard devmode`                                                | Dashboard widgets                             | Dashboard removed                                             | NO                                                                 |
 
-## 4. Fonts and Dracula theme (built 2026-12-04, VM run pending)
+## 4. Fonts and Dracula theme (built 2026-12-04, VM run passed 2026-12-20)
 
 Fonts are installed with `brew install --cask font-fira-code font-jetbrains-mono`; either one or both can be picked. Only the apps below are themed. System apps other than Terminal are left alone.
 

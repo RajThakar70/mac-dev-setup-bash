@@ -1,3 +1,10 @@
+---
+type: design
+summary: "App icon drawn by a Swift script: a Mac with an Ember check mark"
+updated: 2026-12-20
+status: built
+stage: S6
+---
 # App icon design (small change)
 
 ## Why

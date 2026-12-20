@@ -1,10 +1,16 @@
+---
+type: report
+summary: "What could and could not move from bash to Swift; outcome: dropped"
+updated: 2026-12-20
+date: 2026-12-11
+---
 # Swift migration feasibility (2026-12-11, branch `swift-native-migration`)
 
 Outcome: dropped (see decisions.md, 2026-12-11).
 
 Goal: replace our bash with Swift in the app's engine, then delete the bash.
 
-## Can move to Swift
+## Can move to Swift (2026-12-11)
 | Bash today | Swift replacement |
 |---|---|
 | `.dots` step runner, `--only`, dry run, `ONLY`/`OSX_*` env plumbing | Engine runs steps directly; dry run = log instead of exec |

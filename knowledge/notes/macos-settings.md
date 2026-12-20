@@ -1,6 +1,12 @@
+---
+type: note
+summary: "Numbered list of everything scripts/macos.sh changes"
+updated: 2026-12-20
+module: macos-settings
+---
 # What `scripts/macos.sh` changes
 
-Refer to a setting by its number when asking for a change. Update this file with the script. See [macOS review](macos-review.md) for current behavior and sources. The script has no commented-out settings left; numbers of deleted settings are not reused.
+Refer to a setting by its number when asking for a change. Update this file with the script. See [macOS review](../reports/2026-12-04-macos-settings-review.md) for current behavior and sources. The script has no commented-out settings left; numbers of deleted settings are not reused.
 
 - **App:** on / off = offered in the app, ticked or not by default; "no" = only the CLI applies it. `./.dots osx` and `all` apply every section.
 - **Var:** the `OSX_*` environment variable the app sets when a value is changed; unset means today's value, `skip` leaves the setting untouched. Action settings (no value) only take `skip`. Full list of values: `scripts/macos.sh`.

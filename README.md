@@ -76,7 +76,7 @@ DEFAULT_SHELL=bash ./.dots all # same, but Bash 5 becomes the login shell
 | `brew` | Installs Homebrew and everything in [`Brewfile`](Brewfile) via `brew bundle`. Edit the Brewfile to choose packages. Shells are left to the `bash` and `zsh` steps. Then runs [`bin/toolbox`](bin/toolbox), which lists what Homebrew installed for AI tools (Claude Code, Codex, Copilot CLI); run `toolbox` again after installing things by hand. |
 | `bash` | Homebrew's Bash 5 + `bash-completion@2`, added to `/etc/shells`. |
 | `zsh` | Oh My Zsh + zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting. |
-| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock, plus the Dracula theme with Fira Code (or JetBrains Mono) in Terminal, Ghostty, VS Code and Vim. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/notes/macos-review.md). |
+| `osx` | Opinionated macOS settings, including Screen, Spotlight, Time Machine, Activity Monitor, Input, Finder and Dock, plus the Dracula theme with Fira Code (or JetBrains Mono) in Terminal, Ghostty, VS Code and Vim. See the [numbered settings](knowledge/notes/macos-settings.md) and [macOS 27 review](knowledge/reports/2026-12-04-macos-settings-review.md). |
 | `datastores` | MySQL, PostgreSQL, Redis, MongoDB (not part of `all`). With `--only`, old versions aren't cleaned up. |
 
 Item names for `--only` are listed at the top of the files in [`scripts/`](scripts). `--only` takes one step at a time; with `bash` or `zsh` it still sets the `DEFAULT_SHELL` login shell.

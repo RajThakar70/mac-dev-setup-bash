@@ -1,6 +1,12 @@
+---
+type: report
+summary: "Everything the setup installs, with the keep or remove decisions"
+updated: 2026-12-20
+date: 2026-12-04
+---
 # Apps and tools review
 
-Everything the setup installs or copies, except macOS settings (see [macos-review.md](macos-review.md)). Rosetta 2, Sublime Text, Lua and Heroku CLI are already gone.
+Everything the setup installs or copies, except macOS settings (see [macos-review.md](2026-12-04-macos-settings-review.md)). Rosetta 2, Sublime Text, Lua and Heroku CLI are already gone.
 
 **Status:** all sections reviewed and applied on 2026-12-04. Ghostty replaced iTerm2 (faster, plain-text config; iTerm2 only wins on tmux -CC and scripting).
 
@@ -12,7 +18,7 @@ Everything the setup installs or copies, except macOS settings (see [macos-revie
 - **Remove?** in Notes marks a likely candidate, with the reason.
 - Versions were checked with `brew info` on 2026-12-04. Every package below still exists in Homebrew unless Notes says otherwise.
 
-## 1. Prepare
+## 1. Prepare (2026-12-04)
 
 | Item | What it is | Installed by | In app? | Notes | Your decision |
 | --- | --- | --- | --- | --- | --- |

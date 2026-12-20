@@ -1,3 +1,10 @@
+---
+type: design
+summary: "Ember dark theme, real icons, tabs, info tips and editable macOS settings"
+updated: 2026-12-20
+status: built
+stage: S4
+---
 # UI redesign: Ember theme, real icons, tabs, info tips, editable macOS settings (2026-12-04)
 
 ## Why

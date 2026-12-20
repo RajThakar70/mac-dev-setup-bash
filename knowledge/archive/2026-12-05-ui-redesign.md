@@ -1,14 +1,12 @@
 # UI Redesign Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ember dark theme, real product icons, tabbed Tools page, ⓘ info tips, and a macOS page where every setting has its own include switch and value control.
 
 **Architecture:** Colours stay generated from `design/tokens.json`. `catalog.json` gains `info` per item and `settings` per macOS section; `Wizard` keeps changed setting values and turns them into `OSX_*` env vars through the existing `environment(on:)`, so preview and install stay in sync. `scripts/macos.sh` reads each `OSX_*` var with today's value as fallback; `skip` leaves the setting untouched.
 
 **Tech Stack:** Swift package (SwiftUI, macOS), bash, XCTest via xcodebuild, `tests/cases.sh`.
 
-**Spec:** `knowledge/plans/2026-12-04-ui-redesign-design.md`
+**Spec:** `knowledge/design/2026-12-04-ui-redesign-design.md`
 
 ## Global Constraints
 - Dark only: every token's `light` value equals its `dark` value; the window uses `.preferredColorScheme(.dark)`.
