@@ -16,7 +16,7 @@ quiet_shell() {
     err="$("$1" -l -i -c exit 2>&1 > /dev/null | grep -vE 'no job control|terminal process group|^logout$')"
     echo "${err}"; [[ -z "${err}" ]]
 }
-login_shell() { dscl . -read "/Users/${USER}" UserShell | grep -qF "$1"; }
+login_shell() { [[ "$(dscl . -read "/Users/${USER}" UserShell)" == *"$1"* ]]; }
 
 check "1 bootstrap" ./.dots --yes bootstrap
 check "1 repo notes not copied" test ! -e "${HOME}/knowledge"
