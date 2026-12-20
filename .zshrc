@@ -105,9 +105,11 @@ setopt LIST_TYPES
 # SSH/scp/sftp hostnames from ~/.ssh/config, `defaults` domains and `killall`
 # app names are completed by zsh's built-in completion functions.
 
-# fzf key bindings (Ctrl-R history, Ctrl-T files) and zoxide (`z`), when installed
+# fzf key bindings (Ctrl-R history, Ctrl-T files), zoxide (`z`) and mise (per-project
+# tool versions), when installed
 (( $+commands[fzf] )) && source <(fzf --zsh)
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 
 ###############################################################################
 # Plugins from Homebrew (installed by scripts/shell.sh)                      #

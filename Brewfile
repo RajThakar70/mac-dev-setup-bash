@@ -27,6 +27,7 @@ brew "wget"
 brew "python"     # latest Python 3 (python3 / pip3)
 brew "node"       # many MCP servers and agent CLIs run via npx
 brew "uv"         # fast Python package and tool manager (uvx)
+# brew "mise"     # per-project versions of Node, Python, Ruby, ...; .zshrc/.bash_profile turn it on when installed
 # brew "rbenv"
 # brew "ruby-build"
 

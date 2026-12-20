@@ -601,6 +601,20 @@
      "bundleID": null
     },
     {
+     "id": "mise",
+     "name": "mise",
+     "summary": "Tool versions per project",
+     "info": "Installs and switches versions of Node, Python, Ruby and many other tools for each project folder. It replaces nvm, pyenv, rbenv and asdf, and works alongside uv. Pick it if your projects need different versions.",
+     "group": "Languages",
+     "packages": [
+      "mise"
+     ],
+     "selected": false,
+     "icon": null,
+     "symbol": "shippingbox",
+     "bundleID": null
+    },
+    {
      "id": "git",
      "name": "Git",
      "summary": "With git-lfs, git-extras, git-flow",
