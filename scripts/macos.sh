@@ -413,6 +413,12 @@ tell application "Terminal"
         (* Close the additional windows that were opened in order
            to add the custom theme to the list of terminal themes. *)
         if initialOpenedWindows does not contain windowID then
+            (* Closing while its shell still starts makes Terminal ask to
+               terminate processes, so wait up to 15 seconds. *)
+            repeat 60 times
+                if not busy of tab 1 of (first window whose id is windowID) then exit repeat
+                delay 0.25
+            end repeat
             close (every window whose id is windowID)
 
         (* Change the theme for the initial opened terminal windows
