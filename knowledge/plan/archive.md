@@ -1,6 +1,6 @@
 ---
 type: plan-archive
-summary: Finished stages S1-S6, changed decisions and insights
+summary: Finished stages S1-S7, changed decisions and insights
 updated: 2026-12-20
 ---
 # Plan archive
@@ -36,6 +36,11 @@ Plan: [release](../archive/2026-12-06-release.md), design: [release](../design/2
 Goal: G2
 Tasks: 1 of 1
 Plan: [icon](../archive/2026-12-07-app-icon.md), design: [icon](../design/2026-12-07-app-icon-design.md)
+
+### S7 · Try Again and the Skipped label
+Goal: G2
+Tasks: 1 of 1
+Design: [Try Again](../design/2026-12-20-try-again-design.md)
 
 ## Changed decisions
 - 2026-12-11 · port the scripts to Swift, then delete the bash -> keep the bash scripts · [feasibility report](../reports/2026-12-11-swift-migration-feasibility.md)
