@@ -12,7 +12,8 @@ module: app
 - Install runs `.dots` from `Contents/Resources/setup` (tracked files copied by `scripts/build-app`), one item per run; `askpass.sh` is the password dialog. Without the bundled scripts (run from Xcode) Install is disabled.
 - Only test installs in the VM: `tests/vm.sh --app`.
 - Limits: Stop can't end processes already running as root; the real dialog is untested by automation.
-- When there is not enough space for Apple updates, the script shows its own osascript dialog (Skip and Continue / Don't Skip); no Swift code is involved.
+- When there is not enough space for Apple updates, the script shows its own osascript dialog (Skip and Continue / Don't Skip). A skip comes back as exit status 3, which `ScriptRunner` turns into the "Skipped" state (Command Line Tools updates included).
+- Try Again (`Installer.retry()`) puts failed tasks back to queued and runs every queued one in the original order; the log continues (it keeps roughly the last 100,000 characters). `Installer.isRunning` counts the retry too, so an update relaunch waits for it. If an update was already waiting, the app restarts when the install ends and the retry is lost (accepted).
 - Prepare page order: Copy dotfiles, Command Line Tools, macOS updates (unticked by default).
 
 ## Build and catalog

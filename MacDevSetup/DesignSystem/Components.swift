@@ -6,13 +6,14 @@ import SwiftUI
 
 /// Status is always a symbol plus a word, never colour alone.
 public enum DSStatus: CaseIterable, Sendable {
-    case installed, warning, failed, downloading, queued
+    case installed, warning, failed, skipped, downloading, queued
 
     public var symbol: String {
         switch self {
         case .installed: "checkmark.circle.fill"
         case .warning: "exclamationmark.triangle.fill"
         case .failed: "xmark.circle.fill"
+        case .skipped: "minus.circle"
         case .downloading: "arrow.down.circle"
         case .queued: "clock"
         }
@@ -23,6 +24,7 @@ public enum DSStatus: CaseIterable, Sendable {
         case .installed: "Installed"
         case .warning: "Restart needed"
         case .failed: "Failed"
+        case .skipped: "Skipped"
         case .downloading: "Installing"
         case .queued: "Queued"
         }
@@ -33,7 +35,7 @@ public enum DSStatus: CaseIterable, Sendable {
         case .installed: .ds.success
         case .warning: .ds.warning
         case .failed: .ds.error
-        case .downloading, .queued: .ds.inkMuted
+        case .skipped, .downloading, .queued: .ds.inkMuted
         }
     }
 }

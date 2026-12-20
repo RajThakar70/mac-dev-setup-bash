@@ -162,7 +162,7 @@ printf '%s\n' 'Software Update Tool' '' 'Software Update found the following new
     > "${TMP}/su-list"
 printf '#!/bin/sh\ncase "$1" in -n|-v) exit 0 ;; -A) shift ;; esac\nexec "$@"\n' > "${TMP}/full/sudo"
 # With LOW set, the install says what softwareupdate prints when space is short; it still exits 0.
-printf '#!/bin/sh\n[ "$1" = --list ] && exec cat "%s/su-list"\nprintf "%%s|" "$@" >> "%s/su-args"; echo >> "%s/su-args"\n[ -n "$LOW" ] && echo "Not enough free disk space: a total of 21.71 GB is required." >&2\necho "Software Update Tool"\n' \
+printf '#!/bin/sh\n[ "$1" = --list ] && exec cat "%s/su-list"\nprintf "%%s|" "$@" >> "%s/su-args"; echo >> "%s/su-args"\n[ -n "$LOW" ] && echo "Not enough free disk space: a total of 21.71 GB is required." >&2\necho "Software Update Tool"\nexit "${SU_EXIT:-0}"\n' \
     "${TMP}" "${TMP}" "${TMP}" > "${TMP}/full/softwareupdate"
 printf '#!/bin/sh\necho "$ANSWER"\n' > "${TMP}/full/osascript"
 printf '#!/bin/sh\necho 26.6.2\n' > "${TMP}/full/sw_vers"
@@ -201,9 +201,16 @@ check "low space with --yes carries on" has "${out}" 'exit=0'
 check "low space asks before skipping" has "$(echo y | full)" 'Skip Apple updates and continue? [Y/n]'
 check "low space: Enter skips" has "$(echo | full)" 'exit=0'
 check "low space: n marks it failed" has "$(echo n | full)" 'exit=1'
-check "app: dialog Skip carries on" has "$(SUDO_ASKPASS=/bin/false ASSUME_YES=1 ANSWER='Skip and Continue' full < /dev/null)" 'exit=0'
+# Status 3 tells the app the update was skipped; in Terminal a skip is a success.
+check "app: dialog Skip reports status 3" has "$(SUDO_ASKPASS=/bin/false ASSUME_YES=1 ANSWER='Skip and Continue' full < /dev/null)" 'exit=3'
 check "app: dialog Don't Skip marks it failed" has "$(SUDO_ASKPASS=/bin/false ASSUME_YES=1 ANSWER="Don't Skip" full < /dev/null)" 'exit=1'
+dots_skip() { env PATH="${TMP}/full:${PATH}" ./.dots --yes --only=updates osxprep > "${TMP}/full.out" 2>&1 < /dev/null; echo "exit=$?"; }
+check ".dots passes the skip on to the app" test "$(SUDO_ASKPASS=/bin/false ANSWER='Skip and Continue' dots_skip)" = 'exit=3'
+check ".dots: Don't Skip is a failure" test "$(SUDO_ASKPASS=/bin/false ANSWER="Don't Skip" dots_skip)" = 'exit=1'
+check ".dots: a skip in Terminal succeeds" test "$(dots_skip)" = 'exit=0'
 unset LOW
+# Only a skip may use 3, so softwareupdate's own 3 must not pass for one.
+check "app: softwareupdate failing with 3 is a failure" has "$(SUDO_ASKPASS=/bin/false SU_EXIT=3 full < /dev/null)" 'exit=1'
 check "enough space: no question" lacks "$(echo n | full)" 'Skip Apple updates'
 check "enough space: success" has "$(echo n | full)" 'exit=0'
 check "brew update can be skipped" lacks "$(SKIP_BREW_UPDATE=1 dry --only=git brew)" 'brew update'

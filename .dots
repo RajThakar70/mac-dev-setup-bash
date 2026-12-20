@@ -116,7 +116,7 @@ bootstrap() {
 login_shell_flag() { [[ "${DEFAULT_SHELL}" == "$1" ]] && echo 1 || echo 0; }
 
 run_steps() {
-    local step status=0
+    local step rc status=0
     for step in "${STEPS[@]}"; do
         case "${step}" in
             bootstrap)
@@ -141,7 +141,14 @@ run_steps() {
             datastores)
                 banner "Installing data stores."
                 ./scripts/install.sh datastores ;;
-        esac || status=1
+        esac
+        rc=$?
+        # Only osxprep reports a skip; any failure wins over it.
+        if [[ "${step}" == "osxprep" && "${rc}" == "${SKIPPED}" ]]; then
+            [[ "${status}" == 1 ]] || status="${SKIPPED}"
+        elif [[ "${rc}" != 0 ]]; then
+            status=1
+        fi
     done
     return "${status}"
 }
@@ -160,6 +167,9 @@ for step in "${STEPS[@]}"; do
     fi
 done
 
-run_steps || { banner "Finished with errors; see above."; exit 1; }
+run_steps
+status=$?
+[[ "${status}" != 1 ]] || { banner "Finished with errors; see above."; exit 1; }
 
 banner "Done. Restart your computer so every change takes effect."
+exit "${status}"

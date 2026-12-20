@@ -12,7 +12,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 # sw_update WHAT KIND ITEM: install the updates `update_labels KIND` picks, by label and
 # never with `--all`, so the next major macOS is left out. When space is short,
 # softwareupdate prints the line below and still exits 0, so its output is checked and the
-# user picks: skip and go on, or fail.
+# user picks: skip and go on, or fail. Returns 1 for any failure, and SKIPPED for a skip
+# in the app, so its row doesn't say "Installed"; in Terminal a skip is a success.
 sw_update() {
     local what="$1" kind="$2" item="$3" list log need rc label labels=()
     if [[ "${DRY_RUN}" == "1" ]]; then
@@ -29,13 +30,17 @@ sw_update() {
     rc=${PIPESTATUS[0]}
     need="$(sed -n 's/.*Not enough free disk space: a total of \(.*\) is required.*/\1/p' "${log}" | head -1)"
     rm -f "${log}"
-    [[ -n "${need}" ]] || return "${rc}"
+    if [[ -z "${need}" ]]; then
+        [[ "${rc}" == 0 ]]
+        return
+    fi
 
     local detail
     detail="Not enough free disk space for ${what}: ${need} needed, $(df -k / | awk 'NR == 2 { printf "%.2f GB", $4 * 1024 / 1e9 }') available."
     warn "${detail}"
     ask_skip "${what}" "${detail}" || return 1
     warn "Skipping ${what}. Free up space, then run: ./.dots --only=${item} osxprep"
+    [[ -z "${SUDO_ASKPASS:-}" ]] || return "${SKIPPED}"
 }
 
 # macOS updates are opt-in on a full osxprep run: big downloads and often a restart.
@@ -58,7 +63,7 @@ osxprep() {
     if selected xcode; then
         if xcode-select -p > /dev/null 2>&1; then
             info "Updating Xcode Command Line Tools"
-            sw_update "Command Line Tools updates" clt xcode || status=1
+            sw_update "Command Line Tools updates" clt xcode || status=$?
         else
             info "Installing Xcode Command Line Tools (a dialog will open)"
             run xcode-select --install
@@ -71,7 +76,7 @@ osxprep() {
 
     if want_macos_updates; then
         info "Installing macOS updates (not the next major macOS). If a restart is needed, run this again afterwards."
-        sw_update "Apple updates" macos updates || status=1
+        sw_update "Apple updates" macos updates || { local rc=$?; [[ "${status}" == 1 ]] || status="${rc}"; }
     fi
     return "${status}"
 }

@@ -11,7 +11,7 @@ module: scripts
 - `.dots` is the only entry point; `scripts/{install,shell,macos}.sh` do the work, `lib/common.sh` holds helpers.
 - `--only=ITEM` (repeatable) becomes `ONLY`, newline-separated because section names contain commas. Empty means everything, so callers must skip the step when nothing is picked.
 - `scripts/macos.sh` handles dry run and section choice in a guard that must stay above the first `####` box.
-- `.dots` exits non-zero if any step failed.
+- `.dots` exits 1 if any step failed. In the app (`SUDO_ASKPASS` set) it exits 3 (`SKIPPED` in `lib/common.sh`) when Apple updates were skipped for lack of space and nothing failed; in Terminal that skip exits 0. Only osxprep may report 3, so another tool's own 3 still counts as a failure.
 - Tests: `tests/README.md`. Tart comes from `openai/tools/tart`; its `softnet` dependency is left untrusted in Homebrew (user's choice), so upgrading Tart needs a trust again.
 - `tests/vm.sh` deletes stopped `dots-test-*` VMs at the start of every run (`--sweep` does only that), so killed or `KEEP=1` runs don't pile up. The OCI base image is never deleted.
 - VM shared folder: copy with `cp -RX` (symlinks fail on extended attributes). `tart exec` has no terminal.

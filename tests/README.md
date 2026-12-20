@@ -33,7 +33,7 @@ Cases 5, 8 and 10 are manual: `KEEP=1 tests/vm.sh '<command>'`. The base image a
 | A | Pick only Command Line Tools and Vim, then Install | Confirmation first; password dialog only if needed; both end "Installed" |
 | B | Choose Bash 5, Install, press Cancel in the password dialog | That item says "Failed"; the rest still run |
 | C | Same again, type the password | Login shell becomes Bash 5 |
-| D | Press Stop during a long install | Current item "Failed", the rest "Queued" |
+| D | Press Stop during a long install | Current item "Failed", the rest "Queued"; Try Again runs just those, in order |
 | E | Tick macOS defaults "Finder" only | One row; Finder shows hidden files afterwards |
 | F | Quit the app mid-install, reopen | No script left running; a new install works |
 | G | Change key repeat, untick one Dock row, then Install | `defaults read -g KeyRepeat` shows the value; the Dock setting is untouched |
@@ -41,6 +41,8 @@ Cases 5, 8 and 10 are manual: `KEEP=1 tests/vm.sh '<command>'`. The base image a
 | I | Open the Tools page with the apps uninstalled | Icons show for every item |
 | J | Type a screenshot folder, switch tab without pressing Return | The value is kept |
 | K | Start a long install, then Mac Dev Setup > Check for Updates… with a newer build on the feed and choose Install and Relaunch | The menu item is disabled while installing; if an update is already waiting, the relaunch happens only after the install finishes |
+| L | Pick Copy dotfiles and Vim, block `ghcr.io` and `formulae.brew.sh` in the VM's `/etc/hosts`, Install, then remove the block and press Try Again | Vim "Failed" with Try Again next to Done; the retry runs only Vim, the first error stays in the log, then "Installed" and no Try Again |
+| M | Tick macOS updates (the base image has too little free space), Install, press Skip and Continue | The row says "Skipped", the footer counts `1 skipped`, and there is no Try Again |
 
 ## Update test (`tests/vm.sh --update`, automated)
 

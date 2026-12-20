@@ -13,6 +13,10 @@ info() { printf '\n\033[1;34m==>\033[0m \033[1m%s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33mWarning:\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 
+# Exit status for "the user skipped this", seen by the app only.
+# shellcheck disable=SC2034 # used by the scripts that source this file
+SKIPPED=3
+
 # Run a command, or just print it when DRY_RUN=1.
 run() {
     if [[ "${DRY_RUN}" == "1" ]]; then

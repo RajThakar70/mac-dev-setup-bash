@@ -161,10 +161,11 @@ public struct WizardView: View {
 
     private func installFooter(_ installer: Installer) -> some View {
         HStack(spacing: Spacing.space2) {
-            Text("\(installer.count(.installed)) installed · \(installer.count(.failed)) failed · \(installer.count(.queued)) queued")
+            Text(installer.summary)
                 .font(.ds.caption).foregroundStyle(Color.ds.inkMuted)
             Spacer()
             if installer.isFinished {
+                if installer.canRetry { Button("Try Again") { installer.retry() } }
                 Button("Done") { self.installer = nil }.buttonStyle(PrimaryButtonStyle())
             } else {
                 Button("Stop") { installer.stop() }

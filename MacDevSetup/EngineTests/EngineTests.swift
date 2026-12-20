@@ -59,7 +59,7 @@ final class EngineTests: XCTestCase {
     func testAFailureDoesNotStopTheRest() async {
         let installer = Installer(tasks: tasks("a", "b", "c")) { task, output in
             output("ran \(task.id)\n")
-            return task.id != "b"
+            return task.id == "b" ? .failed : .installed
         }
         await installer.run()
         XCTAssertEqual(installer.states, ["a": .installed, "b": .failed, "c": .installed])
@@ -71,7 +71,7 @@ final class EngineTests: XCTestCase {
     func testStopLeavesTheRestQueued() async {
         let installer = Installer(tasks: tasks("a", "b")) { _, _ in
             try? await Task.sleep(for: .seconds(30))
-            return !Task.isCancelled
+            return Task.isCancelled ? .failed : .installed
         }
         installer.start()
         try? await Task.sleep(for: .milliseconds(100))
@@ -81,12 +81,62 @@ final class EngineTests: XCTestCase {
         XCTAssertTrue(installer.isFinished)
     }
 
+    @MainActor
+    func testTryAgainRunsOnlyTheFailedOnes() async {
+        let ran = Collected()
+        let installer = Installer(tasks: tasks("a", "b", "c", "d")) { task, output in
+            ran.add(task.id)
+            output("ran \(task.id)\n")
+            if task.id == "c" { return .skipped }
+            return ["b", "d"].contains(task.id) && ran.text.count <= 4 ? .failed : .installed
+        }
+        XCTAssertFalse(installer.canRetry)
+        await installer.run()
+        XCTAssertTrue(installer.canRetry)
+        XCTAssertEqual(installer.summary, "1 installed · 2 failed · 1 skipped")
+        let firstLog = installer.log
+
+        installer.retry()
+        XCTAssertTrue(Installer.isRunning)
+        XCTAssertFalse(installer.isFinished)
+        await installer.wait()
+        XCTAssertFalse(Installer.isRunning)
+        XCTAssertEqual(ran.text, "abcdbd")
+        XCTAssertTrue(installer.log.hasPrefix(firstLog))
+        XCTAssertEqual(installer.states, ["a": .installed, "b": .installed, "c": .skipped, "d": .installed])
+        XCTAssertTrue(installer.isFinished)
+        XCTAssertFalse(installer.canRetry)
+    }
+
+    @MainActor
+    func testTryAgainAfterStopRunsTheRestAndCanRepeat() async {
+        let ran = Collected()
+        let installer = Installer(tasks: tasks("a", "b")) { task, _ in
+            ran.add(task.id)
+            if ran.text.count == 1 { try? await Task.sleep(for: .seconds(30)) }
+            return ran.text.count < 4 ? .failed : .installed
+        }
+        installer.start()
+        try? await Task.sleep(for: .milliseconds(100))
+        installer.retry()  // ignored while running
+        installer.stop()
+        await installer.wait()
+        XCTAssertEqual(installer.summary, "0 installed · 1 failed · 1 queued")
+        installer.retry()
+        await installer.wait()
+        XCTAssertEqual(ran.text, "aab")
+        installer.retry()
+        await installer.wait()
+        XCTAssertEqual(ran.text, "aabab")
+        XCTAssertEqual(installer.summary, "2 installed · 0 failed")
+    }
+
     /// The updater reads this to hold a relaunch until the install ends.
     @MainActor
     func testIsRunningTracksInstall() async {
         let installer = Installer(tasks: tasks("a")) { _, _ in
             try? await Task.sleep(for: .milliseconds(300))
-            return true
+            return .installed
         }
         XCTAssertFalse(Installer.isRunning)
         installer.start()
@@ -99,7 +149,7 @@ final class EngineTests: XCTestCase {
     func testIsRunningClearsWhenStopped() async {
         let installer = Installer(tasks: tasks("a", "b")) { _, _ in
             try? await Task.sleep(for: .seconds(30))
-            return !Task.isCancelled
+            return Task.isCancelled ? .failed : .installed
         }
         installer.start()
         XCTAssertTrue(Installer.isRunning)
@@ -122,10 +172,24 @@ final class EngineTests: XCTestCase {
         let output = Collected()
         let ok = await runner.run(InstallTask(id: "1", title: "1", arguments: ["--yes", "git"],
                                               environment: ["DEFAULT_SHELL": "zsh"])) { output.add($0) }
-        XCTAssertTrue(ok)
+        XCTAssertEqual(ok, .installed)
         XCTAssertEqual(output.text, "args=--yes git ask=/tmp/ask shell=zsh\n")
         let failed = await runner.run(InstallTask(id: "2", title: "2", arguments: ["--yes", "boom"])) { _ in }
-        XCTAssertFalse(failed)
+        XCTAssertEqual(failed, .failed)
+    }
+
+    func testScriptRunnerReportsASkip() async throws {
+        let runner = ScriptRunner(setup: try fakeSetup("exit 3"), askpass: URL(fileURLWithPath: "/tmp/ask"))
+        let result = await runner.run(InstallTask(id: "1", title: "1", arguments: [])) { _ in }
+        XCTAssertEqual(result, .skipped)
+    }
+
+    /// SIGQUIT is signal 3, which must not read as exit status 3.
+    func testScriptKilledBySignalThreeIsAFailure() async throws {
+        let runner = ScriptRunner(setup: try fakeSetup("ulimit -c 0; trap - QUIT; kill -QUIT $$; sleep 1"),
+                                  askpass: URL(fileURLWithPath: "/tmp/ask"))
+        let result = await runner.run(InstallTask(id: "1", title: "1", arguments: [])) { _ in }
+        XCTAssertEqual(result, .failed)
     }
 
     func testCancellingKillsChildProcesses() async throws {
@@ -137,7 +201,7 @@ final class EngineTests: XCTestCase {
             .trimmingCharacters(in: .whitespacesAndNewlines)))
         work.cancel()
         let ok = await work.value
-        XCTAssertFalse(ok)
+        XCTAssertEqual(ok, .failed)
         try await Task.sleep(for: .milliseconds(300))
         XCTAssertNotEqual(kill(pid, 0), 0, "child still running")
     }

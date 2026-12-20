@@ -12,12 +12,12 @@ final class ScreenTests: XCTestCase {
             throw XCTSkip("set SCREENS_DIR to write the screens")
         }
         let catalog = try Catalog.load()
-        // A finished run with one failure, from a fake runner: nothing is installed.
+        // A finished run with one failure and one skip, from a fake runner: nothing is installed.
         var wizard = Wizard(catalog: catalog)
         wizard.go(to: .review)
         let installer = Installer(tasks: Array(InstallTask.list(for: wizard).prefix(6))) { task, output in
             output("brew install \(task.title)\n")
-            return task.title != "macOS updates"
+            return ["Oh My Zsh": .skipped, "Command Line Tools": .failed][task.title, default: .installed]
         }
         installer.start()
         RunLoop.current.run(until: Date().addingTimeInterval(0.5))

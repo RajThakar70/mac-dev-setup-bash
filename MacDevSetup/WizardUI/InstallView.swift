@@ -7,7 +7,7 @@ struct InstallView: View {
     let installer: Installer
 
     var body: some View {
-        let done = installer.count(.installed) + installer.count(.failed)
+        let done = installer.count(.installed) + installer.count(.skipped) + installer.count(.failed)
         VStack(alignment: .leading, spacing: Spacing.space4) {
             Text(heading).font(.ds.title).accessibilityAddTraits(.isHeader)
             // Lime only reads on a dark surface, so the bar sits on `terminal`.
@@ -52,9 +52,10 @@ struct InstallView: View {
 
     private var heading: String {
         guard installer.isFinished else { return "Installing your tools" }
-        let failed = installer.count(.failed), skipped = installer.count(.queued)
-        if skipped > 0 { return "Stopped. \(skipped) not run" }
-        return failed == 0 ? "Everything is installed" : "\(failed) failed. The log says why"
+        let failed = installer.count(.failed), notRun = installer.count(.queued), skipped = installer.count(.skipped)
+        if notRun > 0 { return "Stopped. \(notRun) not run" }
+        if failed > 0 { return "\(failed) failed. The log says why" }
+        return skipped == 0 ? "Everything is installed" : "Done. \(skipped) skipped"
     }
 
     private func status(_ task: InstallTask) -> DSStatus {
@@ -62,6 +63,7 @@ struct InstallView: View {
         case .queued: .queued
         case .running: .downloading
         case .installed: .installed
+        case .skipped: .skipped
         case .failed: .failed
         }
     }

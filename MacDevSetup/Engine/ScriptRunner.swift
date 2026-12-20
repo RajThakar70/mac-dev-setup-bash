@@ -10,7 +10,7 @@ public struct ScriptRunner: Sendable {
         self.askpass = askpass
     }
 
-    public func run(_ task: InstallTask, output: @escaping @Sendable (String) -> Void) async -> Bool {
+    public func run(_ task: InstallTask, output: @escaping @Sendable (String) -> Void) async -> Installer.State {
         let process = Process()
         let pipe = Pipe()
         process.executableURL = URL(fileURLWithPath: "/bin/bash")
@@ -29,10 +29,14 @@ public struct ScriptRunner: Sendable {
         defer { pipe.fileHandleForReading.readabilityHandler = nil }
 
         let (exited, signal) = AsyncStream.makeStream(of: Int32.self)
-        process.terminationHandler = { signal.yield($0.terminationStatus); signal.finish() }
+        process.terminationHandler = {
+            // A signal number must not read as an exit status.
+            signal.yield($0.terminationReason == .exit ? $0.terminationStatus : -1)
+            signal.finish()
+        }
         do { try process.run() } catch {
             output("Couldn't start: \(error.localizedDescription)\n")
-            return false
+            return .failed
         }
         let pid = process.processIdentifier
         let status = await withTaskCancellationHandler {
@@ -46,7 +50,12 @@ public struct ScriptRunner: Sendable {
         }
         // Not waiting for end-of-file: a background child could hold the pipe open.
         try? await Task.detached { try await Task.sleep(for: .milliseconds(150)) }.value
-        return status == 0 && !Task.isCancelled
+        if Task.isCancelled { return .failed }
+        switch status {
+        case 0: return .installed
+        case 3: return .skipped  // SKIPPED in lib/common.sh
+        default: return .failed
+        }
     }
 
     /// ponytail: processes already running as root (softwareupdate) can't be signalled and finish on their own.
